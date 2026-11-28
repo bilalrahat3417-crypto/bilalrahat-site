@@ -71,7 +71,7 @@ input,textarea,select{border:0;border-bottom:1px solid #bbb;border-radius:0;back
 </div></header>
 
 <div class="wrap">
-<div class="note"><b>Nasıl çalışır:</b> Yazdıklarınız cihazınıza otomatik kaydedilir, yarım bırakıp sonra devam edebilirsiniz. Bitince en alttaki <b>WhatsApp ile gönder</b> düğmesine basın.</div>
+<div class="note"><b>Nasıl çalışır:</b> Yazdıklarınız cihazınıza otomatik kaydedilir, yarım bırakıp sonra devam edebilirsiniz. Bitince <b>PDF olarak indir</b> veya <b>Word olarak indir</b> düğmesine basın; belge cihazınıza iner, onu WhatsApp’tan bize gönderin.</div>
 
 <section class="card">
 <div class="sh"><div class="sn">1</div><h2>Yaş grupları</h2></div>
@@ -141,9 +141,10 @@ input,textarea,select{border:0;border-bottom:1px solid #bbb;border-radius:0;back
 </div>
 
 <div class="bar"><div class="wrap">
-<button class="b1" onclick="go()">WhatsApp ile gönder</button>
+<button class="b1" onclick="pdfInd()">PDF olarak indir</button>
+<button class="b1" style="background:linear-gradient(135deg,#2B6CB0,#1A4E8A)" onclick="wordInd()">Word olarak indir</button>
+<button class="b2" onclick="go()">WhatsApp</button>
 <button class="b2" onclick="kop()">Metni kopyala</button>
-<button class="b2" onclick="window.print()">Yazdır / PDF</button>
 <p class="st" id="st">Yazdıklarınız bu cihaza otomatik kaydediliyor.</p>
 </div></div>
 
@@ -178,6 +179,43 @@ function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x)
 load();
 all().forEach(function(e){e.addEventListener('input',save);e.addEventListener('change',save)});
 if(!document.getElementById('onay_tarih').value){document.getElementById('onay_tarih').value=new Date().toISOString().slice(0,10)}
+
+var DOSYA='Minik-Dehalar-Bilgi-Formu-2';
+
+function bugun(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function belgeHTML(){
+ var t=buildText().split('\n'), g='', baslik=true;
+ for(var i=0;i<t.length;i++){
+  var l=t[i].trim();
+  if(!l){g+='<div style="height:8px"></div>';continue;}
+  if(/^\d+\)/.test(l)){g+='<h2 style="font:600 15pt Calibri,sans-serif;color:#1C2A6B;margin:18pt 0 6pt;border-bottom:1.5pt solid #FFC61A;padding-bottom:3pt">'+esc(l)+'</h2>';continue;}
+  if(baslik&&/MİNİK DEHALAR/.test(l)){g+='<h1 style="font:700 19pt Calibri,sans-serif;color:#1C2A6B;margin:0 0 2pt">'+esc(l)+'</h1>';baslik=false;continue;}
+  if(/^\(Mozaik Film\)$/.test(l)){g+='<p style="font:600 10pt Calibri,sans-serif;color:#0B78BF;letter-spacing:1pt;margin:0 0 14pt">MOZAİK FİLM · WEB TASARIM</p>';continue;}
+  if(/^- /.test(l)){g+='<p style="font:11pt Calibri,sans-serif;margin:2pt 0 2pt 14pt">• '+esc(l.slice(2))+'</p>';continue;}
+  var k=l.indexOf(':');
+  if(k>0&&k<40){g+='<p style="font:11pt Calibri,sans-serif;margin:3pt 0"><b style="color:#1C2A6B">'+esc(l.slice(0,k+1))+'</b> '+esc(l.slice(k+1))+'</p>';continue;}
+  g+='<p style="font:11pt Calibri,sans-serif;margin:3pt 0">'+esc(l)+'</p>';
+ }
+ return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Minik Dehalar Bilgi Formu</title></head>'
+  +'<body style="font-family:Calibri,sans-serif"><div style="height:6pt;background:#FFC61A;margin-bottom:12pt"></div>'+g
+  +'<p style="font:9pt Calibri,sans-serif;color:#777;margin-top:24pt;border-top:1pt solid #ccc;padding-top:6pt">Minik Dehalar Kreş ve Gündüz Bakımevi · Hazırlayan: Mozaik Film · '+bugun()+'</p></body></html>';
+}
+function indir(blob,ad){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
+function wordInd(){
+ var b=new Blob(['\ufeff'+belgeHTML()],{type:'application/msword'});
+ indir(b, DOSYA+'.doc');
+ document.getElementById('st').textContent='Word belgesi indirildi. WhatsApp’tan gönderebilirsiniz.';
+}
+function pdfInd(){
+ var w=window.open('','_blank');
+ if(!w){document.getElementById('st').textContent='Tarayıcı yeni sekmeyi engelledi. Word olarak indirmeyi deneyin.';return;}
+ w.document.write(belgeHTML().replace('</head>','<style>@page{margin:18mm}</style></head>'));
+ w.document.title=DOSYA;
+ w.document.close();
+ setTimeout(function(){w.focus();w.print();},400);
+ document.getElementById('st').textContent='Yazdırma ekranında “PDF olarak kaydet”i seçin.';
+}
 
 function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
 function line(l,val){return val?l+': '+val+'\n':''}
