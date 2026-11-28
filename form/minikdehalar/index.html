@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Minik Dehalar Web Sitesi · Bilgi ve Onay Formu · Mozaik Film</title>
+<link rel="icon" href="../../ornek/minikdehalar/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#1C2A6B;--bl:#0B78BF;--yl:#FFC61A;--gy:#4F5B70;--ln:#DCE4F0;--bg:#F2F6FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Rubik',system-ui,sans-serif;color:#1E2A48;background:var(--bg);line-height:1.6;padding-bottom:96px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{background:radial-gradient(ellipse 70% 160% at 30% 20%,#5FD6F7 0%,#1BAEE6 50%,#0B78BF 100%);color:#fff}
+header.top .wrap{padding-top:22px;padding-bottom:26px}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brandrow img{height:62px;background:#fff;border-radius:14px;padding:6px}
+.mzk{font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;opacity:.92}
+h1{margin:16px 0 6px;font-size:clamp(23px,4.4vw,33px);line-height:1.2;font-weight:700}
+header.top p{margin:0;font-size:15px;color:#EAF5FF;max-width:52rem}
+.note{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--yl);border-radius:14px;padding:14px 16px;margin:20px 0;font-size:14.5px;color:var(--gy)}
+section.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px 16px 20px;margin:16px 0;box-shadow:0 4px 14px rgba(28,42,107,.05)}
+.sh{display:flex;align-items:center;gap:11px;margin:0 0 4px}
+.sn{flex:none;width:30px;height:30px;border-radius:9px;background:var(--nv);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.sh h2{margin:0;font-size:19px;font-weight:600;color:var(--nv)}
+.sd{margin:0 0 14px;font-size:14px;color:var(--gy)}
+label.f{display:block;margin:13px 0 0}
+label.f>span.lb{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.hint{font-weight:400;color:var(--gy);font-size:13px}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:15px;color:#1E2A48;background:#FBFCFE;border:1px solid var(--ln);border-radius:11px;padding:11px 12px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #9EC9EB;border-color:var(--bl)}
+.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
+.rowhead{font-size:12.5px;font-weight:600;color:var(--gy);text-transform:uppercase;letter-spacing:.05em}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:15px}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--bl)}
+.tr{border-top:1px solid #EDF1F7;padding:12px 0}
+.tr:first-of-type{border-top:0}
+.tr .q{font-weight:500;font-size:15px;margin-bottom:7px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pill span{display:block;border:1.5px solid var(--ln);border-radius:999px;padding:6px 15px;font-size:14px;font-weight:500;background:#FBFCFE;cursor:pointer}
+.pill input:checked+span{border-color:#17905A;background:#E3F4EA;color:#0F6B40}
+.pill.no input:checked+span{border-color:#C8721A;background:#FFF2DF;color:#9A5200}
+.fix{display:none;margin-top:8px}
+.fix.on{display:block}
+.meal{display:grid;grid-template-columns:86px 1fr 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.meal b{font-size:13.5px;font-weight:600;color:var(--nv)}
+.meal input{padding:8px 9px;font-size:13.5px}
+@media(max-width:700px){.meal{grid-template-columns:1fr;margin-bottom:14px}.meal b{margin-top:4px}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -6px 20px rgba(28,42,107,.09);z-index:9}
+.bar .wrap{display:flex;gap:8px;padding-top:11px;padding-bottom:11px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}
+.b1{background:linear-gradient(135deg,#2FA872,#136B45);color:#fff;flex:1 1 190px}
+.b2{background:#EDF2FA;color:var(--nv)}
+.st{font-size:12.5px;color:var(--gy);flex:1 1 100%;margin:0}
+.sign{display:none}
+footer.ft{text-align:center;font-size:13px;color:var(--gy);padding:24px 0 10px}
+@media print{
+ body{background:#fff;padding:0}
+ header.top{background:#fff;color:#000}
+ header.top p,.note,.bar,.hint,.sd{display:none!important}
+ section.card{break-inside:avoid;box-shadow:none;border:1px solid #bbb;margin:8px 0}
+ .sign{display:block;margin-top:26px;border-top:1px solid #999;padding-top:10px}
+ input,textarea,select{border:0;border-bottom:1px solid #bbb;border-radius:0;background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brandrow">
+<img src="../../ornek/minikdehalar/logo.png" alt="Minik Dehalar">
+<div><div class="mzk">Mozaik Film · Web Tasarım</div><div style="font-weight:600;font-size:15px">Minik Dehalar Kreş ve Gündüz Bakımevi</div></div>
+</div>
+<h1>Web Sitesi Bilgi ve Onay Formu</h1>
+<p>Yeni web sitenizde yalnızca okulun onayladığı bilgiler yayımlanır. Aşağıdaki alanları doldurup onayladığınızda siteyi tamamlıyoruz.</p>
+</div></header>
+
+<div class="wrap">
+<div class="note"><b>Nasıl çalışır:</b> Formu telefondan veya bilgisayardan doldurabilirsiniz; yazdıklarınız cihazınıza otomatik kaydedilir, yarım bırakıp sonra devam edebilirsiniz. Bitince en alttaki <b>WhatsApp ile gönder</b> düğmesine basın — tüm cevaplar hazır mesaj olarak gelir. Dilerseniz <b>Yazdır / PDF</b> ile ıslak imzalı çıktı da alabilirsiniz.</div>
+
+<section class="card">
+<div class="sh"><div class="sn">1</div><h2>Kurucu müdür</h2></div>
+<p class="sd">Kurumsal sayfasındaki “Müdürümüzden” bölümü için.</p>
+<label class="f"><span class="lb">Kurucu müdürün adı soyadı</span><input type="text" id="mudur_ad" placeholder="Örn. Ayşe Yılmaz"></label>
+<label class="f"><span class="lb">Velilere hoş geldiniz mesajı <span class="hint">(3–6 cümle, kendi ağzınızdan)</span></span><textarea id="mudur_mesaj" placeholder="Okulumuza hoş geldiniz..."></textarea></label>
+<label class="f"><span class="lb">Müdür fotoğrafı</span><select id="mudur_foto"><option value="">Seçiniz</option><option>WhatsApp'tan göndereceğim</option><option>Gönderdim</option><option>Fotoğraf yayımlanmasın</option></select></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">2</div><h2>Öğretmen ve yönetim kadrosu</h2></div>
+<p class="sd">Sitede 4 kişilik kadro alanı var. Fotoğrafı yayımlanacak kişilerden izin alınmış olmalı.</p>
+<div class="grid3 rowhead"><div>Ad Soyad</div><div>Görevi</div><div>Fotoğraf</div></div>
+<div id="kadro"></div>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">3</div><h2>Kurum metinleri</h2></div>
+<label class="f"><span class="lb">Vizyonumuz</span><textarea id="vizyon"></textarea></label>
+<label class="f"><span class="lb">Misyonumuz</span><textarea id="misyon"></textarea></label>
+<label class="f"><span class="lb">“Resim ve atölye” dersinin açıklaması <span class="hint">(Eğitim sayfasında bu dersin açıklaması boş)</span></span><textarea id="resim_atolye" style="min-height:64px"></textarea></label>
+<label class="f"><span class="lb">Haftada kaç saat İngilizce dersi var?</span><input type="text" id="ing_saat" placeholder="Örn. haftada 3 saat"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">4</div><h2>Kayıt bilgileri</h2></div>
+<p class="sd">Kayıt sayfasındaki belge listesi şu an taslaktır. Geçerli olanları işaretleyin.</p>
+<div id="belge"></div>
+<label class="f"><span class="lb">Listede olmayan belgeler</span><input type="text" id="belge_ek" placeholder="Varsa yazınız"></label>
+<label class="f"><span class="lb">Kontenjan durumu <span class="hint">(sitede “sınırlı kontenjan” yazıyor)</span></span><input type="text" id="kontenjan" placeholder="Örn. her grupta 12 kişi"></label>
+<label class="f"><span class="lb">Ücret bilgisi</span><select id="ucret"><option value="">Seçiniz</option><option>Ücret ilanı PDF'ini göndereceğim</option><option>Sitede ücret yazmasın, veliyi arayalım</option><option>Ücreti sitede yazalım (aşağıya yazıyorum)</option></select></label>
+<label class="f"><span class="lb">Ücret sitede yazacaksa</span><input type="text" id="ucret_tutar" placeholder="Örn. aylık ... TL"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">5</div><h2>Veli köşesi</h2></div>
+<label class="f"><span class="lb">Haftalık yemek listesi</span><select id="yemek_durum"><option value="">Seçiniz</option><option>Aşağıdaki tabloya yazıyorum</option><option>Hazır listeyi WhatsApp'tan göndereceğim</option><option>Her hafta paneleden kendimiz gireceğiz</option></select></label>
+<div style="margin-top:12px" id="yemekblok">
+<div class="meal"><b></b><div class="rowhead">Kahvaltı</div><div class="rowhead">Öğle yemeği</div><div class="rowhead">İkindi</div></div>
+<div id="yemek"></div>
+</div>
+<label class="f"><span class="lb">Velilerle hangi kanaldan iletişim kuruyorsunuz?</span><input type="text" id="veli_kanal" placeholder="Örn. WhatsApp grubu, telefon, veli defteri"></label>
+<label class="f"><span class="lb">Veli toplantısı sıklığı</span><input type="text" id="toplanti" placeholder="Örn. dönemde bir"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">6</div><h2>Eksik fotoğraflar</h2></div>
+<p class="sd">Bu alanlar sitede boş duruyor. Telefonla çekilmiş fotoğraf da yeterli; biz düzenleriz.</p>
+<div id="foto"></div>
+<label class="f"><span class="lb">Servis güzergâhları ve saatleri</span><textarea id="servis" style="min-height:64px" placeholder="Hangi mahallelere servis var, kaçta kalkıyor?"></textarea></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">7</div><h2>Veli yorumları</h2></div>
+<p class="sd">Anasayfada 4 veli yorumu alanı var. <b>Yorum uydurmuyoruz.</b> Google'daki gerçek yorumlardan kullanacaksak velinin izni gerekir.</p>
+<label class="f"><span class="lb">Nasıl ilerleyelim?</span><select id="yorum_durum"><option value="">Seçiniz</option><option>Google yorumlarından izinli olanları kullanın</option><option>Velilerden yeni yorum toplayıp göndereceğim</option><option>Şimdilik yorum bölümü kapansın</option></select></label>
+<label class="f"><span class="lb">İzin alınmış yorumlar <span class="hint">(veli adı — yorum, alt alta)</span></span><textarea id="yorumlar" style="min-height:110px"></textarea></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">8</div><h2>KVKK aydınlatma metni</h2></div>
+<p class="sd">Online formlar ve çocuk fotoğrafları için sitede hukuki metin zorunlu.</p>
+<label class="f"><span class="lb">Durum</span><select id="kvkk"><option value="">Seçiniz</option><option>Mevcut metnimizi göndereceğim</option><option>Metnimiz yok, taslak hazırlamanızı istiyoruz</option><option>Avukatımızdan alıp göndereceğiz</option></select></label>
+<div class="chk"><input type="checkbox" id="kvkk_foto"><label for="kvkk_foto">Çocuk fotoğrafları yalnızca velisinden <b>yazılı izin alınanlar</b> için yayımlansın. (Sitede çocuk yüzleri bulanıklaştırılmıştır.)</label></div>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">9</div><h2>Bilgi teyidi</h2></div>
+<p class="sd">Sitede şu an yazan bilgiler. Her satır için doğruysa <b>Doğru</b>, değilse <b>Düzeltme var</b> deyip doğrusunu yazın.</p>
+<div id="teyit"></div>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">10</div><h2>Onay</h2></div>
+<div class="grid2">
+<label class="f"><span class="lb">Formu dolduran</span><input type="text" id="onay_ad"></label>
+<label class="f"><span class="lb">Görevi</span><input type="text" id="onay_gorev"></label>
+</div>
+<label class="f"><span class="lb">Tarih</span><input type="date" id="onay_tarih"></label>
+<div class="chk" style="margin-top:10px"><input type="checkbox" id="onay_chk"><label for="onay_chk"><b>Yukarıdaki bilgilerin doğruluğunu onaylıyorum</b> ve Minik Dehalar Kreş ve Gündüz Bakımevi adına web sitesinde yayımlanmasına izin veriyorum.</label></div>
+<label class="f"><span class="lb">Eklemek istedikleriniz</span><textarea id="notlar" style="min-height:70px"></textarea></label>
+<div class="sign">İmza / Kaşe: ______________________________</div>
+</section>
+
+<footer class="ft">Minik Dehalar web sitesi · Hazırlayan: <b>Mozaik Film</b> · 15 yıldır Şanlıurfa'da</footer>
+</div>
+
+<div class="bar"><div class="wrap">
+<button class="b1" onclick="go()">WhatsApp ile gönder</button>
+<button class="b2" onclick="kop()">Metni kopyala</button>
+<button class="b2" onclick="window.print()">Yazdır / PDF</button>
+<p class="st" id="st">Yazdıklarınız bu cihaza otomatik kaydediliyor.</p>
+</div></div>
+
+<script>
+var KADRO=[1,2,3,4,5,6];
+var BELGE=["Çocuğun nüfus cüzdanı fotokopisi","Aşı kartı fotokopisi","Sağlık raporu","Vesikalık fotoğraf","Veli kimlik fotokopisi"];
+var GUN=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma"];
+var FOTO=["Hobi bahçesi ve kümes","Okul servisi","Müdür odası / karşılama","Bahçe ve oyun parkı (güncel)"];
+var TEYIT=[
+ ["bina","6 katlı müstakil bina"],
+ ["bahce","1000 m² botanik bahçe"],
+ ["kamera","İç ve dış kamera sistemi 7/24 aktif"],
+ ["ing","36. aydan itibaren İngilizce"],
+ ["yas","0–72 ay arası, 5 yaş grubu"],
+ ["aralik","Yaş aralıkları: Sevgi Çiçekleri 48–66 ay / Yağmur Damlaları 60–72 ay (çakışıyor)"],
+ ["grupadi","Grup adları: Yumurcaklar, Uğurböcekleri, Gülen Yüzler, Sevgi Çiçekleri, Yağmur Damlaları"],
+ ["adres","Adres: Batıkent Mah. 4143. Sok. No:18, Karaköprü / Şanlıurfa"],
+ ["tel","Telefon: 0536 950 30 80"],
+ ["mail","E-posta: info@minikdehalar.net"],
+ ["saat","Çalışma saatleri: Pazartesi–Cumartesi 08:00–17:00"],
+ ["unvan","Resmî ad: Minik Dehalar Kreş ve Gündüz Bakımevi"],
+ ["insta","Instagram: @minikdehalar.kres"],
+ ["servisvar","Bakıcılı okul servisi var"]
+];
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+var k=document.getElementById('kadro');
+KADRO.forEach(function(i){k.appendChild(el('<div class="grid3" style="margin-bottom:8px"><input type="text" id="k'+i+'a" placeholder="'+i+'. kişi"><input type="text" id="k'+i+'g" placeholder="Görevi"><select id="k'+i+'f"><option value="">Fotoğraf</option><option>İzinli, göndereceğim</option><option>Fotoğrafsız yayımlansın</option></select></div>'))});
+var b=document.getElementById('belge');
+BELGE.forEach(function(t,i){b.appendChild(el('<div class="chk"><input type="checkbox" id="bg'+i+'"><label for="bg'+i+'">'+t+'</label></div>'))});
+var y=document.getElementById('yemek');
+GUN.forEach(function(g,i){y.appendChild(el('<div class="meal"><b>'+g+'</b><input type="text" id="y'+i+'k"><input type="text" id="y'+i+'o"><input type="text" id="y'+i+'i"></div>'))});
+var f=document.getElementById('foto');
+FOTO.forEach(function(t,i){f.appendChild(el('<label class="f"><span class="lb">'+t+'</span><select id="ft'+i+'"><option value="">Seçiniz</option><option>WhatsApp\'tan göndereceğim</option><option>Gönderdim</option><option>Bizde yok, çekim yapmanızı istiyoruz</option><option>Bu bölüm siteden kaldırılsın</option></select></label>'))});
+var t=document.getElementById('teyit');
+TEYIT.forEach(function(r){t.appendChild(el('<div class="tr"><div class="q">'+r[1]+'</div><div class="pills"><label class="pill"><input type="radio" name="t_'+r[0]+'" value="Doğru"><span>Doğru</span></label><label class="pill no"><input type="radio" name="t_'+r[0]+'" value="Düzeltme var"><span>Düzeltme var</span></label></div><div class="fix" id="fx_'+r[0]+'"><input type="text" id="tz_'+r[0]+'" placeholder="Doğrusu nedir?"></div></div>'))});
+TEYIT.forEach(function(r){
+ document.getElementsByName('t_'+r[0]).forEach(function(n){n.addEventListener('change',function(){
+  document.getElementById('fx_'+r[0]).className='fix'+(n.value=='Düzeltme var'&&n.checked?' on':'');save()})})});
+
+var KEY='md_bilgi_formu_v1';
+function all(){return document.querySelectorAll('input,textarea,select')}
+function save(){var o={};all().forEach(function(e){if(!e.id&&!e.name)return;
+ if(e.type=='checkbox'){o['c:'+e.id]=e.checked}
+ else if(e.type=='radio'){if(e.checked)o['r:'+e.name]=e.value}
+ else if(e.id)o[e.id]=e.value});
+ try{localStorage.setItem(KEY,JSON.stringify(o));document.getElementById('st').textContent='Kaydedildi · '+new Date().toLocaleTimeString('tr-TR')}catch(x){}}
+function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){return}
+ all().forEach(function(e){
+  if(e.type=='checkbox'){if('c:'+e.id in o)e.checked=o['c:'+e.id]}
+  else if(e.type=='radio'){if(o['r:'+e.name]==e.value){e.checked=true;var id=e.name.slice(2);var fx=document.getElementById('fx_'+id);if(fx&&e.value=='Düzeltme var')fx.className='fix on'}}
+  else if(e.id&&e.id in o)e.value=o[e.id]});}
+load();
+all().forEach(function(e){e.addEventListener('input',save);e.addEventListener('change',save)});
+if(!document.getElementById('onay_tarih').value){document.getElementById('onay_tarih').value=new Date().toISOString().slice(0,10)}
+
+function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
+function line(l,val){return val?l+': '+val+'\n':''}
+function buildText(){
+ var s='MİNİK DEHALAR WEB SİTESİ – BİLGİ VE ONAY FORMU\n(Mozaik Film)\n\n';
+ s+='1) KURUCU MÜDÜR\n'+line('Ad Soyad',v('mudur_ad'))+line('Fotoğraf',v('mudur_foto'))+(v('mudur_mesaj')?'Mesaj: '+v('mudur_mesaj')+'\n':'');
+ s+='\n2) KADRO\n';KADRO.forEach(function(i){if(v('k'+i+'a'))s+='- '+v('k'+i+'a')+' | '+v('k'+i+'g')+' | '+v('k'+i+'f')+'\n'});
+ s+='\n3) KURUM METİNLERİ\n'+line('Vizyon',v('vizyon'))+line('Misyon',v('misyon'))+line('Resim ve atölye',v('resim_atolye'))+line('İngilizce ders saati',v('ing_saat'));
+ s+='\n4) KAYIT\nBelgeler: ';var bl=[];BELGE.forEach(function(t,i){if(document.getElementById('bg'+i).checked)bl.push(t)});
+ s+=(bl.join(', ')||'-')+'\n'+line('Ek belge',v('belge_ek'))+line('Kontenjan',v('kontenjan'))+line('Ücret',v('ucret'))+line('Ücret tutarı',v('ucret_tutar'));
+ s+='\n5) VELİ KÖŞESİ\n'+line('Yemek listesi',v('yemek_durum'));
+ GUN.forEach(function(g,i){if(v('y'+i+'k')||v('y'+i+'o')||v('y'+i+'i'))s+='- '+g+': '+v('y'+i+'k')+' / '+v('y'+i+'o')+' / '+v('y'+i+'i')+'\n'});
+ s+=line('İletişim kanalı',v('veli_kanal'))+line('Toplantı sıklığı',v('toplanti'));
+ s+='\n6) FOTOĞRAFLAR\n';FOTO.forEach(function(t,i){if(v('ft'+i))s+='- '+t+': '+v('ft'+i)+'\n'});s+=line('Servis güzergâh/saat',v('servis'));
+ s+='\n7) VELİ YORUMLARI\n'+line('Durum',v('yorum_durum'))+line('Yorumlar',v('yorumlar'));
+ s+='\n8) KVKK\n'+line('Durum',v('kvkk'))+'Fotoğraf izni şartı: '+(document.getElementById('kvkk_foto').checked?'Evet':'-')+'\n';
+ s+='\n9) BİLGİ TEYİDİ\n';
+ TEYIT.forEach(function(r){var c='';document.getElementsByName('t_'+r[0]).forEach(function(n){if(n.checked)c=n.value});
+  if(c)s+='- '+r[1]+' => '+c+(c=='Düzeltme var'?' => '+v('tz_'+r[0]):'')+'\n'});
+ s+='\n10) ONAY\n'+line('Dolduran',v('onay_ad'))+line('Görevi',v('onay_gorev'))+line('Tarih',v('onay_tarih'));
+ s+='Onay: '+(document.getElementById('onay_chk').checked?'ONAYLANDI':'ONAY KUTUSU İŞARETLENMEDİ')+'\n'+line('Notlar',v('notlar'));
+ return s}
+function go(){var t=buildText();
+ if(!document.getElementById('onay_chk').checked){if(!confirm('Onay kutusu işaretlenmemiş. Yine de göndermek istiyor musunuz?'))return}
+ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function kop(){var t=buildText();
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('st').textContent='Form metni kopyalandı.'},fb)}else fb();
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();document.getElementById('st').textContent='Form metni kopyalandı.'}}
+</script>
+</body>
+</html>
