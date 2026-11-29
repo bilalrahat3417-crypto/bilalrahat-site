@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Minik Dehalar · Kalan Eksik Bilgiler · Mozaik Film</title>
+<link rel="icon" href="../../ornek/minikdehalar/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#1C2A6B;--bl:#0B78BF;--yl:#FFC61A;--gy:#4F5B70;--ln:#DCE4F0;--bg:#F2F6FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Rubik',system-ui,sans-serif;color:#1E2A48;background:var(--bg);line-height:1.6;padding-bottom:96px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.serit{height:7px;background:repeating-linear-gradient(90deg,#5FD6F7 0 11.1%,#46C7E8 11.1% 22.2%,#7FD6A8 22.2% 33.3%,#B7E57C 33.3% 44.4%,#FFE27A 44.4% 55.5%,#FFC24D 55.5% 66.6%,#FFA785 66.6% 77.7%,#FF9CC8 77.7% 88.8%,#C3A9EE 88.8% 100%)}
+header.top{background:radial-gradient(ellipse 70% 160% at 30% 20%,#5FD6F7 0%,#1BAEE6 50%,#0B78BF 100%);color:#fff}
+header.top .wrap{padding-top:22px;padding-bottom:26px}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brandrow img{height:62px;background:#fff;border-radius:14px;padding:6px}
+.mzk{font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;opacity:.92}
+h1{margin:16px 0 6px;font-size:clamp(23px,4.4vw,33px);line-height:1.2;font-weight:700}
+header.top p{margin:0;font-size:15px;color:#EAF5FF;max-width:52rem}
+.note{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--yl);border-radius:14px;padding:14px 16px;margin:20px 0;font-size:14.5px;color:var(--gy)}
+.note b{color:#1E2A48}
+section.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px 16px 20px;margin:16px 0;box-shadow:0 4px 14px rgba(28,42,107,.05)}
+.sh{display:flex;align-items:center;gap:11px;margin:0 0 4px}
+.sn{flex:none;width:30px;height:30px;border-radius:9px;background:var(--nv);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.sh h2{margin:0;font-size:19px;font-weight:600;color:var(--nv)}
+.sd{margin:0 0 14px;font-size:14px;color:var(--gy)}
+.uyari{background:#FFF4D6;border-radius:12px;padding:12px 14px;font-size:14px;color:#7A4B00;margin:0 0 14px}
+label.f{display:block;margin:13px 0 0}
+label.f>span.lb{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.hint{font-weight:400;color:var(--gy);font-size:13px}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:15px;color:#1E2A48;background:#FBFCFE;border:1px solid var(--ln);border-radius:11px;padding:11px 12px}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #9EC9EB;border-color:var(--bl)}
+.grup{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.grup b{font-size:14.5px;font-weight:600;color:var(--nv)}
+@media(max-width:620px){.grup{grid-template-columns:1fr}.grup b{margin-top:8px}}
+.kisi{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:620px){.kisi{grid-template-columns:1fr}}
+.rowhead{font-size:12.5px;font-weight:600;color:var(--gy);text-transform:uppercase;letter-spacing:.05em}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:15px}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--bl)}
+.hb{border-top:1px solid #EDF1F7;padding:14px 0 2px}
+.hb:first-of-type{border-top:0}
+.hb .q{font-weight:600;font-size:15px;margin-bottom:7px;color:var(--nv)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -6px 20px rgba(28,42,107,.09);z-index:9}
+.bar .wrap{display:flex;gap:8px;padding-top:11px;padding-bottom:11px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}
+.b1{background:linear-gradient(135deg,#2FA872,#136B45);color:#fff;flex:1 1 190px}
+.b2{background:#EDF2FA;color:var(--nv)}
+.st{font-size:12.5px;color:var(--gy);flex:1 1 100%;margin:0}
+.sign{display:none}
+footer.ft{text-align:center;font-size:13px;color:var(--gy);padding:24px 0 10px}
+@media print{body{background:#fff;padding:0}header.top{background:#fff;color:#000}header.top p,.note,.bar,.hint,.sd{display:none!important}
+section.card{break-inside:avoid;box-shadow:none;border:1px solid #bbb;margin:8px 0}
+.sign{display:block;margin-top:26px;border-top:1px solid #999;padding-top:10px}
+input,textarea,select{border:0;border-bottom:1px solid #bbb;border-radius:0;background:#fff}}
+</style>
+<style>
+.yemek{display:grid;grid-template-columns:120px 1fr 1fr 1fr;gap:7px;align-items:center;margin-bottom:7px}
+.yemek b{font-size:14.5px;font-weight:600;color:var(--nv)}
+@media(max-width:720px){.yemek{grid-template-columns:1fr}.yemek b{margin-top:10px}}
+.fsat{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:center;margin-bottom:7px}
+@media(max-width:620px){.fsat{grid-template-columns:1fr}}
+.fsat span.ad{font-size:14.5px;font-weight:600;color:#1E2A48}
+.fsat span.ro{display:block;font-weight:400;color:var(--gy);font-size:13px}
+</style>
+</head>
+<body>
+<div class="serit"></div>
+<header class="top"><div class="wrap">
+<div class="brandrow">
+<img src="../../ornek/minikdehalar/logo.png" alt="Minik Dehalar">
+<div><div class="mzk">Mozaik Film &middot; Web Tasar&#305;m</div><div style="font-weight:600;font-size:15px">Minik Dehalar Kre&#351; ve G&uuml;nd&uuml;z Bak&#305;mevi</div></div>
+</div>
+<h1>Kalan Eksik Bilgiler</h1>
+<p>&#304;ki formu da doldurdu&#287;unuz i&ccedil;in te&#351;ekk&uuml;rler &mdash; verdi&#287;iniz her &#351;ey siteye i&#351;lendi. Sitede yaln&#305;zca a&#351;a&#287;&#305;daki yerler bo&#351; kald&#305;. Bunlar gelince site tamamlanm&#305;&#351; olacak.</p>
+</div></header>
+
+<div class="wrap">
+<div class="note"><b>Nas&#305;l doldurulur:</b> Yazd&#305;klar&#305;n&#305;z taray&#305;c&#305;n&#305;zda otomatik kaydedilir; yar&#305;da b&#305;rak&#305;p sonra devam edebilirsiniz. Bitince sayfan&#305;n alt&#305;ndan <b>PDF</b> veya <b>Word</b> olarak indirip WhatsApp&rsquo;tan g&ouml;nderin. Bilmedi&#287;iniz yeri bo&#351; b&#305;rakabilirsiniz.</div>
+
+<section class="card">
+<div class="sh"><div class="sn">1</div><h2>Haftal&#305;k yemek listesi</h2></div>
+<p class="sd">Veli K&ouml;&#351;esi sayfas&#305;ndaki tablo &#351;u an bo&#351;. &Ouml;rnek bir haftan&#305;n men&uuml;s&uuml;n&uuml; yazman&#305;z yeterli; sitede her hafta panelden g&uuml;ncellenebilecek.</p>
+<div class="yemek"><b></b><span class="rowhead">Kahvalt&#305;</span><span class="rowhead">&Ouml;&#287;le yeme&#287;i</span><span class="rowhead">&#304;kindi</span></div>
+<div id="yemek"></div>
+<label class="f"><span class="lb">Men&uuml; ile ilgili not <span class="hint">(diyetisyen, alerji, &ouml;zel beslenme vb.)</span></span><textarea id="menu_not" style="min-height:64px"></textarea></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">2</div><h2>Foto&#287;raflar</h2></div>
+<p class="sd">Kadro b&ouml;l&uuml;m&uuml;nde &#351;u an isimlerin ba&#351; harfleri g&ouml;r&uuml;n&uuml;yor. Vesikal&#305;k olmas&#305; gerekmiyor &mdash; okulda &ccedil;ekilmi&#351;, y&uuml;z&uuml; net g&ouml;r&uuml;nen bir foto&#287;raf yeterli.</p>
+<div class="yemek" style="grid-template-columns:1.15fr 1fr"><span class="rowhead">Ki&#351;i / yer</span><span class="rowhead">Durum</span></div>
+<div id="foto"></div>
+<label class="f"><span class="lb">Foto&#287;raflar&#305; ne zaman g&ouml;nderebilirsiniz?</span><input type="text" id="foto_ne_zaman" placeholder="&Ouml;rn. bu hafta i&ccedil;inde"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">3</div><h2>&#304;ki tarih</h2></div>
+<p class="sd">Akademik takvimde bu iki sat&#305;r&#305;n tarihi bo&#351;. 29 Ekim ve 23 Nisan zaten yaz&#305;l&#305;.</p>
+<label class="f"><span class="lb">Veli toplant&#305;s&#305;</span><input type="text" id="t_toplanti" placeholder="&Ouml;rn. 12 Aral&#305;k 2026"></label>
+<label class="f"><span class="lb">Y&#305;l sonu &#351;enli&#287;i</span><input type="text" id="t_senlik" placeholder="&Ouml;rn. 12 Haziran 2027"></label>
+<label class="f"><span class="lb">Eklemek istedi&#287;iniz ba&#351;ka bir tarih var m&#305;? <span class="hint">(iste&#287;e ba&#287;l&#305;)</span></span><input type="text" id="t_ek" placeholder="&Ouml;rn. 10 Nisan &ndash; Kitap &#350;enli&#287;i"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">4</div><h2>K&uuml;&ccedil;&uuml;k bir ayr&#305;nt&#305;</h2></div>
+<p class="sd">Kurumsal sayfada &ldquo;bak&#305;m personelimizle birlikte &ccedil;al&#305;&#351;&#305;yoruz&rdquo; yaz&#305;yor. Say&#305; verirseniz net yazar&#305;z.</p>
+<label class="f"><span class="lb">Bak&#305;m personeli say&#305;s&#305;</span><input type="text" id="bakim" placeholder="&Ouml;rn. 3 bak&#305;m personeli"></label>
+</section>
+
+<section class="card">
+<div class="sh"><div class="sn">5</div><h2>Onay</h2></div>
+<label class="f"><span class="lb">Ad&#305; Soyad&#305;</span><input type="text" id="onay_ad" value="Fethiye &Ouml;z"></label>
+<label class="f"><span class="lb">G&ouml;revi</span><input type="text" id="onay_gorev" value="Kurucu M&uuml;d&uuml;r"></label>
+<label class="f"><span class="lb">Tarih</span><input type="date" id="onay_tarih"></label>
+<div class="chk" style="margin-top:10px"><input type="checkbox" id="onay_chk"><label for="onay_chk">Yukar&#305;daki bilgilerin do&#287;ru oldu&#287;unu ve sitede yay&#305;nlanmas&#305;n&#305; onaylad&#305;&#287;&#305;m&#305; beyan ederim.</label></div>
+<label class="f"><span class="lb">Eklemek istedikleriniz <span class="hint">(iste&#287;e ba&#287;l&#305;)</span></span><textarea id="notlar"></textarea></label>
+<div class="sign">Ad&#305; Soyad&#305; / &#304;mza: ............................................................</div>
+</section>
+
+<footer class="ft">Minik Dehalar Kre&#351; ve G&uuml;nd&uuml;z Bak&#305;mevi &middot; Haz&#305;rlayan: Mozaik Film</footer>
+</div>
+
+<div class="bar"><div class="wrap">
+<button class="b1" onclick="pdfInd()">PDF olarak indir</button>
+<button class="b2" onclick="wordInd()">Word olarak indir</button>
+<button class="b2" onclick="go()">WhatsApp</button>
+<button class="b2" onclick="kop()">Metni kopyala</button>
+<p class="st" id="st">Yazd&#305;klar&#305;n&#305;z bu cihazda otomatik kaydedilir.</p>
+</div></div>
+
+<script>
+var GUN=["Pazartesi","Sal\u0131","\u00c7ar\u015famba","Per\u015fembe","Cuma","Cumartesi"];
+var KISI=[
+ ["Fethiye \u00d6z","Kurucu M\u00fcd\u00fcr"],
+ ["Bet\u00fcl Canbeyli","Yumurcaklar"],
+ ["P\u0131nar Demir \u0130lhan","U\u011fur B\u00f6cekleri"],
+ ["Zeynep \u0130rem \u00c7atk\u0131n","G\u00fclen Y\u00fczler"],
+ ["Merve K\u0131l\u0131\u00e7","Sevgi \u00c7i\u00e7ekleri"],
+ ["Havva \u015eahin Y\u0131ld\u0131z","Ne\u015feli Kalpler"],
+ ["Feride \u00c7elik","Kar Taneleri"],
+ ["Rabia \u00d6zge Sar\u0131kaya","Ya\u011fmur Damlalar\u0131"],
+ ["Emine Yazg\u0131","E\u011fitim Koordinat\u00f6r\u00fc \u00b7 Psikolog"],
+ ["Hobi bah\u00e7esi ve k\u00fcmes","Kamp\u00fcs sayfas\u0131nda bo\u015f kutu"],
+ ["Okul servisi arac\u0131","Kamp\u00fcs sayfas\u0131nda bo\u015f kutu"]
+];
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+var y=document.getElementById('yemek');
+GUN.forEach(function(g,i){y.appendChild(el('<div class="yemek"><b>'+g+'</b><input type="text" id="yk'+i+'" placeholder="Kahvalt\u0131"><input type="text" id="yo'+i+'" placeholder="\u00d6\u011fle yeme\u011fi"><input type="text" id="yi'+i+'" placeholder="\u0130kindi"></div>'))});
+var f=document.getElementById('foto');
+KISI.forEach(function(k,i){f.appendChild(el('<div class="fsat"><span class="ad">'+k[0]+'<span class="ro">'+k[1]+'</span></span><select id="ft'+i+'"><option value="">Se\u00e7iniz</option><option>G\u00f6nderece\u011fim</option><option>Bizde var, g\u00f6nderdim</option><option>Bizde yok, \u00e7ekim yapman\u0131z\u0131 istiyoruz</option><option>Sitede yer almas\u0131n</option></select></div>'))});
+
+var KEY='md_form3_v1';
+function all(){return document.querySelectorAll('input,textarea,select')}
+function save(){var o={};all().forEach(function(e){if(!e.id)return;o[e.type=='checkbox'?'c:'+e.id:e.id]=e.type=='checkbox'?e.checked:e.value});
+ try{localStorage.setItem(KEY,JSON.stringify(o));document.getElementById('st').textContent='Kaydedildi \u00b7 '+new Date().toLocaleTimeString('tr-TR')}catch(x){}}
+function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){return}
+ all().forEach(function(e){if(!e.id)return; if(e.type=='checkbox'){if('c:'+e.id in o)e.checked=o['c:'+e.id]} else if(e.id in o)e.value=o[e.id]})}
+load();
+all().forEach(function(e){e.addEventListener('input',save);e.addEventListener('change',save)});
+if(!document.getElementById('onay_tarih').value){document.getElementById('onay_tarih').value=new Date().toISOString().slice(0,10)}
+
+var DOSYA='Minik-Dehalar-Kalan-Eksik-Bilgiler';
+function bugun(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function belgeHTML(){
+ var t=buildText().split('\n'), g='', baslik=true;
+ for(var i=0;i<t.length;i++){
+  var l=t[i].trim();
+  if(!l){g+='<div style="height:8px"></div>';continue;}
+  if(/^\d+\)/.test(l)){g+='<h2 style="font:600 15pt Calibri,sans-serif;color:#1C2A6B;margin:18pt 0 6pt;border-bottom:1.5pt solid #FFC61A;padding-bottom:3pt">'+esc(l)+'</h2>';continue;}
+  if(baslik&&/MİNİK DEHALAR/.test(l)){g+='<h1 style="font:700 19pt Calibri,sans-serif;color:#1C2A6B;margin:0 0 2pt">'+esc(l)+'</h1>';baslik=false;continue;}
+  if(/^\(Mozaik Film\)$/.test(l)){g+='<p style="font:600 10pt Calibri,sans-serif;color:#0B78BF;letter-spacing:1pt;margin:0 0 14pt">MOZAİK FİLM · WEB TASARIM</p>';continue;}
+  if(/^- /.test(l)){g+='<p style="font:11pt Calibri,sans-serif;margin:2pt 0 2pt 14pt">• '+esc(l.slice(2))+'</p>';continue;}
+  var k=l.indexOf(':');
+  if(k>0&&k<40){g+='<p style="font:11pt Calibri,sans-serif;margin:3pt 0"><b style="color:#1C2A6B">'+esc(l.slice(0,k+1))+'</b> '+esc(l.slice(k+1))+'</p>';continue;}
+  g+='<p style="font:11pt Calibri,sans-serif;margin:3pt 0">'+esc(l)+'</p>';
+ }
+ return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Minik Dehalar Bilgi Formu</title></head>'
+  +'<body style="font-family:Calibri,sans-serif"><div style="height:6pt;background:#FFC61A;margin-bottom:12pt"></div>'+g
+  +'<p style="font:9pt Calibri,sans-serif;color:#777;margin-top:24pt;border-top:1pt solid #ccc;padding-top:6pt">Minik Dehalar Kreş ve Gündüz Bakımevi · Hazırlayan: Mozaik Film · '+bugun()+'</p></body></html>';
+}
+function indir(blob,ad){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
+function wordInd(){
+ var b=new Blob(['\ufeff'+belgeHTML()],{type:'application/msword'});
+ indir(b, DOSYA+'.doc');
+ document.getElementById('st').textContent='Word belgesi indirildi. WhatsApp’tan gönderebilirsiniz.';
+}
+function pdfInd(){
+ var w=window.open('','_blank');
+ if(!w){document.getElementById('st').textContent='Tarayıcı yeni sekmeyi engelledi. Word olarak indirmeyi deneyin.';return;}
+ w.document.write(belgeHTML().replace('</head>','<style>@page{margin:18mm}</style></head>'));
+ w.document.title=DOSYA;
+ w.document.close();
+ setTimeout(function(){w.focus();w.print();},400);
+ document.getElementById('st').textContent='Yazdırma ekranında “PDF olarak kaydet”i seçin.';
+}
+
+
+function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
+function line(l,val){return val?l+': '+val+'\n':''}
+function buildText(){
+ var s='M\u0130N\u0130K DEHALAR WEB S\u0130TES\u0130 \u2013 KALAN EKS\u0130K B\u0130LG\u0130LER\n(Mozaik Film)\n\n';
+ s+='1) HAFTALIK YEMEK L\u0130STES\u0130\n';
+ GUN.forEach(function(g,i){ if(v('yk'+i)||v('yo'+i)||v('yi'+i)) s+='- '+g+' | Kahvalt\u0131: '+v('yk'+i)+' | \u00d6\u011fle: '+v('yo'+i)+' | \u0130kindi: '+v('yi'+i)+'\n'; });
+ s+=line('Men\u00fc notu',v('menu_not'));
+ s+='\n2) FOTO\u011eRAFLAR\n';
+ KISI.forEach(function(k,i){ if(v('ft'+i)) s+='- '+k[0]+' ('+k[1]+'): '+v('ft'+i)+'\n'; });
+ s+=line('Ne zaman',v('foto_ne_zaman'));
+ s+='\n3) TAR\u0130HLER\n'+line('Veli toplant\u0131s\u0131',v('t_toplanti'))+line('Y\u0131l sonu \u015fenli\u011fi',v('t_senlik'))+line('Ek tarih',v('t_ek'));
+ s+='\n4) KADRO\n'+line('Bak\u0131m personeli say\u0131s\u0131',v('bakim'));
+ s+='\n5) ONAY\n'+line('Dolduran',v('onay_ad'))+line('G\u00f6revi',v('onay_gorev'))+line('Tarih',v('onay_tarih'));
+ s+='Onay: '+(document.getElementById('onay_chk').checked?'ONAYLANDI':'ONAY KUTUSU \u0130\u015eARETLENMED\u0130')+'\n'+line('Notlar',v('notlar'));
+ return s}
+function go(){var t=buildText();
+ if(!document.getElementById('onay_chk').checked){if(!confirm('Onay kutusu i\u015faretlenmemi\u015f. Yine de g\u00f6ndermek istiyor musunuz?'))return}
+ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function kop(){var t=buildText();
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();document.getElementById('st').textContent='Form metni kopyaland\u0131.'}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('st').textContent='Form metni kopyaland\u0131.'},fb)}else fb()}
+</script>
+</body>
+</html>
