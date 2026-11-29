@@ -45,11 +45,11 @@ header>div>a[aria-label*="ana sayfa"] img{height:50px!important}
 <script>try{if(sessionStorage.getItem('mdx')){document.documentElement.className+=' mz-in';sessionStorage.removeItem('mdx')}}catch(e){}</script>
 <style>/* mozaik-gecis */
 #mz{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden;transform:translateX(-101%);visibility:hidden}
-#mz::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;width:200vw;background:repeating-linear-gradient(90deg, #5FD6F7 calc(100vw*0/9) calc(100vw*1/9), #46C7E8 calc(100vw*1/9) calc(100vw*2/9), #7FD6A8 calc(100vw*2/9) calc(100vw*3/9), #B7E57C calc(100vw*3/9) calc(100vw*4/9), #FFE27A calc(100vw*4/9) calc(100vw*5/9), #FFC24D calc(100vw*5/9) calc(100vw*6/9), #FFA785 calc(100vw*6/9) calc(100vw*7/9), #FF9CC8 calc(100vw*7/9) calc(100vw*8/9), #C3A9EE calc(100vw*8/9) calc(100vw*9/9));animation:mzflow .9s linear infinite;animation-delay:var(--mzph,0ms)}
+#mz::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;width:200vw;background:repeating-linear-gradient(90deg, #5FD6F7 calc(100vw*0/9) calc(100vw*1/9), #46C7E8 calc(100vw*1/9) calc(100vw*2/9), #7FD6A8 calc(100vw*2/9) calc(100vw*3/9), #B7E57C calc(100vw*3/9) calc(100vw*4/9), #FFE27A calc(100vw*4/9) calc(100vw*5/9), #FFC24D calc(100vw*5/9) calc(100vw*6/9), #FFA785 calc(100vw*6/9) calc(100vw*7/9), #FF9CC8 calc(100vw*7/9) calc(100vw*8/9), #C3A9EE calc(100vw*8/9) calc(100vw*9/9));animation:mzflow .55s linear infinite;animation-delay:var(--mzph,0ms)}
 @keyframes mzflow{from{transform:translateX(0)}to{transform:translateX(100vw)}}
-#mz.in{visibility:visible;pointer-events:auto;transform:translateX(0);transition:transform .5s cubic-bezier(.6,0,1,.6)}
+#mz.in{visibility:visible;pointer-events:auto;transform:translateX(0);transition:transform .28s cubic-bezier(.6,0,1,.6)}
 html.mz-in #mz{visibility:visible;transform:translateX(0)}
-html.mz-in #mz.out{transform:translateX(101%);transition:transform .6s cubic-bezier(0,.45,.4,1)}
+html.mz-in #mz.out{transform:translateX(101%);transition:transform .34s cubic-bezier(0,.45,.4,1)}
 @media (prefers-reduced-motion:reduce){#mz{display:none}}
 </style>
 </head>
@@ -81,11 +81,11 @@ render(h(Page,{}),document.getElementById('app'));
 (function(){
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var root=document.documentElement, mz=document.getElementById('mz');
-function phase(){root.style.setProperty('--mzph',-(Date.now()%900)+'ms');}
+function phase(){root.style.setProperty('--mzph',-(Date.now()%550)+'ms');}
 function enter(){if(!mz)return;if(reduce||!root.classList.contains('mz-in')){root.classList.remove('mz-in');return;}
-requestAnimationFrame(function(){mz.classList.add('out');setTimeout(function(){root.classList.remove('mz-in');mz.classList.remove('out');},650);});}
+requestAnimationFrame(function(){mz.classList.add('out');setTimeout(function(){root.classList.remove('mz-in');mz.classList.remove('out');},370);});}
 function leave(href){phase();mz.offsetWidth;mz.classList.add('in');try{sessionStorage.setItem('mdx','1');}catch(e){}
-setTimeout(function(){location.href=href;},480);}
+setTimeout(function(){location.href=href;},260);}
 document.addEventListener('click',function(e){
 if(reduce||!mz||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 var a=e.target.closest?e.target.closest('a[href]'):null;
