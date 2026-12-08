@@ -331,50 +331,41 @@ def build(L, page):
         desc = t('Learn to make your own videos, designs, websites and ad copy with Claude. Online course, one-to-one training and team training for companies, by Bilal Rahat, founder of Mozaik Film.',
                  "Videonu, tasarımını, web siteni ve reklam metinlerini Claude ile kendin üretmeyi öğren. Online kurs, birebir eğitim ve şirketlere kurumsal Claude eğitimi; Mozaik Film'in kurucusu Bilal Rahat'tan.",
                  'تعلّم صنع الفيديوهات والتصاميم والمواقع والنصوص الإعلانية بنفسك مع Claude. دورة عبر الإنترنت وتدريب فردي وتدريب للشركات، مع بلال راحت مؤسس موزاييك فيلم.')
-        blocks = [
-            (t('Web design', 'Web tasarım', 'تصميم المواقع'), t('Build and publish your own site.', 'Kendi siteni kur ve yayına al.', 'ابنِ موقعك وانشره بنفسك.'),
-             [t('Company, menu and portfolio sites', 'Kurumsal, menü ve portfolyo siteleri', 'مواقع الشركات والقوائم والملفات'),
-              t('Free publishing and your own domain', 'Ücretsiz yayın ve kendi alan adın', 'نشر مجاني ونطاقك الخاص'),
-              t('WhatsApp and form connections', 'WhatsApp ve form bağlantıları', 'ربط واتساب والنماذج'),
-              t('This site was built with Claude', 'Bu site de Claude ile kuruldu', 'هذا الموقع نفسه بُني مع Claude')]),
-            (t('Graphic design', 'Grafik tasarım', 'التصميم الجرافيكي'), t('Visuals without a designer.', 'Grafikere gerek kalmadan görseller.', 'تصاميم دون الحاجة إلى مصمم.'),
-             [t('Social media posts and stories', 'Sosyal medya gönderileri ve hikâyeler', 'منشورات وقصص التواصل'),
-              t('Menus, posters and flyers', 'Menü, afiş ve broşürler', 'قوائم وملصقات ومنشورات'),
-              t('Campaign and ad visuals', 'Kampanya ve reklam görselleri', 'صور الحملات والإعلانات'),
-              t('Your own brand colours and fonts', 'Kendi marka renklerin ve yazı tiplerin', 'ألوان وخطوط علامتك')]),
-            (t('Video content', 'Video içerik', 'محتوى الفيديو'), t('Reels from idea to edit.', 'Fikirden kurguya Reels.', 'Reels من الفكرة إلى المونتاج.'),
-             [t('Ideas and scripts that hook', 'Tutan fikirler ve senaryolar', 'أفكار ونصوص جاذبة'),
-              t('Shot list and edit plan', 'Çekim listesi ve kurgu planı', 'قائمة لقطات وخطة مونتاج'),
-              t('Subtitles and on-screen text', 'Altyazı ve ekran yazıları', 'ترجمات ونصوص على الشاشة'),
-              t('A 15-year production workflow', '15 yıllık prodüksiyon düzeni', 'سير عمل إنتاج عمره 15 عامًا')]),
-            (t('Social media & ads', 'Sosyal medya ve reklam', 'التواصل والإعلانات'), t('Write and plan like an agency.', 'Ajans gibi yaz ve planla.', 'اكتب وخطط كوكالة.'),
-             [t('Content calendar for a month', 'Bir aylık içerik takvimi', 'تقويم محتوى لشهر'),
-              t('Captions and hashtags', 'Açıklama metinleri ve hashtagler', 'النصوص والوسوم'),
-              t('Meta and Google ad copy', 'Meta ve Google reklam metinleri', 'نصوص إعلانات Meta وGoogle'),
-              t('Replies to customer messages', 'Müşteri mesajlarına cevaplar', 'الردود على رسائل العملاء')]),
+        th = lambda i: f'/assets/covers/{i}.jpg'
+        grid_ids = ['sN15_wn50vo', 'KCuyGD_9zIA', '_pprm35zhP4', 'g_9RAz1UxJI', 'vNzuvwRNN78', 'SLy5pIf6GoM', 'JT1DtpHhIiQ', 'ewAKlwj5qwY', 'XC8k2a2vnNA']
+        reel_ui = '<span class="rui"><i class="pl" aria-hidden="true"></i><span class="rbar"><i></i></span><b>@mozaikfilm</b></span>'
+        learn = [
+            ('web', t('Web design', 'Web tasarım', 'تصميم المواقع'), t('Your site, live.', 'Kendi siteni yayına al.', 'موقعك على الإنترنت.'),
+             f'<div class="lv web"><div class="brow"><i></i><i></i><i></i><span>bilalrahat.com.tr</span></div><img src="/assets/claude/site-{L}.jpg" alt="bilalrahat.com.tr" loading="lazy"></div>'),
+            ('graphic', t('Graphic design', 'Grafik tasarım', 'التصميم الجرافيكي'), t('Posts and posters, no designer.', 'Grafikersiz gönderi ve afiş.', 'منشورات وملصقات دون مصمم.'),
+             f'<div class="lv post"><img src="/assets/study-02-serum-800.jpg" alt="" loading="lazy"><span class="pe">{t("New season", "Yeni sezon", "موسم جديد")}</span>'
+             f'<b class="ph">{t("Find your glow.", "Işıltını bul.", "اكتشف إشراقتك.")}</b><span class="pp">{t("20% off", "%20 indirim", "خصم 20%")}</span></div>'),
+            ('video', t('Video content', 'Video içerik', 'محتوى الفيديو'), t('Reels from idea to edit.', 'Fikirden kurguya Reels.', 'Reels من الفكرة إلى المونتاج.'),
+             f'<div class="lv reel"><div class="phone"><img src="/assets/claude/reel-baklava.jpg" alt="Reels" loading="lazy">{reel_ui}</div></div>'),
+            ('social', t('Social media & ads', 'Sosyal medya ve reklam', 'التواصل والإعلانات'), t('A month of posts, planned.', 'Bir aylık içerik, planlı.', 'محتوى شهر كامل، مخطط.'),
+             '<div class="lv grid">' + ''.join(f'<img src="{th(i)}" alt="" loading="lazy">' for i in grid_ids) + '</div>'),
         ]
-        who = [t('People who want to make their own content', 'Kendi içeriğini kendi yapmak isteyenler', 'من يريد صنع محتواه بنفسه'),
-               t('Shop and business owners', 'Esnaf ve işletme sahipleri', 'أصحاب المحلات والأعمال'),
-               t('Young people who want to earn with freelance work', 'Freelance iş yapıp kazanmak isteyen gençler', 'الشباب الراغبون في الكسب من العمل الحر'),
-               t('Anyone who wants a website', 'Web sitesi isteyenler', 'كل من يريد موقعًا'),
-               t('Companies and their teams', 'Şirketler ve ekipleri', 'الشركات وفرقها'),
-               t('Anyone curious about AI', 'Yapay zekâyı merak edenler', 'كل من يهتم بالذكاء الاصطناعي')]
+        learn_html = ''.join(f"""
+      <article class="lcard"><span class="num">{i+1:02d}</span>{vis}<h3>{h}</h3><p>{line}</p></article>""" for i, (_, h, line, vis) in enumerate(learn))
+        who = [t('Content creators', 'İçerik üreticileri', 'صنّاع المحتوى'),
+               t('Shop owners', 'Esnaf', 'أصحاب المحلات'),
+               t('Small businesses', 'İşletme sahipleri', 'أصحاب الأعمال'),
+               t('Freelancers', 'Freelance çalışanlar', 'المستقلون'),
+               t('Students', 'Gençler ve öğrenciler', 'الشباب والطلاب'),
+               t('Company teams', 'Şirket ekipleri', 'فرق الشركات'),
+               t('Anyone curious about AI', 'Yapay zekâyı merak edenler', 'المهتمون بالذكاء الاصطناعي')]
         packs = [
             (t('Online course', 'Online kurs', 'دورة عبر الإنترنت'), t('At your own pace', 'Kendi hızında', 'بالسرعة التي تناسبك'), False,
              [t('Pre-registration open', 'Ön kayıt açık', 'التسجيل المسبق مفتوح'),
               t('Video lessons by topic', 'Konu konu video dersler', 'دروس فيديو حسب الموضوع'),
-              t('Ready-made Claude skills included', 'Hazır Claude skill\'leri dahil', 'مهارات Claude جاهزة مشمولة'),
-              t('Pick a topic or take the full course', 'Tek konu ya da tam kurs seçeneği', 'اختر موضوعًا أو الدورة الكاملة'),
-              t('Questions answered on WhatsApp', 'Sorulara WhatsApp\'tan cevap', 'الإجابة عن الأسئلة عبر واتساب')]),
+              t('Ready-made Claude skills', 'Hazır Claude skill\'leri', 'مهارات Claude جاهزة')]),
             (t('One-to-one', 'Birebir eğitim', 'تدريب فردي'), t('On your own work', 'Kendi işin üzerinde', 'على عملك أنت'), True,
-             [t('Online, or in person in İstanbul and Şanlıurfa', 'Online ya da İstanbul ve Şanlıurfa\'da yüz yüze', 'عبر الإنترنت أو حضوريًا في إسطنبول وشانلي أورفا'),
-              t('Built around your business', 'İşine göre hazırlanır', 'مصمم حول عملك'),
-              t('We make your first site, visual and Reels together', 'İlk siteni, görselini ve Reels\'ini birlikte yaparız', 'نصنع معًا موقعك وتصميمك وReels الأولى'),
-              t('Your skills set up for you', 'Sana özel skill\'ler kurulur', 'نجهّز مهاراتك الخاصة')]),
+             [t('Online or in person', 'Online ya da yüz yüze', 'عبر الإنترنت أو حضوريًا'),
+              t('Your first site, visual and Reels', 'İlk siten, görselin ve Reels\'in', 'موقعك وتصميمك وReels الأولى'),
+              t('Skills set up for you', 'Sana özel skill\'ler', 'مهارات مخصصة لك')]),
             (t('Team training', 'Kurumsal eğitim', 'تدريب الشركات'), t('For your company', 'Şirketin için', 'لشركتك'), False,
-             [t('Half-day or full-day sessions', 'Yarım ya da tam gün oturumlar', 'جلسات نصف يوم أو يوم كامل'),
-              t('Marketing, sales and office teams', 'Pazarlama, satış ve ofis ekipleri', 'فرق التسويق والمبيعات والمكاتب'),
-              t('Workflows and skills set up for your company', 'Şirketine özel iş akışları ve skill kurulumu', 'سير عمل ومهارات مخصصة لشركتك'),
+             [t('Half or full day', 'Yarım ya da tam gün', 'نصف يوم أو يوم كامل'),
+              t('Workflows for your team', 'Ekibine özel iş akışları', 'سير عمل لفريقك'),
               t('Follow-up support', 'Eğitim sonrası destek', 'دعم بعد التدريب')]),
         ]
         pack_html = ''.join(f"""
@@ -383,58 +374,74 @@ def build(L, page):
         <p class="price">{sub}</p>
         <ul>{''.join(f'<li>{x}</li>' for x in items)}</ul>
       </article>""" for name, sub, hi, items in packs)
-        steps = [(t('Talk', 'Tanışma', 'التعارف'), t('Tell me what you want to make and where you are starting from.', 'Ne üretmek istediğini ve nereden başladığını anlat.', 'أخبرني ماذا تريد أن تصنع ومن أين تبدأ.')),
-                 (t('Plan', 'Program', 'الخطة'), t('A programme built around your work, not a generic syllabus.', 'Genel bir müfredat değil, işine göre hazırlanmış program.', 'برنامج مبني حول عملك، لا منهج عام.')),
-                 (t('Practice', 'Uygulama', 'التطبيق'), t('We build real work together: a site, a visual, a Reels.', 'Gerçek işler üretiriz: bir site, bir görsel, bir Reels.', 'نصنع أعمالًا حقيقية معًا: موقع وتصميم وReels.')),
-                 (t('Keep going', 'Devam', 'الاستمرار'), t('You leave with ready-made skills and support for your questions.', 'Hazır skill\'lerle ve sorularına destekle devam edersin.', 'تغادر بمهارات جاهزة ودعم لأسئلتك.'))]
-        body = page_hero(NAV['claude'], t('Stop paying for every post.', 'Her içerik için para ödeme.', 'توقف عن الدفع مقابل كل منشور.'),
-                         t('Make it yourself with Claude.', "Claude ile kendin üret.", 'اصنعه بنفسك مع Claude.'),
-                         t("I have run a production agency for 15 years. Today I make most of our websites, designs and video plans with Claude, and I teach you to do the same: instead of paying a video editor, a social media manager or a designer, produce it yourself.",
-                           "15 yıldır prodüksiyon ajansı işletiyorum. Bugün web sitelerimizin, tasarımlarımızın ve video planlarımızın çoğunu Claude ile yapıyorum ve sana da bunu öğretiyorum: video editörüne, sosyal medya uzmanına ya da grafikere para vermek yerine kendin üret.",
-                           'أدير وكالة إنتاج منذ 15 عامًا. اليوم أصنع معظم مواقعنا وتصاميمنا وخطط الفيديو مع Claude، وأعلّمك أن تفعل الشيء نفسه: بدل أن تدفع لمحرر فيديو أو مدير تواصل أو مصمم، اصنعه بنفسك.')).replace(
-            '</p>\n  </div>\n</section>',
-            f'</p>\n    <div class="ctas"><a class="box solid" href="{wa_course}">{t("Ask about the course", "Kurs hakkında bilgi al", "اسأل عن الدورة")} {ext}</a>'
-            f'<a class="box" href="#kurumsal">{t("Training for companies", "Şirketler için eğitim", "تدريب للشركات")} {arrow}</a></div>\n  </div>\n</section>', 1) + \
+        steps = [(t('Talk', 'Tanışma', 'التعارف'), t('What do you want to make?', 'Ne üretmek istiyorsun?', 'ماذا تريد أن تصنع؟')),
+                 (t('Plan', 'Program', 'الخطة'), t('Built around your work.', 'İşine göre hazırlanır.', 'مبني حول عملك.')),
+                 (t('Practice', 'Uygulama', 'التطبيق'), t('We make real work together.', 'Gerçek işler üretiriz.', 'نصنع أعمالًا حقيقية.')),
+                 (t('Keep going', 'Devam', 'الاستمرار'), t('Skills and support stay with you.', 'Skill\'ler ve destek seninle.', 'المهارات والدعم معك.'))]
+        team = [t('Marketing', 'Pazarlama', 'التسويق'), t('Sales', 'Satış', 'المبيعات'), t('Office', 'Ofis', 'المكتب'), t('Management', 'Yönetim', 'الإدارة')]
+        body = f"""
+<section class="phero chero">
+  <div class="wrap">
+    <div class="ctext">
+      <p class="crumbs"><a href="{U('home')}">Bilal Rahat</a> / {NAV['claude']}</p>
+      <p class="eyebrow">{NAV['claude']}</p>
+      <h1>{t('Stop paying for every post.', 'Her içerik için para ödeme.', 'توقف عن الدفع مقابل كل منشور.')}<span class="sub">{t('Make it yourself with Claude.', 'Claude ile kendin üret.', 'اصنعه بنفسك مع Claude.')}</span></h1>
+      <p class="lead">{t('Websites, designs and Reels: I teach you the way I make them at my agency.', 'Web sitesi, tasarım ve Reels: ajansımda nasıl üretiyorsam sana öyle öğretiyorum.', 'مواقع وتصاميم وReels: أعلّمك كما أصنعها في وكالتي.')}</p>
+      <div class="ctas"><a class="box solid" href="{wa_course}">{t("Ask about the course", "Kurs hakkında bilgi al", "اسأل عن الدورة")} {ext}</a><a class="box" href="#kurumsal">{t("Training for companies", "Şirketler için eğitim", "تدريب للشركات")} {arrow}</a></div>
+    </div>
+    <figure class="devices">
+      <div class="laptop"><div class="scr"><img src="/assets/claude/site-{L}.jpg" alt="bilalrahat.com.tr"></div><i class="base"></i></div>
+      <div class="phone"><img src="/assets/claude/reel-grill.jpg" alt="Reels">{reel_ui}</div>
+      <figcaption>{t('This site was built with Claude.', 'Bu site Claude ile kuruldu.', 'هذا الموقع بُني مع Claude.')}</figcaption>
+    </figure>
+  </div>
+</section>""" + \
             band('learn', t('What you will learn', 'Neler öğreneceksin', 'ماذا ستتعلم'), t('Four kinds of work.', 'Dört iş alanı.', 'أربعة مجالات عمل.'),
-                 t('Every lesson ends with something you made.', 'Her ders, senin ürettiğin bir işle biter.', 'كل درس ينتهي بشيء صنعته.'),
-                 f'<div class="blocks">{block_html(blocks)}\n    </div>') + \
-            band('who', t('Who it is for', 'Kimler için', 'لمن هذا التدريب'), t('No coding. No design background.', 'Kod bilgisi yok. Tasarım geçmişi yok.', 'بلا برمجة. بلا خلفية تصميم.'),
-                 t('Just a computer and a Claude account.', 'Bir bilgisayar ve bir Claude hesabı yeter.', 'يكفي حاسوب وحساب Claude.'),
-                 '<ol class="qs">' + ''.join(f'<li>{w}</li>' for w in who) + '</ol>') + \
-            band('formats', t('Formats', 'Eğitim seçenekleri', 'صيغ التدريب'), t('Three ways to learn.', 'Öğrenmenin üç yolu.', 'ثلاث طرق للتعلم.'),
-                 t('Pick the one that fits.', 'Sana uyanı seç.', 'اختر ما يناسبك.'),
+                 t('Every lesson ends with something you made.', 'Her ders, ürettiğin bir işle biter.', 'كل درس ينتهي بشيء صنعته.'),
+                 f'<div class="lcards">{learn_html}\n    </div>') + \
+            band('who', t('Who it is for', 'Kimler için', 'لمن هذا التدريب'), t('No coding. No design background.', 'Kod yok. Tasarım bilgisi gerekmez.', 'بلا برمجة. بلا خلفية تصميم.'),
+                 t('A computer and a Claude account are enough.', 'Bir bilgisayar ve Claude hesabı yeter.', 'يكفي حاسوب وحساب Claude.'),
+                 '<div class="chips">' + ''.join(f'<span>{w}</span>' for w in who) + '</div>') + \
+            band('formats', t('Formats', 'Eğitim seçenekleri', 'صيغ التدريب'), t('Three ways to learn.', 'Öğrenmenin üç yolu.', 'ثلاث طرق للتعلم.'), '',
                  f'<div class="packs">{pack_html}\n    </div>'
-                 f'<p class="note">{t("Prices depend on the topic and scope, with a full-course option. Ask on WhatsApp and you get an answer within one working day.", "Fiyat konuya ve kapsama göre değişir; tam kurs seçeneği de var. WhatsApp\'tan sor, bir iş günü içinde cevap al.", "تختلف الأسعار حسب الموضوع والنطاق، مع خيار الدورة الكاملة. اسأل عبر واتساب وتحصل على الرد خلال يوم عمل واحد.")}</p>') + \
+                 f'<p class="note">{t("Price depends on scope. Ask on WhatsApp, answer within one working day.", "Fiyat kapsama göre değişir. WhatsApp\'tan sor, bir iş günü içinde cevap al.", "السعر حسب النطاق. اسأل عبر واتساب والرد خلال يوم عمل.")}</p>') + \
             f"""
 <section class="band" id="kurumsal">
   <div class="wrap one">
     <div>
       <p class="eyebrow">{t('For companies', 'Şirketler için', 'للشركات')}</p>
-      <h2>{t('Your team, twice as fast.', 'Ekibin, işini yarı sürede yapsın.', 'فريقك، بنصف الوقت.')}<span class="sub">{t('With the workflows I use in my own agency.', 'Kendi ajansımda kullandığım düzenle.', 'بسير العمل الذي أستخدمه في وكالتي.')}</span></h2>
-      <p class="lead" style="margin-top:26px">{t('At Mozaik Film, Claude now drafts scripts, plans content calendars, writes ad copy and builds websites alongside our team. I bring that setup to your company: hands-on training on your own tasks, plus skills set up for the work your team does every day.', "Mozaik Film'de Claude artık ekibimizle birlikte senaryo yazıyor, içerik takvimi planlıyor, reklam metni hazırlıyor ve web sitesi kuruyor. Bu düzeni şirketine getiriyorum: ekibinin kendi işleri üzerinde uygulamalı eğitim ve her gün yaptığı işler için kurulan skill'ler.", 'في موزاييك فيلم، يكتب Claude اليوم النصوص ويخطط تقاويم المحتوى ويكتب الإعلانات ويبني المواقع مع فريقنا. أنقل هذا النظام إلى شركتك: تدريب عملي على مهام فريقك، ومهارات مُعدّة لعمله اليومي.')}</p>
+      <h2>{t('Your team, twice as fast.', 'Ekibin, işini yarı sürede yapsın.', 'فريقك، بنصف الوقت.')}</h2>
+      <p class="lead" style="margin-top:22px">{t('The Claude setup we use at Mozaik Film, trained on your own tasks.', "Mozaik Film'de kullandığımız Claude düzeni, ekibinin kendi işleri üzerinde.", 'نظام Claude الذي نستخدمه في موزاييك فيلم، على مهام فريقك.')}</p>
       <div class="ctas">
         <a class="box solid" href="{wa_corp}">{t('Request a team training', 'Kurumsal eğitim teklifi al', 'اطلب تدريبًا لفريقك')} {ext}</a>
         <a class="box" href="mailto:{EMAIL}?subject={quote(t('Team training', 'Kurumsal Claude eğitimi', 'تدريب الشركات'))}">{t('Email', 'E-posta', 'البريد')} {ext}</a>
       </div>
-      <p class="note">{t('You get a written programme and quote within one working day.', 'Bir iş günü içinde yazılı program ve teklif gönderilir.', 'تصلك خطة مكتوبة وعرض سعر خلال يوم عمل واحد.')}</p>
     </div>
-    <ul class="flow">
-      <li><span class="num">01</span><b>{t('Marketing', 'Pazarlama', 'التسويق')}</b><p>{t('Content calendars, captions, ad copy, visuals', 'İçerik takvimi, açıklamalar, reklam metni, görseller', 'تقاويم المحتوى والنصوص والإعلانات والصور')}</p></li>
-      <li><span class="num">02</span><b>{t('Sales', 'Satış', 'المبيعات')}</b><p>{t('Proposals, offers and customer replies', 'Teklifler, kampanyalar ve müşteri cevapları', 'العروض والردود على العملاء')}</p></li>
-      <li><span class="num">03</span><b>{t('Office', 'Ofis', 'المكتب')}</b><p>{t('Reports, documents and spreadsheets', 'Raporlar, belgeler ve tablolar', 'التقارير والمستندات والجداول')}</p></li>
-      <li><span class="num">04</span><b>{t('Management', 'Yönetim', 'الإدارة')}</b><p>{t('Where AI saves your team the most time', 'Yapay zekânın ekibine en çok zaman kazandıracağı yerler', 'أين يوفر الذكاء الاصطناعي أكثر وقت لفريقك')}</p></li>
-    </ul>
+    <ul class="tgrid">{''.join(f'<li><span class="num">{i+1:02d}</span><b>{x}</b></li>' for i, x in enumerate(team))}</ul>
   </div>
 </section>""" + \
             band('process', t('Process', 'Süreç', 'طريقة العمل'), t('How the training runs.', 'Eğitim nasıl ilerler.', 'كيف يسير التدريب.'), '',
-                 f'<ol class="steps">{steps_html(steps)}</ol>') + \
-            studio_band(t, ext) + f"""
+                 f'<ol class="steps">{steps_html(steps)}</ol>', ' csteps') + f"""
+<section class="band" id="studio">
+  <div class="wrap mini">
+    <div class="portrait"><img src="/assets/bilal-rahat.jpg" alt="Bilal Rahat" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">{t('Your trainer', 'Eğitmen', 'المدرّب')}</p>
+      <h2>Bilal Rahat<span class="sub">{t('Founder, Mozaik Film', "Mozaik Film'in kurucusu", 'مؤسس موزاييك فيلم')}</span></h2>
+      <div class="facts">
+        <div><b>15</b><span>{t('Years in production', 'Yıllık prodüksiyon', 'عامًا في الإنتاج')}</span></div>
+        <div><b>500+</b><span>{t('Brands served', 'Marka', 'علامة تجارية')}</span></div>
+        <div><b>10+</b><span>{t('Person team', 'Kişilik ekip', 'فريق')}</span></div>
+        <div><b>2</b><span>{t('Offices', 'Ofis: İstanbul, Şanlıurfa', 'مكتبان')}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band" id="start">
   <div class="wrap cta">
     <div>
       <p class="eyebrow">{t('Start', 'Başla', 'ابدأ')}</p>
       <h2>{t('Tell me what you want to make.', 'Ne üretmek istediğini yaz.', 'أخبرني ماذا تريد أن تصنع.')}</h2>
-      <p class="lead" style="margin-top:22px">{t('Course, one-to-one or team training: send a message and I will suggest the right start.', 'Kurs, birebir ya da kurumsal eğitim: mesaj at, sana doğru başlangıcı önereyim.', 'دورة أو تدريب فردي أو للشركات: أرسل رسالة وسأقترح البداية المناسبة.')}</p>
     </div>
     <div class="ctas" style="margin-top:0">
       <a class="box solid" href="{wa_course}">WhatsApp {ext}</a>
