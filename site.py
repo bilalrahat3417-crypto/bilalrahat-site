@@ -290,33 +290,111 @@ def build(L, page):
             m = media(slug, h, fallback=(t('Mozaik Film', 'Mozaik Film', 'موزاييك فيلم'), f'{i+1:02d}'))
             cards += f'''
       <a class="disc" href="{U(p)}"><div class="m">{m}</div><div class="b"><span class="num">{i+1:02d}</span><h3>{h}</h3><p>{line}</p><span class="tlink">{t('Open', 'Aç', 'افتح')} {arrow}</span></div></a>'''
-        home_pick = [v for v in refs.VIDEOS if v['v'] in ('y8e8dVpC8Y8', 'CaEpDxcQTCc', 'gI_szqyD9NU', 'JT1DtpHhIiQ', '1r3RrJj6mlE', 'uEO5Zouc2eI')]
-        clients = ['National Geographic', 'New York Times', 'Nissan', 'Bahçeşehir Koleji', 'Öztiryakiler', 'Gapsan Tekstil', 'Transfomax', 'Ferat Dalgıç Pompa']
-        body = f'''
-<section class="hero">
-  {media('amber', t('Amber perfume bottle rendered in Blender', "Blender'da render edilmiş amber parfüm şişesi", 'زجاجة عطر عنبرية مصنوعة في Blender'), eager=True)}
-  <div class="wrap">
-    <p class="eyebrow">{t('Film · CGI · Drone · Photo · Digital', 'Film · CGI · Drone · Fotoğraf · Dijital', 'أفلام · CGI · درون · تصوير · رقمي')}</p>
-    <h1>{t('One director.', 'Tek yönetmen.', 'مخرج واحد.')}<span class="sub">{t('Every way a brand needs to be seen.', 'Bir markanın görünmesi gereken her yol.', 'بكل الطرق التي تحتاج العلامة أن تُرى بها.')}</span></h1>
-    <p class="lead">{t('Commercials, 3D product films, FPV drone, photography, websites and ad campaigns. Since 2009, with the Mozaik Film team behind every project.', "Reklam filmleri, 3D ürün filmleri, FPV drone, fotoğraf, web siteleri ve reklam kampanyaları. 2009'dan beri, her projenin arkasında Mozaik Film ekibiyle.", 'إعلانات وأفلام منتجات ثلاثية الأبعاد ودرون FPV وتصوير ومواقع وحملات إعلانية. منذ 2009، مع فريق موزاييك فيلم خلف كل مشروع.')}</p>
-    <a class="tlink" href="#disciplines">{t('See what I make', 'Neler ürettiğimi görün', 'شاهد ما أصنعه')} {arrow}</a>
-    <p style="margin-top:22px"><a class="tlink" href="{U('claude')}">{t('New: learn to make it yourself with Claude', 'Yeni: Claude ile kendin üretmeyi öğren', 'جديد: تعلّم أن تصنعه بنفسك مع Claude')} {arrow}</a></p>
+        tiles = [
+            ('claude', 'claude', 'spark', NAV['claude'], True),
+            ('film', 'film', 'film', t('Commercials', 'Reklam Filmi', 'أفلام إعلانية'), False),
+            ('cgi', 'cgi', 'cgi', t('3D Product CGI', '3D Ürün CGI', 'CGI للمنتجات'), False),
+            ('drone', 'drone', 'drone', t('FPV Drone', 'FPV Drone', 'درون FPV'), False),
+            ('photo', 'photo', 'photo', t('Product Photo', 'Ürün Fotoğrafı', 'تصوير المنتجات'), False),
+            ('web', 'digital', 'digital', t('Websites', 'Web Sitesi', 'مواقع الويب'), False),
+            ('social', 'digital', 'social', t('Social Media', 'Sosyal Medya', 'التواصل الاجتماعي'), False),
+            ('ads', 'digital', 'ads', t('Meta & Google Ads', 'Meta ve Google Reklam', 'إعلانات Meta وGoogle'), False),
+            ('logo', 'cgi', 'logo', t('Logo Animation', 'Logo Animasyonu', 'تحريك الشعار'), False),
+            ('corporate', 'film', 'corp', t('Corporate Film', 'Kurumsal Film', 'فيلم مؤسسي'), False),
+            ('presenter', 'film', 'mic', t('Presenter Shoot', 'Sunuculu Çekim', 'تصوير مع مذيع'), False),
+            ('qr', 'digital', 'qr', t('QR Menu', 'QR Menü', 'قائمة QR'), False),
+        ]
+        tiles_html = ''.join(f"""
+      <a class="qtile" href="{U(p)}"><img src="/assets/tiles/{k}.jpg" alt="" loading="lazy">{'<em>' + t('New', 'Yeni', 'جديد') + '</em>' if new else ''}<span class="ql">{ic(i, 16)}{lab}</span></a>""" for k, p, i, lab, new in tiles)
+        home_pick = [v for v in refs.VIDEOS if v['v'] in ('y8e8dVpC8Y8', 'CaEpDxcQTCc', 'gI_szqyD9NU', 'JT1DtpHhIiQ', '1r3RrJj6mlE', 'uEO5Zouc2eI', 'HUCT3fpMwro', 'a79fNtnx72c', 'SLy5pIf6GoM')]
+
+        def ccard(v):
+            client = L3(v['client'])
+            year = refs.YEAR.get(v['v'])
+            thumb = f"/assets/covers/{v['v']}.jpg" if os.path.exists(f"assets/covers/{v['v']}.jpg") else f"https://i.ytimg.com/vi/{v['v']}/hqdefault.jpg"
+            return f"""
+        <button type="button" class="ccard" data-yt="{v['v']}"><span class="cm"><img src="{thumb}" alt="{client}" loading="lazy"><b class="lime">{t(*refs.KIND[v['kind']])}{' · ' + str(year) if year else ''}</b><span class="pi" aria-hidden="true"></span></span><span class="ct">{client}</span></button>"""
+        carousel = ''.join(ccard(v) for v in home_pick)
+
+        seen = set()
+
+        def panel(pid, d, h, sub):
+            vids = [v for v in refs.VIDEOS if d in v['discs'] and v['v'] not in seen and os.path.exists(f"assets/covers/{v['v']}.jpg")]
+            vids.sort(key=lambda v: not v.get('feat'))
+            seen.update(v['v'] for v in vids[:5])
+            cells = ''.join(f"""<button type="button" class="pc" data-yt="{v['v']}"><img src="{f"/assets/covers/{v['v']}.jpg" if os.path.exists(f"assets/covers/{v['v']}.jpg") else f"https://i.ytimg.com/vi/{v['v']}/hqdefault.jpg"}" alt="{L3(v['client'])}" loading="lazy"><span>{L3(v['client'])}</span></button>""" for v in vids[:5])
+            return f"""
+    <article class="panel" id="{pid}">
+      <div class="ph"><div><h3>{h}</h3><p>{sub}</p></div><a class="pill" href="{U('references')}">{t('See all', 'Tümünü gör', 'عرض الكل')} <span aria-hidden="true">›</span></a></div>
+      <div class="mosaic">{cells}</div>
+    </article>"""
+        panels = [
+            ('p-film', 'film', t('Commercials & corporate films', 'Reklam ve kurumsal filmler', 'إعلانات وأفلام مؤسسية'), t('Scripted to sell, shot and finished by one team.', 'Satmak için yazılır, tek ekip çeker ve bitirir.', 'مكتوبة لتبيع، يصوّرها وينهيها فريق واحد.')),
+            ('p-drone', 'drone', t('Drone & aerial', 'Drone ve hava çekimi', 'الدرون والتصوير الجوي'), t('Sites, campuses and venues seen from above.', 'Şantiyeler, kampüsler ve mekânlar yukarıdan.', 'مواقع وحرم وأماكن من الأعلى.')),
+            ('p-digital', 'digital', t('Social & digital', 'Sosyal medya ve dijital', 'التواصل والرقمي'), t('Reels, campaigns and content for restaurants and brands.', 'Restoran ve markalar için Reels, kampanya ve içerik.', 'Reels وحملات ومحتوى للمطاعم والعلامات.')),
+        ]
+        chips = ''.join(f'<a class="chip" href="#{pid}">{ic(d if d != "film" else "film", 14)}{h}</a>' for pid, d, h, _ in panels)
+        clients = ['National Geographic', 'New York Times', 'Nissan', 'Bahçeşehir Koleji', 'Öztiryakiler', 'Gapsan Tekstil', 'Transfomax', 'Ferat Dalgıç Pompa', 'Şanlıurfa Büyükşehir', 'Miroğlu Künefe', 'Taşsaray', 'Ceramo Seramik']
+        svc_opts = [t('Commercial', 'Reklam filmi', 'فيلم إعلاني'), t('3D product CGI', '3D ürün CGI', 'CGI للمنتج'), t('FPV drone', 'FPV drone', 'درون FPV'), t('Photography', 'Fotoğraf', 'تصوير'), t('Website', 'Web sitesi', 'موقع ويب'), t('Social media & ads', 'Sosyal medya ve reklam', 'تواصل وإعلانات'), NAV['claude']]
+        sugg = [
+            (t('A 3D ad film for my product', 'Ürünüm için 3D reklam filmi', 'فيلم إعلاني ثلاثي الأبعاد لمنتجي'), svc_opts[1]),
+            (t('FPV drone film of my venue', 'Mekânım için FPV drone çekimi', 'فيلم درون FPV لمكاني'), svc_opts[2]),
+            (t('A website for my business', 'İşletmeme web sitesi', 'موقع لعملي'), svc_opts[4]),
+        ]
+        body = f"""
+<section class="ohero">
+  <div class="oin">
+    <h1 class="grad">{t('Tell me your project. We film the rest.', 'Projeni anlat, gerisini biz çekelim.', 'أخبرني بمشروعك، والباقي علينا.')}</h1>
+    <p class="osub">{t('Commercials, 3D CGI, FPV drone, photo and web. With the Mozaik Film team since 2009.', "Reklam filmi, 3D CGI, FPV drone, fotoğraf ve web. 2009'dan beri Mozaik Film ekibiyle.", 'إعلانات وCGI ودرون FPV وتصوير وويب. مع فريق موزاييك فيلم منذ 2009.')}</p>
+    <form class="prompt" id="pform" data-hi="{t('Hi Bilal, ', 'Merhaba Bilal, ', 'مرحبًا بلال، ')}">
+      <textarea name="q" rows="2" placeholder="{t('What do you want to make? e.g. a 30-second Reels ad for my restaurant…', 'Ne üretmek istiyorsun? Ör: Restoranım için 30 saniyelik Reels reklamı…', 'ماذا تريد أن تصنع؟ مثلًا: إعلان Reels لمطعمي مدته 30 ثانية…')}" aria-label="{t('Your project', 'Projen', 'مشروعك')}"></textarea>
+      <div class="prow">
+        <a class="pbtn" href="{U('references')}" aria-label="{NAV['references']}">{ic('references', 16)}</a>
+        <span class="sp"></span>
+        <label class="sel">{ic('spark', 14)}<select name="svc" aria-label="{t('Service', 'Hizmet', 'الخدمة')}"><option value="">{t('Service', 'Hizmet seç', 'الخدمة')}</option>{''.join(f'<option>{o}</option>' for o in svc_opts)}</select></label>
+        <span class="wa">{ic('wa', 16)} WhatsApp</span>
+        <button type="submit" class="send" aria-label="{t('Send on WhatsApp', "WhatsApp'tan gönder", 'أرسل عبر واتساب')}">{ic('up')}</button>
+      </div>
+    </form>
+    <div class="sugg">{''.join(f'<button type="button" data-fill="{q}" data-svc="{sv}">{q} <span aria-hidden="true">↖</span></button>' for q, sv in sugg)}</div>
   </div>
 </section>
 
-<section class="clients" aria-label="{t('Productions for', 'Çalıştığımız markalar', 'إنتاجات لصالح')}">
-  <div class="wrap"><small>{t('Productions for', 'Çalıştığımız markalar', 'إنتاجات لصالح')}</small>{''.join(f'<span>{c}</span>' for c in clients)}</div>
+<section class="osec">
+  <h2 class="oh">{t('What shall we make?', 'Ne üretelim?', 'ماذا نصنع؟')}</h2>
+  <div class="qgrid">{tiles_html}
+  </div>
 </section>
-''' + band('disciplines', t('What I make', 'Ne üretiyorum?', 'ماذا أصنع'),
-           t('Seven ways to work together.', 'Birlikte çalışmanın yedi yolu.', 'سبع طرق للعمل معًا.'),
-           t('Each with its own page.', 'Her birinin kendi sayfası var.', 'لكلٍّ منها صفحته.'),
-           f'<div class="discs">{cards}\n    </div>') + \
-        band('work', t('From the archive', 'Arşivden seçmeler', 'من الأرشيف'),
-             t('Fifteen years of films.', '15 yılın filmlerinden.', 'خمسة عشر عامًا من الأفلام.'),
-             t('Each shot with the technology of its year.', 'Her biri çekildiği yılın teknolojisiyle.', 'كلٌّ منها بتقنية عامه.'),
-             f'<p class="archnote">{t("These are earlier productions, published between 2018 and 2022. Today the same work is shot in 4K and finished with FPV drone, CGI and modern colour grading.", "Bunlar 2018–2022 arasında yayınlanmış önceki prodüksiyonlarımız. Bugün aynı işleri 4K çekim, FPV drone, CGI ve modern renk düzenlemesiyle üretiyoruz.", "هذه إنتاجات سابقة نُشرت بين 2018 و2022. اليوم ننتج الأعمال نفسها بدقة 4K مع درون FPV وCGI وتصحيح ألوان حديث.")}</p>'
-             f'<div class="projs">{"".join(vid_card(v, big=True) for v in home_pick)}\n    </div>'
-             f'<p style="margin-top:40px"><a class="tlink" href="{U("references")}">{t("All references", "Tüm referanslar", "كل المراجع")} {arrow}</a></p>') + \
+
+<section class="osec">
+  <div class="ohead"><h2 class="oh">{t('Selected projects', 'Seçili projeler', 'مشاريع مختارة')}</h2><a class="more" href="{U('references')}">{t('More', 'Daha fazla', 'المزيد')} {arrow}</a></div>
+  <div class="carousel"><div class="ctrack" id="ctrack">{carousel}
+    </div><button type="button" class="cnext" data-scroll="ctrack" aria-label="{t('Next', 'Sonraki', 'التالي')}">{ic('chev')}</button></div>
+</section>
+
+<section class="osec">
+  <h2 class="oh">{t('From the archive', 'Arşivden', 'من الأرشيف')}</h2>
+  <div class="chiprow">{chips}<a class="chip" href="{U('references')}">{ic('references', 14)}{t('All references', 'Tüm referanslar', 'كل المراجع')}</a></div>
+  {''.join(panel(*p) for p in panels)}
+</section>
+
+<section class="osec">
+  <article class="promo">
+    <div>
+      <p class="tag">{t('New', 'Yeni', 'جديد')} · {NAV['claude']}</p>
+      <h2>{t('Stop paying for every post. Make it with Claude.', 'Her içerik için para ödeme. Claude ile kendin üret.', 'توقف عن الدفع مقابل كل منشور. اصنعه مع Claude.')}</h2>
+      <p>{t('Websites, designs and Reels: course, one-to-one and team training.', 'Web sitesi, tasarım ve Reels: kurs, birebir ve kurumsal eğitim.', 'مواقع وتصاميم وReels: دورة وتدريب فردي وللفرق.')}</p>
+      <a class="btn pink" href="{U('claude')}">{t('See the training', 'Eğitimi incele', 'اطّلع على التدريب')} <span aria-hidden="true">›</span></a>
+    </div>
+    <img src="/assets/tiles/claude.jpg" alt="" loading="lazy">
+  </article>
+</section>
+
+<section class="osec">
+  <div class="ohead"><h2 class="oh">{t('Productions for', 'Çalıştığımız markalar', 'إنتاجات لصالح')}</h2><span class="more">500+ {t('brands', 'marka', 'علامة')}</span></div>
+  <div class="logos">{''.join(f'<span>{c}</span>' for c in clients)}</div>
+</section>
+""" + \
         studio_band(t, ext) + cta_band()
 
     elif page == 'claude':
@@ -872,13 +950,61 @@ def write_seo_files():
 
 
 # ---------------------------------------------------------------------- page shell
+ICONS = {
+    'home': '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+    'spark': '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+    'cgi': '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+    'film': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    'drone': '<circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
+    'photo': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    'digital': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    'references': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    'ig': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+    'yt': '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+    'wa': '<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 2 .9c-.3 1.3-1.4 2-2.6 1.8C11 15 8.9 13 8.4 10.6 8.2 9.4 9 8.3 10.2 8l.9 2z"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    'up': '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    'social': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    'ads': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    'logo': '<path d="M12 3l2.6 5.6L20 9.3l-4 4.1.9 5.6L12 16.3 7.1 19l.9-5.6-4-4.1 5.4-.7z"/>',
+    'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    'qr': '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+    'corp': '<path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/>',
+    'chev': '<path d="m9 6 6 6-6 6"/>',
+    'refresh': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+}
+
+
+def ic(name, size=18):
+    return f'<svg class="ic" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
 def shell(L, page, title, desc, body, NAV, t, ext):
     import hashlib
     CSSV = hashlib.md5(open('assets/site.css', 'rb').read()).hexdigest()[:8]
     rtl = L == 'ar'
     hreflang = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{url(l, page)}">\n' for l in LANGS)
     langnav = ''.join(f'<a href="{url(l, page)}" hreflang="{l}"{" class=on aria-current=page" if l == L else ""}>{l.upper()}</a>' for l in LANGS)
-    links = ''.join(f'<a href="{url(L, p)}"{" class=on aria-current=page" if p == page else ""}>{NAV[p]}</a>' for p in PAGES if p != 'home')
+    def on(p):
+        return ' on' if p == page else ''
+    def cur(p):
+        return ' aria-current="page"' if p == page else ''
+    tools = ''.join(f'<a class="tool{on(p)}" href="{url(L, p)}"{cur(p)}>{ic(p, 16)}<span>{NAV[p]}</span></a>' for p in ['cgi', 'film', 'drone', 'photo', 'digital', 'references'])
+    navinner = f'''<a class="si{on('home')}" href="{url(L, 'home')}"{cur('home')}>{ic('home')}<span>{t('Home', 'Ana Sayfa', 'الرئيسية')}</span></a>
+  <p class="sg">{t('Training', 'Eğitim', 'التدريب')}</p>
+  <a class="si feat{on('claude')}" href="{url(L, 'claude')}"{cur('claude')}><span class="fi">{ic('spark')}</span><span>{NAV['claude']}</span><em>{t('New', 'Yeni', 'جديد')}</em></a>
+  <p class="sg">{t('Services', 'Hizmetler', 'الخدمات')}</p>
+  <div class="tools">{tools}</div>
+  <p class="sg">{t('Contact', 'İletişim', 'التواصل')}</p>
+  <a class="si" href="{WA}">{ic('wa')}<span>WhatsApp</span></a>
+  <a class="si" href="mailto:{EMAIL}">{ic('mail')}<span>{t('Email', 'E-posta', 'البريد')}</span></a>
+  <a class="si" href="https://www.instagram.com/bilalrahatstudio/">{ic('ig')}<span>@bilalrahatstudio</span></a>
+  <a class="si" href="https://www.youtube.com/@mozaikfilm">{ic('yt')}<span>YouTube</span></a>'''
+    sidenav = f'''<aside class="side" aria-label="{t('Main', 'Ana menü', 'القائمة الرئيسية')}">
+  <a class="brand" href="{url(L, 'home')}"><span class="logo">BR</span>Bilal Rahat</a>
+  <nav>{navinner}</nav>
+  <div class="sfoot">{langnav}</div>
+</aside>'''
     return f'''<!DOCTYPE html>
 <html lang="{L}" dir="{'rtl' if rtl else 'ltr'}">
 <head>
@@ -893,24 +1019,25 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 <meta name="twitter:card" content="summary_large_image">
 {hreflang}<link rel="alternate" hreflang="x-default" href="{BASE}{url('en', page)}">
 <link rel="canonical" href="{BASE}{url(L, page)}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#090a0a">
 <meta name="robots" content="index, follow, max-image-preview:large">
 {jsonld(L, page, desc)}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23fff'%3EBR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap{'&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600' if rtl else ''}" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap{'&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600' if rtl else ''}" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="{url(L, 'home')}">Bilal Rahat</a>
-    <nav class="links" aria-label="Main">{links}</nav>
-    <nav class="langs" aria-label="Language">{langnav}</nav>
-    <a class="box" href="#start">{t('Tell me about your project', 'Projenizi anlatın', 'حدّثني عن مشروعك')} {ext}</a>
-    <details class="menu"><summary>{t('Menu', 'Menü', 'القائمة')}</summary><nav aria-label="Mobile">{links}<div class="langs-m">{langnav}</div></nav></details>
-  </div>
+{sidenav}
+<div class="shell">
+<header class="top">
+  <a class="brand-m" href="{url(L, 'home')}"><span class="logo">BR</span>Bilal Rahat</a>
+  <nav class="langs" aria-label="Language">{langnav}</nav>
+  <a class="ticon" href="https://www.instagram.com/bilalrahatstudio/" aria-label="Instagram">{ic('ig')}</a>
+  <a class="btn soft" href="{WA}">WhatsApp</a>
+  <a class="btn pink" href="#start">{t('Tell me about your project', 'Projenizi anlatın', 'حدّثني عن مشروعك')} <span aria-hidden="true">›</span></a>
+  <details class="menu"><summary aria-label="{t('Menu', 'Menü', 'القائمة')}"><i></i><i></i><i></i></summary><div class="mpanel">{navinner}<div class="langs-m">{langnav}</div></div></details>
 </header>
 
 <main>{body}
@@ -920,9 +1047,15 @@ def shell(L, page, title, desc, body, NAV, t, ext):
   <div class="wrap">
     <span>© 2026 Bilal Rahat · {t('Director · Founder of Mozaik Film', 'Yönetmen · Mozaik Film Kurucusu', 'مخرج · مؤسس موزاييك فيلم')}</span>
     <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://www.instagram.com/bilalrahatstudio/">@bilalrahatstudio</a> · <a href="https://www.instagram.com/mozaikfilm/">@mozaikfilm</a> · <a href="https://www.linkedin.com/in/bilalrahat">LinkedIn</a></span>
-    <span>{langnav.replace('class=on aria-current=page', 'aria-current=page')}</span>
   </div>
 </footer>
+</div>
+
+<form class="dock" id="dock" data-wa="{WA}">
+  <span class="dplus">{ic('spark')}</span>
+  <input name="q" type="text" autocomplete="off" aria-label="{t('Describe your project', 'Projeni anlat', 'صف مشروعك')}" placeholder="{t('Describe your project…', 'Projeni bir cümleyle anlat…', 'صف مشروعك في جملة…')}">
+  <button type="submit" aria-label="{t('Send on WhatsApp', "WhatsApp'tan gönder", 'أرسل عبر واتساب')}">{ic('up')}</button>
+</form>
 
 <dialog class="lb" id="lb" aria-label="Video"><button type="button" class="x">{t('Close', 'Kapat', 'إغلاق')} ✕</button><div class="fr"></div></dialog>
 
@@ -951,7 +1084,16 @@ def shell(L, page, title, desc, body, NAV, t, ext):
   }});
   lb.addEventListener('close', () => fr.innerHTML = '');
   lb.addEventListener('click', e => {{ if (e.target === lb || e.target.closest('.x')) lb.close(); }});
-  document.querySelectorAll('.menu nav a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+  const send = (txt) => {{ const wa = document.getElementById('dock').dataset.wa; window.open(wa + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); }};
+  document.getElementById('dock').addEventListener('submit', e => {{ e.preventDefault(); const v = e.target.q.value.trim(); send(v ? (document.documentElement.lang === 'tr' ? 'Merhaba Bilal, ' : 'Hi Bilal, ') + v : ''); }});
+  const pf = document.getElementById('pform');
+  if (pf) {{
+    pf.addEventListener('submit', e => {{ e.preventDefault(); const v = pf.q.value.trim(); const svc = pf.svc.value; send((pf.dataset.hi || '') + (svc ? svc + ': ' : '') + v); }});
+    pf.q.addEventListener('keydown', e => {{ if (e.key === 'Enter' && !e.shiftKey) {{ e.preventDefault(); pf.requestSubmit(); }} }});
+    document.querySelectorAll('[data-fill]').forEach(b => b.addEventListener('click', () => {{ pf.q.value = b.dataset.fill; if (b.dataset.svc) pf.svc.value = b.dataset.svc; pf.q.focus(); }}));
+  }}
+  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {{ const r = document.getElementById(b.dataset.scroll); const dir = document.dir === 'rtl' ? -1 : 1; r.scrollBy({{ left: dir * r.clientWidth * .8, behavior: 'smooth' }}); }}));
 }}
 </script>
 </body>
