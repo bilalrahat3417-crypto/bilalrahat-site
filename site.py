@@ -523,6 +523,7 @@ def build(L, page):
     </div>
     <div class="ctas" style="margin-top:0">
       <a class="box solid" href="{wa_course}">WhatsApp {ext}</a>
+      <a class="box" href="https://www.instagram.com/bilalrahat.ai/">Instagram @bilalrahat.ai {ext}</a>
       <a class="box" href="mailto:{EMAIL}">{t('Email', 'E-posta', 'البريد')} {ext}</a>
     </div>
   </div>
@@ -890,6 +891,7 @@ def cgi_body(t, arrow, ext, U):
 
 # ---------------------------------------------------------------------- structured data (Google)
 SAME_AS = [
+    'https://www.instagram.com/bilalrahat.ai/',
     'https://www.instagram.com/bilalrahatstudio/',
     'https://www.instagram.com/mozaikfilm/',
     'https://www.youtube.com/@mozaikfilm',
@@ -998,6 +1000,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
   <p class="sg">{t('Contact', 'İletişim', 'التواصل')}</p>
   <a class="si" href="{WA}">{ic('wa')}<span>WhatsApp</span></a>
   <a class="si" href="mailto:{EMAIL}">{ic('mail')}<span>{t('Email', 'E-posta', 'البريد')}</span></a>
+  <a class="si" href="https://www.instagram.com/bilalrahat.ai/">{ic('ig')}<span>@bilalrahat.ai</span></a>
   <a class="si" href="https://www.instagram.com/bilalrahatstudio/">{ic('ig')}<span>@bilalrahatstudio</span></a>
   <a class="si" href="https://www.youtube.com/@mozaikfilm">{ic('yt')}<span>YouTube</span></a>'''
     sidenav = f'''<aside class="side" aria-label="{t('Main', 'Ana menü', 'القائمة الرئيسية')}">
@@ -1034,7 +1037,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 <header class="top">
   <a class="brand-m" href="{url(L, 'home')}"><span class="logo">BR</span>Bilal Rahat</a>
   <nav class="langs" aria-label="Language">{langnav}</nav>
-  <a class="ticon" href="https://www.instagram.com/bilalrahatstudio/" aria-label="Instagram">{ic('ig')}</a>
+  <a class="ticon" href="https://www.instagram.com/{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}/" aria-label="Instagram @{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}">{ic('ig')}</a>
   <a class="btn soft" href="{WA}">WhatsApp</a>
   <a class="btn pink" href="#start">{t('Tell me about your project', 'Projenizi anlatın', 'حدّثني عن مشروعك')} <span aria-hidden="true">›</span></a>
   <details class="menu"><summary aria-label="{t('Menu', 'Menü', 'القائمة')}"><i></i><i></i><i></i></summary><div class="mpanel">{navinner}<div class="langs-m">{langnav}</div></div></details>
@@ -1046,7 +1049,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 <footer>
   <div class="wrap">
     <span>© 2026 Bilal Rahat · {t('Director · Founder of Mozaik Film', 'Yönetmen · Mozaik Film Kurucusu', 'مخرج · مؤسس موزاييك فيلم')}</span>
-    <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://www.instagram.com/bilalrahatstudio/">@bilalrahatstudio</a> · <a href="https://www.instagram.com/mozaikfilm/">@mozaikfilm</a> · <a href="https://www.linkedin.com/in/bilalrahat">LinkedIn</a></span>
+    <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://www.instagram.com/bilalrahat.ai/">@bilalrahat.ai</a> · <a href="https://www.instagram.com/bilalrahatstudio/">@bilalrahatstudio</a> · <a href="https://www.instagram.com/mozaikfilm/">@mozaikfilm</a> · <a href="https://www.linkedin.com/in/bilalrahat">LinkedIn</a></span>
   </div>
 </footer>
 </div>
