@@ -5,7 +5,7 @@ GRUPLAR = {
     "claude": [("Claude ile çalışma", ["cl-sohbet"]), ("Otomasyon ve geliştirme", ["cl-skill", "cl-code", "cl-oto"])],
     "grafik": [("Fotoğraf ve görsel düzenleme", ["gr-ps", "gr-sosyal"]), ("Vektör, logo ve kimlik", ["gr-ai", "gr-logo", "gr-tipo"]), ("Baskı ve uygulama", ["gr-baski", "gr-qr"])],
     "kurgu": [("Kurgu programları", ["kr-dav", "kr-pr", "kr-mobil"]), ("Renk ve görüntü", ["kr-col", "kr-vfx", "kr-mg"]), ("Ses ve yayın", ["kr-ses", "kr-altyazi", "kr-youtube"])],
-    "produksiyon": [("Çekim", ["pr-tel", "pr-urun", "pr-sunucu"]), ("Işık ve ekipman", ["pr-isik", "pr-drone"]), ("Planlama", ["pr-senaryo"])],
+    "produksiyon": [("Fotoğrafçılık", ["pr-foto", "pr-portre", "pr-urun"]), ("Kamera ve ışık", ["pr-kamera", "pr-isik", "pr-tel"]), ("Video çekimi ve planlama", ["pr-sunucu", "pr-drone", "pr-senaryo"])],
     "uc": [("Modelleme ve Blender", ["3d-model", "3d-bl"]), ("Ürün ve mimari", ["3d-urun", "3d-mimari"]), ("Animasyon", ["3d-logo", "3d-cizgi"])],
     "aigorsel": [("Görsel üretim", ["ai-urun", "ai-karakter"]), ("Video ve avatar", ["ai-video", "ai-avatar"]), ("Ses ve müzik", ["ai-ses", "ai-muzik"])],
     "web": [("Site kurulumu", ["wb-site", "wb-landing", "wb-qr"]), ("Satış ve görünürlük", ["wb-eticaret", "wb-seo"]), ("Uygulama", ["wb-muhasebe"])],
@@ -17,6 +17,9 @@ GRUPLAR = {
 EK_EGITIM = {
     "cl-sohbet": ("Claude ile etkili çalışma", "Doğru istekle, ilk seferde kullanılabilir sonuç"),
     "gr-sosyal": ("Sosyal medya tasarımı", "Post, hikâye ve carousel; marka şablonlarıyla"),
+    "pr-foto": ("Fotoğrafçılık", "Pozlama, kompozisyon ve düzenleme; sıfırdan müşteri işine"),
+    "pr-portre": ("Portre ve etkinlik fotoğrafçılığı", "Kişi, kurumsal portre, açılış ve etkinlik çekimi"),
+    "pr-kamera": ("Profesyonel kamera kullanımı", "Fotoğraf ve video makinesi: manuel ayarlar, lens, log çekim"),
 }
 
 # id -> [Başlangıç dersleri, Orta dersleri, İleri dersleri]
@@ -47,6 +50,9 @@ DERS = {
     "pr-tel": [["Kadraj ve ışık", "Sabit çekim", "Ses alma"], ["Manuel ayarlar", "B-roll planı", "Mobil ışık ve mikrofon"], ["Sinematik telefon çekimi", "Reklam kalitesi", "Tek kişilik prodüksiyon"]],
     "pr-urun": [["Işık çadırı ve fon", "Kompozisyon", "Telefonla ürün"], ["Kamera ile ürün çekimi", "Yansımalı ürünler", "Rötuş akışı"], ["Reklam ürün fotoğrafı", "Kompozit ve sahne", "Katalog akışı"]],
     "pr-sunucu": [["Kameraya konuşma", "Teleprompter", "Ses"], ["Röportaj ışığı", "İki kamera düzeni", "Yönlendirme"], ["Kurumsal tanıtım çekimi", "Set yönetimi", "Canlı yayın düzeni"]],
+    "pr-foto": [["Pozlama üçgeni: diyafram, enstantane, ISO", "Kompozisyon ve kadraj", "Telefon ve kamerayla ilk çekimler"], ["Manuel modda çekim", "Mekân, yemek ve sokak fotoğrafı", "Lightroom ile düzenleme"], ["Kendi fotoğraf dilin", "Müşteri işi ve teslim akışı", "Claude ile portfolyo ve fiyat teklifi"]],
+    "pr-portre": [["Poz verdirme", "Doğal ışıkta portre", "Lens ve mesafe seçimi"], ["Flaşla portre", "Etkinlik akışını takip", "Hızlı seçim ve düzenleme"], ["Kurumsal portre seti", "Çok fotoğrafçılı etkinlik", "Aynı gün teslim"]],
+    "pr-kamera": [["Kamera menüsü ve çekim modları", "Odak ve beyaz dengesi", "Lens türleri"], ["Kare hızı ve enstantane kuralı", "Log profil, histogram ve zebra", "Gimbal, tripod ve slider"], ["Sinema kamerası düzeni", "Çok kameralı set", "Renk düzenlemeye hazır çekim"]],
     "pr-isik": [["Işık türleri", "Üç nokta ışık", "Doğal ışık"], ["Ürün ışığı", "Ten ve renk sıcaklığı", "Gece ve iç mekân"], ["Sinematik ışık kurgusu", "Büyük set ışığı", "Renkli efekt ışığı"]],
     "pr-drone": [["Güvenli uçuş ve kurallar", "Temel manevralar", "Çekim ayarları"], ["Sinematik drone planları", "Mekân tanıtımı", "Renk profili"], ["FPV tek plan", "Rota planlama", "Reklam drone çekimi"]],
     "pr-senaryo": [["Fikirden senaryoya", "Claude ile senaryo", "Çekim listesi"], ["Storyboard", "Çekim planı ve takvim", "Bütçe"], ["Reklam filmi senaryosu", "Müşteri sunumu", "Prodüksiyon dosyası"]],
