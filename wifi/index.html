@@ -94,42 +94,43 @@
   <div class="wrap">
     <p class="eyebrow">Prompt</p>
     <h2>Kopyala, yapıştır.<span class="sub">Claude Code komutları senin onayınla çalıştırır.</span></h2>
+    <p class="lead" style="margin-top:18px">Prompt İngilizce, çünkü Claude İngilizce talimatı en net şekilde uygular. Cevaplar sana Türkçe gelir.</p>
     <div class="pbox">
-      <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span>WIFI teşhis promptu</span><button class="copy" type="button" id="copy">Kopyala</button></div>
-      <pre id="ptext">Sen benim ev ağı teknisyenimsin. İnternetim yavaş. Aşağıdaki adımları sırayla yap ve her adımda ne bulduğunu sade Türkçeyle anlat.
+      <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span>WIFI teşhis promptu · EN</span><button class="copy" type="button" id="copy">Kopyala</button></div>
+      <pre id="ptext">You are my home network technician. My internet is slow. Work through the steps below in order, and after each step explain what you found in plain, simple language. Always reply to me in Turkish.
 
-KURALLAR
-- Önce işletim sistemimi tespit et (Windows, macOS veya Linux) ve komutları ona göre seç.
-- Bilgisayarımda yalnızca okuma ve ölçüm komutları çalıştır. Hiçbir ayarı, sürücüyü veya dosyayı benim onayım olmadan değiştirme.
-- Bir araç kurman gerekirse önce bana sor.
-- Ölçemediğin ya da emin olmadığın bir şeyi tahmin etme, açıkça söyle.
+RULES
+- First detect my operating system (Windows, macOS or Linux) and choose your commands accordingly.
+- Only run read-only and measurement commands on my computer. Do not change any setting, driver or file without my approval.
+- If you need to install a tool, ask me first.
+- Do not guess. If you cannot measure something or are not sure, say so clearly.
 
-1) MODEMİ BUL
-- Varsayılan ağ geçidini (modemin IP adresini) bul.
-- Kablolu mu Wi-Fi ile mi bağlı olduğumu, ağ adını (SSID) ve bandı (2,4 GHz / 5 GHz) söyle.
-- Modemin yönetim paneli adresini (örneğin http://192.168.1.1) bana ver.
+1) FIND THE MODEM
+- Find the default gateway (the modem/router IP address).
+- Tell me whether I am connected by cable or Wi-Fi, the network name (SSID) and the band (2.4 GHz / 5 GHz).
+- Give me the address of the modem&#x27;s admin panel (for example http://192.168.1.1).
 
-2) HIZ TESTİ
-- İndirme ve yükleme hızımı ölç.
-- Modeme ve 1.1.1.1 adresine 20&#x27;şer ping at; ortalama gecikmeyi, dalgalanmayı (jitter) ve paket kaybını raporla.
-- Ping sonuçlarına bakarak sorunun evin içinde mi (Wi-Fi / modem) yoksa operatör tarafında mı olduğunu yorumla.
+2) SPEED TEST
+- Measure my download and upload speed.
+- Send 20 pings each to the modem and to 1.1.1.1; report average latency, jitter and packet loss.
+- Based on the ping results, tell me whether the problem is inside the home (Wi-Fi / modem) or on the internet provider&#x27;s side.
 
-3) KANAL, SİNYAL, BAĞLANTI
-- Wi-Fi sinyal gücümü, bağlantı hızımı (link speed) ve kullandığım kanalı göster.
-- Çevredeki Wi-Fi ağlarını tara; hangi kanalların kalabalık olduğunu ve benim kanalımla kaç ağın çakıştığını göster, daha boş bir kanal öner.
+3) CHANNEL, SIGNAL, CONNECTION
+- Show my Wi-Fi signal strength, link speed and the channel I am using.
+- Scan nearby Wi-Fi networks; show which channels are crowded and how many networks overlap with mine, and suggest a less crowded channel.
 
-4) İNTERNETİ YİYEN UYGULAMALAR
-- Şu an en çok ağ kullanan uygulamaları ve işlemleri listele (güncellemeler, bulut yedekleme, oyun indirmeleri vb.).
-- Hangilerinin durdurulabileceğini ya da saatinin değiştirilebileceğini öner; hiçbirini bana sormadan kapatma.
+4) APPS EATING THE INTERNET
+- List the apps and processes using the most network bandwidth right now (updates, cloud backup, game downloads, etc.).
+- Suggest which ones can be stopped or rescheduled; do not close any of them without asking me.
 
-5) BAĞLI CİHAZLAR
-- Ağdaki cihazları listele: IP, MAC adresi ve mümkünse üretici/cihaz adı. Tanıyamadığın cihazları ayrıca işaretle.
-- Modem paneline ben kendim giriş yapacağım: paneli tarayıcıda aç ve beni bekle. Modem şifremi asla sohbete yazmamı isteme, hiçbir yere kaydetme.
-- Tanımadığım bir cihazı panelden nasıl engelleyeceğimi ve ardından Wi-Fi şifresini nasıl değiştireceğimi adım adım anlat; ayarları ben yapacağım.
+5) CONNECTED DEVICES
+- List the devices on my network: IP, MAC address and, if possible, manufacturer/device name. Flag the devices you cannot identify.
+- I will log in to the modem panel myself: open the panel in the browser and wait for me. Never ask me to type the modem password in the chat and never save it anywhere.
+- Explain step by step how I can block an unknown device from the panel and then change my Wi-Fi password; I will make the changes myself.
 
-SONUÇ
-- Bulduklarını tek bir tabloda özetle.
-- Düzeltmeleri etkisine göre sırala, en etkilisi en üstte olsun. Her madde için ne yapılacağını, ne kadar süreceğini ve beklenen etkiyi yaz.</pre>
+RESULT
+- Summarize your findings in one table.
+- Rank the fixes by impact, most effective first. For each item, write what to do, how long it takes and the expected effect.</pre>
     </div>
     <p class="warn"><b>Güvenlik:</b> Modem şifreni sohbete yazma; panelde kendin gir. Claude bir komut çalıştırmadan önce izin ister, neyi onayladığını oku. Tanımadığın bir cihazı engelledikten sonra Wi-Fi şifreni de değiştir.</p>
   </div>
