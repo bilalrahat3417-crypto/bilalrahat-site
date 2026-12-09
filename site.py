@@ -1004,7 +1004,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
   <a class="si" href="https://www.instagram.com/bilalrahatstudio/">{ic('ig')}<span>@bilalrahatstudio</span></a>
   <a class="si" href="https://www.youtube.com/@mozaikfilm">{ic('yt')}<span>YouTube</span></a>'''
     sidenav = f'''<aside class="side" aria-label="{t('Main', 'Ana menü', 'القائمة الرئيسية')}">
-  <a class="brand" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=4" alt="Bilal Rahat logosu" width="31" height="20">Bilal Rahat</a>
+  <a class="brand" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=5" alt="Bilal Rahat logosu" width="28" height="20">Bilal Rahat</a>
   <nav>{navinner}</nav>
   <div class="sfoot">{langnav}</div>
 </aside>'''
@@ -1035,7 +1035,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 {sidenav}
 <div class="shell">
 <header class="top">
-  <a class="brand-m" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=4" alt="Bilal Rahat logosu" width="31" height="20">Bilal Rahat</a>
+  <a class="brand-m" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=5" alt="Bilal Rahat logosu" width="28" height="20">Bilal Rahat</a>
   <nav class="langs" aria-label="Language">{langnav}</nav>
   <a class="ticon" href="https://www.instagram.com/{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}/" aria-label="Instagram @{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}">{ic('ig')}</a>
   <a class="btn soft" href="{WA}">WhatsApp</a>
