@@ -37,10 +37,10 @@ DERS = {
     "gr-baski": [["Ölçü, taşma payı, çözünürlük", "Afiş ve broşür", "CMYK ve renk"], ["Katalog ve menü", "Ambalaj açılımı", "Matbaa ile çalışma"], ["Ambalaj serisi", "Özel baskı teknikleri", "Prova ve kalite kontrol"]],
     "gr-qr": [["QR menü nedir", "Menü içeriği hazırlama", "Basit tasarım"], ["Marka uyumlu menü", "Fotoğraflı ürün sayfası", "Masa kartı ve QR stand"], ["Çok dilli menü", "Kampanya ve güncelleme akışı", "Şube yönetimi"]],
 
-    "kr-dav": [["Proje ve medya düzeni", "Kesme ve birleştirme", "Dışa aktarma"], ["Çok kameralı kurgu", "Fairlight ile ses", "Hız ve geçiş efektleri"], ["Fusion temelleri", "Renk ve kurgu akışı", "Proje arşivleme"]],
+    "kr-dav": [["Proje ve medya düzeni", "Kesme ve birleştirme", "Dışa aktarma"], ["Çok kameralı kurgu", "Fairlight ile ses", "Hız ve geçiş efektleri"], ["Maskeleme ve takip (tracking)", "Fusion temelleri", "Renk ve kurgu akışı", "Proje arşivleme"]],
     "kr-pr": [["Arayüz ve zaman çizelgesi", "Temel kurgu", "Müzik ekleme"], ["Ses düzeni", "Altyazı ve yazı", "Renk düzeltme"], ["After Effects bağlantısı", "Teslim formatları", "Ekip projeleri"]],
     "kr-mobil": [["CapCut arayüzü", "Kesme ve müzik", "Altyazı"], ["Geçiş ve hız efektleri", "Şablon kullanımı", "Ses düzeni"], ["Trend formatlar", "Marka şablonu", "Hızlı üretim akışı"]],
-    "kr-col": [["Düzeltme ve derecelendirme farkı", "Beyaz dengesi ve pozlama", "Hazır LUT kullanımı"], ["Node ağacı", "Ten rengini koruma", "Sahneler arası eşleme"], ["Kendi LUT'unu yapma", "Log profilleri: DJI, Sony, GoPro", "Sinematik görünüm"]],
+    "kr-col": [["Düzeltme ve derecelendirme farkı", "Beyaz dengesi ve pozlama", "Hazır LUT kullanımı"], ["Node ağacı", "Maskeleme (Power Window) ve takip", "Ten rengini koruma", "Sahneler arası eşleme"], ["Kendi LUT'unu yapma", "Log profilleri: DJI, Sony, GoPro", "Sinematik görünüm"]],
     "kr-vfx": [["Kompozit mantığı", "Yeşil perde", "Basit efekt"], ["Hareket takibi", "Maske ve rotoskop", "Parçacık efektleri"], ["3D ve videoyu birleştirme", "Sahne temizleme", "Reklam efektleri"]],
     "kr-mg": [["Anahtar kare mantığı", "Hareketli yazı", "Basit animasyon"], ["Logo animasyonu", "Geçiş paketleri", "İnfografik animasyon"], ["Kinetik tipografi", "Şablon paketi hazırlama", "Marka hareket dili"]],
     "kr-ses": [["Ses temizleme", "Müzik seviyesi", "Seslendirme kaydı"], ["Yapay zekâ seslendirme", "Ses efektleri", "Konuşmayı müziğin üstünde tutma"], ["Miks ve mastering", "Ses yüksekliği standartları", "Podcast düzeni"]],

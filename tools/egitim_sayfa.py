@@ -50,12 +50,27 @@ def cta(extra=""):
   </div>
 </section>'''
 
-def katalog_main():
+def tr_block(tid, cid):
+    title, desc = EGITIM[tid]
+    cols = []
+    for s, ders in enumerate(DERS[tid]):
+        lis = "".join(f"<li>{e(x)}</li>" for x in ders)
+        cols.append(f'<div class="ek-lv{" mid" if s == 1 else ""}"><span class="ek-lvn">{s + 1}</span><h4>{SEV[s]}</h4><ul>{lis}</ul>{add_btn(tid + "-s" + str(s + 1), title + " · " + SEV[s], True)}</div>')
+    img = f"/assets/egitim/t/{tid}.jpg" if (ROOT / f"assets/egitim/t/{tid}.jpg").exists() else f"/assets/egitim/{cid}.jpg"
+    tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if s == 0 else "false"}" data-s="{s}">{SEV[s]}</button>' for s in range(3))
+    return f'<article class="ek-tr" id="{tid}"><div class="ek-trh"><img src="{img}" alt="{e(title)} eğitimi" loading="lazy" width="800" height="450"><div class="ek-trt"><h3>{e(title)}</h3><p>{e(desc)}</p><div class="ek-tabs" role="tablist" aria-label="Seviye">{tabs}</div></div></div><div class="ek-lvs" data-s="0">{"".join(cols)}</div></article>'
+
+def area_cards():
     cards = []
     for i, (cid, cname, cdesc, levels, mods) in enumerate(KATALOG, 1):
         n = sum(len(ids) for _, ids in GRUPLAR[cid])
         gl = "".join(f"<li>{e(g)}</li>" for g, _ in GRUPLAR[cid])
         cards.append(f'<a class="ek-card" href="/tr/egitimler/{cid}/"><img src="/assets/egitim/{cid}.jpg" alt="" loading="lazy"><span class="ek-n">{i:02d}</span><b>{e(cname)}</b><small>{n} eğitim · her biri 3 seviye</small><ul class="ek-gl">{gl}</ul><span class="ek-go">Alanı incele →</span></a>')
+    return "".join(cards)
+
+ONE_CIKAN = [("kr-dav", "kurgu"), ("kr-col", "kurgu"), ("3d-bl", "uc")]
+
+def katalog_main():
     return f'''<main>
 <section class="phero chero ek-hero">
   <div class="wrap"><div class="ctext">
@@ -70,7 +85,7 @@ def katalog_main():
   <div class="wrap">
     <p class="eyebrow">Alanlar</p>
     <h2>Neyi öğrenmek istiyorsun?<span class="sub">Her alan kendi içinde gruplara, her eğitim seviyelere ayrılır.</span></h2>
-    <div class="ek-grid">{"".join(cards)}</div>
+    <div class="ek-grid">{area_cards()}</div>
   </div>
 </section>
 {TIERS}
@@ -87,16 +102,7 @@ def alan_main(idx):
         lv.append(f'<article class="pack pk{" hi" if j == 1 else ""}"><span class="pk-step">Alan paketi · {j + 1}/3</span><h3>{e(lname)}</h3><p class="price">{e(who)}</p><ul>{lis}</ul>{add_btn(cid + "-l" + str(j + 1), cname + " alan paketi · " + lname)}</article>')
     secs = []
     for k, (g, ids) in enumerate(groups, 1):
-        trs = []
-        for tid in ids:
-            title, desc = EGITIM[tid]
-            cols = []
-            for s, ders in enumerate(DERS[tid]):
-                lis = "".join(f"<li>{e(x)}</li>" for x in ders)
-                cols.append(f'<div class="ek-lv{" mid" if s == 1 else ""}"><span class="ek-lvn">{s + 1}</span><h4>{SEV[s]}</h4><ul>{lis}</ul>{add_btn(tid + "-s" + str(s + 1), title + " · " + SEV[s], True)}</div>')
-            img = f"/assets/egitim/t/{tid}.jpg" if (ROOT / f"assets/egitim/t/{tid}.jpg").exists() else f"/assets/egitim/{cid}.jpg"
-            tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if s == 0 else "false"}" data-s="{s}">{SEV[s]}</button>' for s in range(3))
-            trs.append(f'<article class="ek-tr" id="{tid}"><div class="ek-trh"><img src="{img}" alt="{e(title)} eğitimi" loading="lazy" width="800" height="450"><div class="ek-trt"><h3>{e(title)}</h3><p>{e(desc)}</p><div class="ek-tabs" role="tablist" aria-label="Seviye">{tabs}</div></div></div><div class="ek-lvs" data-s="0">{"".join(cols)}</div></article>')
+        trs = [tr_block(tid, cid) for tid in ids]
         secs.append(f'''<section class="band ek-grp" id="g{k}">
   <div class="wrap">
     <p class="eyebrow">{k:02d} · Alt grup</p>
@@ -220,7 +226,29 @@ def page(main, title, desc, url, og_img):
     body = re.sub(r'<a class="si feat on" href="/tr/claude/"[^>]*>', '<a class="si feat" href="/tr/claude/">', body)
     return head + body.replace("</body>", EK_CSS + "</body>", 1)
 
+CM_A, CM_B = "<!--egitim:uzmanlik-->", "<!--/egitim:uzmanlik-->"
+
+def claude_patch():
+    f = ROOT / "tr/claude/index.html"; t = f.read_text(encoding="utf-8")
+    js = ("<script>document.addEventListener('click',ev=>{const b=ev.target.closest('.ek-tabs button');if(!b)return;"
+          "const tr=b.closest('.ek-tr');tr.querySelectorAll('.ek-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));"
+          "tr.querySelector('.ek-lvs').dataset.s=b.dataset.s;});</script>")
+    block = (CM_A
+        + '<h3 class="pk-h">Uzmanlık eğitimleri <span>Alana göre, her biri 3 seviye</span></h3>\n'
+        + f'<div class="ek-grid cl-grid">{area_cards()}</div>\n'
+        + '<h3 class="pk-h">Öne çıkanlar <span>Seviyeni seç, sepete ekle</span></h3>\n'
+        + "".join(tr_block(t_, c_) for t_, c_ in ONE_CIKAN)
+        + f'\n<p class="cl-all"><a class="box solid" href="/tr/egitimler/">Tüm {N_EG} eğitimi gör →</a></p>\n'
+        + "<style>" + EK_CSS_BODY + ".cl-grid{margin-top:18px}.cl-all{margin:28px 0 8px}</style>\n" + js + CM_B)
+    if CM_A in t:
+        t = re.sub(re.escape(CM_A) + r".*?" + re.escape(CM_B), lambda m: block, t, flags=re.S)
+    else:
+        a = t.index('<h3 class="pk-h">Uzmanlık eğitimleri'); b = t.index('<h3 class="pk-h">Eğitim şekli', a)
+        t = t[:a] + block + "\n    " + t[b:]
+    f.write_text(t, encoding="utf-8")
+
 def build():
+    claude_patch()
     base = "https://bilalrahat.com.tr"
     out = ROOT / "tr/egitimler/index.html"; out.parent.mkdir(exist_ok=True)
     out.write_text(page(katalog_main(), "Eğitimler · Bilal Rahat",
