@@ -496,3 +496,40 @@ html[dir=rtl] .dock{left:calc(50% - 128px);padding:6px 14px 6px 6px}
 @media (max-width:360px){.brand-m{font-size:0;gap:0}}
 /* Logo */
 img.logo{width:28px;height:20px;border-radius:0;background:none;display:block;flex:none}
+/* Tema: metalik burgonya (iPhone 18 Pro Burgonya, ana ton #4d1822) */
+:root{--accent:#d6a1ab;--pink:#5e1e2a;--bur:#4d1822;
+--metal:linear-gradient(135deg,#2f0d14 0%,#4d1822 30%,#7a3a46 46%,#b07884 50%,#7a3a46 54%,#4d1822 72%,#2a0b12 100%);
+--glow:radial-gradient(55% 95% at 18% 112%,#6a2330 0%,rgba(106,35,48,0) 72%),radial-gradient(55% 95% at 84% 112%,#4d1822 0%,rgba(77,24,34,0) 72%),radial-gradient(70% 70% at 50% 112%,#94505d 0%,rgba(148,80,93,0) 75%),linear-gradient(180deg,#0b0a0a 0%,#130c0d 60%,#1f1013 100%)}
+.box.solid,.btn.pink{background:var(--metal);border-color:#5e1e2a;color:#fff;box-shadow:inset 0 1px 0 rgba(255,220,226,.25),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 18px rgba(60,12,22,.4)}
+.box.solid:hover,.btn.pink:hover{background:linear-gradient(135deg,#3a1018 0%,#5e1e2a 30%,#8f4d59 46%,#c99aa3 50%,#8f4d59 54%,#5e1e2a 72%,#320d15 100%);border-color:#7a3a46}
+.btn.soft{background:rgba(94,30,42,.38);color:#e6bcc4}.btn.soft:hover{background:rgba(94,30,42,.55)}
+.si.feat .fi{background:var(--metal)}
+.si.feat.on,.si.feat:hover{border-color:#7a3a46;box-shadow:0 0 0 3px rgba(122,58,70,.25)}
+.pack.hi{border-color:rgba(148,80,93,.65);box-shadow:0 0 0 3px rgba(122,58,70,.18)}
+.pack li::before,.block li::before,.svc li::before{background:#b07884}
+.proj .m.play:hover .pi,.ccard:hover .pi,.pc:hover .pi{background:#5e1e2a;border-color:#5e1e2a}
+.send:hover{background:#5e1e2a}
+.promo{background:radial-gradient(70% 120% at 100% 100%,rgba(94,30,42,.6),transparent 62%),radial-gradient(60% 110% at 0% 0%,rgba(77,24,34,.4),transparent 60%),var(--card)}
+.dock button{background:var(--metal);box-shadow:inset 0 1px 0 rgba(255,220,226,.28)}
+::selection{background:#5e1e2a;color:#fff}
+
+/* LED ışık detayları */
+.ohero,.phero{position:relative;isolation:isolate}
+.ohero::after,.phero::after{content:"";position:absolute;inset:auto 0 0 0;height:78%;z-index:0;pointer-events:none;background:url(/assets/led.svg?v=1) center bottom/cover no-repeat;opacity:.85;mix-blend-mode:screen}
+.ohero>*,.phero>*{position:relative;z-index:1}
+.qtile,.ek-card,.pack,.ek-tr,.pc,.ccard,.panel{box-shadow:inset 0 1px 0 rgba(240,186,198,.16)}
+.qtile:hover,.ek-card:hover,.pack:hover,.ek-tr:hover,.pc:hover,.ccard:hover{box-shadow:inset 0 1px 0 rgba(255,210,220,.38),0 0 0 1px rgba(176,120,132,.35),0 0 32px rgba(122,40,58,.45)}
+.eyebrow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:9px;vertical-align:.12em;background:#f0b9c4;box-shadow:0 0 6px 1px rgba(240,150,170,.9),0 0 16px 3px rgba(160,60,85,.6)}
+.dock{box-shadow:0 0 0 1px rgba(176,120,132,.28),0 0 28px rgba(122,40,58,.35),0 18px 40px rgba(0,0,0,.5)}
+.btn.pink,.box.solid{position:relative}
+.ek-nav a.on,.ek-tabs button[aria-selected=true]{box-shadow:0 0 14px rgba(240,170,185,.45)}
+@media (max-width:1024px){header.top .langs a.on{box-shadow:0 0 14px rgba(240,170,185,.45)}}
+@media (prefers-reduced-motion:no-preference){.ohero::after,.phero::after{animation:ledp 6s ease-in-out infinite alternate}@keyframes ledp{from{opacity:.65}to{opacity:.95}}}
+/* Tüm butonlar: metalik burgonya + altından LED aydınlatma */
+.btn,.box,.pk-add,.sugg button,.chips button,.send,.dock button,.pk-cartbtn,.pk-send,.duyuru .dbtn a,.vers button,.ek-pn a.r{background:var(--metal)!important;color:#fff!important;border:1px solid rgba(176,120,132,.45)!important;
+box-shadow:inset 0 1px 0 rgba(255,222,228,.28),inset 0 -2px 0 rgba(255,168,188,.55),0 7px 16px -5px rgba(222,96,128,.7),0 16px 34px -12px rgba(170,40,72,.75)!important;transition:box-shadow .25s,transform .25s,filter .25s}
+.btn:hover,.box:hover,.pk-add:hover,.sugg button:hover,.chips button:hover,.send:hover,.dock button:hover,.pk-cartbtn:hover,.pk-send:hover,.duyuru .dbtn a:hover,.vers button:hover,.ek-pn a.r:hover{filter:brightness(1.12);transform:translateY(-1px);
+box-shadow:inset 0 1px 0 rgba(255,228,234,.35),inset 0 -2px 0 rgba(255,190,206,.8),0 9px 20px -4px rgba(240,110,145,.85),0 20px 44px -10px rgba(190,50,85,.85)!important}
+.chips button[aria-pressed=true]{filter:brightness(1.25)}
+.sugg button{color:#fff!important}
+.pk-add.on,.pk-add[aria-pressed=true]{filter:brightness(1.3)}

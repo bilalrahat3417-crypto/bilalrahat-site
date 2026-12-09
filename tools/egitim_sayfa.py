@@ -94,7 +94,9 @@ def alan_main(idx):
             for s, ders in enumerate(DERS[tid]):
                 lis = "".join(f"<li>{e(x)}</li>" for x in ders)
                 cols.append(f'<div class="ek-lv{" mid" if s == 1 else ""}"><span class="ek-lvn">{s + 1}</span><h4>{SEV[s]}</h4><ul>{lis}</ul>{add_btn(tid + "-s" + str(s + 1), title + " · " + SEV[s], True)}</div>')
-            trs.append(f'<article class="ek-tr" id="{tid}"><div class="ek-trh"><h3>{e(title)}</h3><p>{e(desc)}</p></div><div class="ek-lvs">{"".join(cols)}</div></article>')
+            img = f"/assets/egitim/t/{tid}.jpg" if (ROOT / f"assets/egitim/t/{tid}.jpg").exists() else f"/assets/egitim/{cid}.jpg"
+            tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if s == 0 else "false"}" data-s="{s}">{SEV[s]}</button>' for s in range(3))
+            trs.append(f'<article class="ek-tr" id="{tid}"><div class="ek-trh"><img src="{img}" alt="{e(title)} eğitimi" loading="lazy" width="800" height="450"><div class="ek-trt"><h3>{e(title)}</h3><p>{e(desc)}</p><div class="ek-tabs" role="tablist" aria-label="Seviye">{tabs}</div></div></div><div class="ek-lvs" data-s="0">{"".join(cols)}</div></article>')
         secs.append(f'''<section class="band ek-grp" id="g{k}">
   <div class="wrap">
     <p class="eyebrow">{k:02d} · Alt grup</p>
@@ -157,7 +159,10 @@ EK_CSS_BODY = '''
 .ek-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ek-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;font-size:13px;color:#e2e2e2}
 .ek-tr{margin-top:34px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg)}
-.ek-trh{padding:24px 26px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;background:var(--card)}
+.ek-trh{display:grid;grid-template-columns:260px minmax(0,1fr);border-bottom:1px solid var(--line);background:var(--card)}
+.ek-trh img{width:100%;height:100%;min-height:146px;aspect-ratio:16/9;object-fit:cover;display:block}
+.ek-trt{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ek-tabs{display:none}
 .ek-tr h3{margin:0;font:600 26px/1.2 var(--serif)}
 .ek-trh p{margin:0;color:var(--mute);font-size:15px}
 .ek-lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
@@ -175,7 +180,13 @@ EK_CSS_BODY = '''
 .ek-pn a.r{text-align:end}
 .ek-pn small{color:var(--mute);font-size:13px}
 .ek-pn b{font:600 22px/1.2 var(--serif)}
-@media (max-width:900px){.ek-grid{grid-template-columns:1fr 1fr}.ek-ah{grid-template-columns:1fr;gap:28px}.ek-lvs{grid-template-columns:1fr}.ek-pn{grid-template-columns:1fr}}
+@media (max-width:900px){.ek-grid{grid-template-columns:1fr 1fr}.ek-ah{grid-template-columns:1fr;gap:28px}.ek-lvs{grid-template-columns:1fr}.ek-pn{grid-template-columns:1fr}
+.ek-trh{grid-template-columns:1fr}.ek-trh img{min-height:0}.ek-trt{padding:18px 18px 16px}.ek-tr h3{font-size:23px}
+.ek-tabs{display:flex;gap:4px;margin-top:8px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ek-tabs button{flex:1;border:0;background:none;color:#bdbdc2;font:600 13px/1 var(--sans);padding:11px 6px;border-radius:999px;cursor:pointer}
+.ek-tabs button[aria-selected=true]{background:#fff;color:#111}
+.ek-lvs[data-s="0"] .ek-lv:not(:nth-child(1)),.ek-lvs[data-s="1"] .ek-lv:not(:nth-child(2)),.ek-lvs[data-s="2"] .ek-lv:not(:nth-child(3)){display:none}
+.ek-lv,.ek-lv.mid{background:var(--bg)}}
 @media (max-width:560px){.ek-grid{grid-template-columns:1fr}}
 '''
 EK_JS = '''<script>
@@ -183,6 +194,7 @@ EK_JS = '''<script>
   const links=[...document.querySelectorAll('.ek-nav a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
   if(links.length){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const i=secs.indexOf(x.target);links.forEach((a,k)=>a.classList.toggle('on',k===i));links[i]&&links[i].scrollIntoView({block:'nearest',inline:'center'});}}),{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(s=>s&&io.observe(s));}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('.ek-tabs button');if(!b)return;const tr=b.closest('.ek-tr');tr.querySelectorAll('.ek-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));tr.querySelector('.ek-lvs').dataset.s=b.dataset.s;});
 }
 </script>
 '''
