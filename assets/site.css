@@ -537,5 +537,7 @@ box-shadow:inset 0 1px 0 rgba(255,228,234,.35),inset 0 -2px 0 rgba(255,190,206,.
 .tool{background:var(--metal)!important;color:#fff!important;border:1px solid rgba(176,120,132,.4)!important;box-shadow:inset 0 1px 0 rgba(255,222,228,.24),inset 0 -2px 0 rgba(255,168,188,.5),0 6px 14px -6px rgba(222,96,128,.65)!important;transition:filter .2s,box-shadow .2s,transform .2s}
 .tool:hover,.tool.on{filter:brightness(1.15);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,228,234,.32),inset 0 -2px 0 rgba(255,190,206,.8),0 8px 18px -5px rgba(240,110,145,.85)!important}
 .tool svg{color:#ffd9e0}
-.si.on,.si:hover{background:rgba(94,30,42,.35);box-shadow:inset 2px 0 0 #d6a1ab,0 0 18px -6px rgba(214,120,140,.6)}
-html[dir=rtl] .si.on,html[dir=rtl] .si:hover{box-shadow:inset -2px 0 0 #d6a1ab,0 0 18px -6px rgba(214,120,140,.6)}
+.side .si,.mpanel .si{background:var(--metal)!important;color:#fff!important;border:1px solid rgba(176,120,132,.4)!important;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,222,228,.24),inset 0 -2px 0 rgba(255,168,188,.5),0 6px 14px -6px rgba(222,96,128,.65)!important;transition:filter .2s,box-shadow .2s,transform .2s}
+.side .si:hover,.side .si.on,.mpanel .si:hover,.mpanel .si.on{filter:brightness(1.15);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,228,234,.32),inset 0 -2px 0 rgba(255,190,206,.8),0 8px 18px -5px rgba(240,110,145,.85)!important}
+.side .si svg,.mpanel .si svg{color:#ffd9e0}
+.mpanel .tool{margin:0}
