@@ -16,7 +16,7 @@ DUYURU = """<dialog class="duyuru" id="duyuru" aria-labelledby="duyuruH">
     <p class="dey"><span>Yeni</span> Claude ve yapay zekâ eğitimi</p>
     <h2 id="duyuruH">Web sitesi, grafik, Reels ve reklamı <em>kendin üret.</em></h2>
     <p class="dlead">Başlangıçtan ileri seviyeye; kurgu, colorist, fotoğrafçılık, 3D, sosyal medya ve daha fazlası. Video, online birebir, yüz yüze ve kurumsal.</p>
-    <div class="dbtn"><a class="dgo" href="/tr/claude/#paketler">Eğitimleri incele →</a><a class="dwa" href="https://wa.me/905306264363?text=Merhaba%20Bilal%2C%20e%C4%9Fitim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan sor</a></div>
+    <div class="dbtn"><a class="dgo" href="/tr/egitimler/">Eğitimleri incele →</a><a class="dwa" href="https://wa.me/905306264363?text=Merhaba%20Bilal%2C%20e%C4%9Fitim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan sor</a></div>
   </div>
 </dialog>
 <style>
@@ -65,6 +65,10 @@ def main():
         s = clean(s)
         if rel == "/":
             s = s.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n" + A + YONLENDIR + B, 1)
+        if rel.startswith("/tr/"):
+            on = " on" if rel.startswith("/tr/egitimler/") else ""
+            link = (A + f'<a class="si{on}" href="/tr/egitimler/"><span class="fi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Tüm Eğitimler</span></a>' + B)
+            s = re.sub(r'(<a class="si feat[^"]*" href="/tr/claude/"[^>]*>.*?</a>)', lambda m: m.group(1) + link, s, flags=re.S)
         tail = DIL
         if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/")):
             tail += "\n" + DUYURU

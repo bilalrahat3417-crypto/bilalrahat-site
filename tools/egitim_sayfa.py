@@ -8,7 +8,7 @@ from egitim_katalog import KATALOG, CSS as PK_CSS
 from egitim_data import GRUPLAR, EK_EGITIM, DERS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DRAFT = True
+DRAFT = False
 SEV = ["Başlangıç", "Orta", "İleri"]
 e = lambda s: html.escape(s, quote=True)
 
@@ -217,6 +217,7 @@ def page(main, title, desc, url, og_img):
     body = src[he:]
     a = body.index("<main>"); b = body.index("</main>") + len("</main>")
     body = body[:a] + main + body[b:]
+    body = re.sub(r'<a class="si feat on" href="/tr/claude/"[^>]*>', '<a class="si feat" href="/tr/claude/">', body)
     return head + body.replace("</body>", EK_CSS + "</body>", 1)
 
 def build():

@@ -216,4 +216,54 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://bilalrahat.com.tr/ar/references/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bilalrahat.com.tr/references/"/>
   </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/claude/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/grafik/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/kurgu/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/produksiyon/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/uc/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/aigorsel/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/web/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/pazarlama/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bilalrahat.com.tr/tr/egitimler/ofis/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
