@@ -494,3 +494,5 @@ html[dir=rtl] .dock{left:calc(50% - 128px);padding:6px 14px 6px 6px}
   header.top .btn.pink{display:none}
 }
 @media (max-width:360px){.brand-m{font-size:0;gap:0}}
+/* Logo */
+img.logo{width:35px;height:20px;border-radius:0;background:none;display:block;flex:none}

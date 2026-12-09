@@ -1004,7 +1004,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
   <a class="si" href="https://www.instagram.com/bilalrahatstudio/">{ic('ig')}<span>@bilalrahatstudio</span></a>
   <a class="si" href="https://www.youtube.com/@mozaikfilm">{ic('yt')}<span>YouTube</span></a>'''
     sidenav = f'''<aside class="side" aria-label="{t('Main', 'Ana menü', 'القائمة الرئيسية')}">
-  <a class="brand" href="{url(L, 'home')}"><span class="logo">BR</span>Bilal Rahat</a>
+  <a class="brand" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=2" alt="" width="35" height="20">Bilal Rahat</a>
   <nav>{navinner}</nav>
   <div class="sfoot">{langnav}</div>
 </aside>'''
@@ -1024,7 +1024,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 <link rel="canonical" href="{BASE}{url(L, page)}">
 <meta name="theme-color" content="#090a0a">
 <meta name="robots" content="index, follow, max-image-preview:large">
-{jsonld(L, page, desc)}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23fff'%3EBR%3C/text%3E%3C/svg%3E">
+{jsonld(L, page, desc)}<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap{'&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600' if rtl else ''}" rel="stylesheet">
@@ -1035,7 +1035,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 {sidenav}
 <div class="shell">
 <header class="top">
-  <a class="brand-m" href="{url(L, 'home')}"><span class="logo">BR</span>Bilal Rahat</a>
+  <a class="brand-m" href="{url(L, 'home')}"><img class="logo" src="/assets/logo.svg?v=2" alt="" width="35" height="20">Bilal Rahat</a>
   <nav class="langs" aria-label="Language">{langnav}</nav>
   <a class="ticon" href="https://www.instagram.com/{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}/" aria-label="Instagram @{'bilalrahat.ai' if page == 'claude' else 'bilalrahatstudio'}">{ic('ig')}</a>
   <a class="btn soft" href="{WA}">WhatsApp</a>
