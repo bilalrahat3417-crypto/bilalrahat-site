@@ -182,7 +182,8 @@ function belgeHTML(){
  }
  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Minik Dehalar Bilgi Formu</title></head>'
   +'<body style="font-family:Calibri,sans-serif"><div style="height:6pt;background:#FFC61A;margin-bottom:12pt"></div>'+g
-  +'<p style="font:9pt Calibri,sans-serif;color:#777;margin-top:24pt;border-top:1pt solid #ccc;padding-top:6pt">Minik Dehalar Kreş ve Gündüz Bakımevi · Hazırlayan: Mozaik Film · '+bugun()+'</p></body></html>';
+  +'<p style="font:9pt Calibri,sans-serif;color:#777;margin-top:24pt;border-top:1pt solid #ccc;padding-top:6pt">Minik Dehalar Kreş ve Gündüz Bakımevi · Hazırlayan: Mozaik Film · '+bugun()+'</p><!--ek:basla--><script>document.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('br_lang',a.getAttribute('hreflang'))}catch(x){}});</script><!--ek:bitir-->
+</body></html>';
 }
 function indir(blob,ad){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
 function wordInd(){

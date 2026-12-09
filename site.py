@@ -1115,4 +1115,7 @@ if __name__ == '__main__':
             open(out, 'w', encoding='utf-8').write(build(L, p))
             n += 1
     write_seo_files()
+    import subprocess, sys
+    subprocess.run([sys.executable, 'tools/egitim_sayfa.py'], check=True)
+    subprocess.run([sys.executable, 'tools/site_ekler.py'], check=True)
     print(f'ok: {n} pages + robots.txt + sitemap.xml')

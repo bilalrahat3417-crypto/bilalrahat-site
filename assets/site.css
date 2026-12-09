@@ -480,3 +480,17 @@ html[dir=rtl] .dock{left:calc(50% - 128px);padding:6px 14px 6px 6px}
 }
 .chip,.sugg button,.logos span,.pill,.btn{flex:none}
 .yr{border-radius:6px}
+/* Dil butonları: TR önce, telefonda da üstte görünür */
+.langs a[hreflang=tr],.langs-m a[hreflang=tr],.sfoot a[hreflang=tr]{order:-1}
+.sfoot{display:flex}
+@media (max-width:1024px){
+  header.top .langs{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  header.top .langs a{font:600 12px/1 var(--sans);letter-spacing:.06em;padding:8px 9px;border-radius:999px;color:#bdbdc2}
+  header.top .langs a.on{background:#fff;color:#111}
+}
+@media (max-width:600px){
+  header.top{gap:6px;padding:0 10px}
+  .brand-m{font-size:15px;gap:8px}
+  header.top .btn.pink{display:none}
+}
+@media (max-width:360px){.brand-m{font-size:0;gap:0}}

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=881243b0">
+<link rel="stylesheet" href="/assets/site.css?v=5c00a8e9">
 </head>
 <body>
 
@@ -560,5 +560,6 @@
   document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => { const r = document.getElementById(b.dataset.scroll); const dir = document.dir === 'rtl' ? -1 : 1; r.scrollBy({ left: dir * r.clientWidth * .8, behavior: 'smooth' }); }));
 }
 </script>
+<!--ek:basla--><script>document.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('br_lang',a.getAttribute('hreflang'))}catch(x){}});</script><!--ek:bitir-->
 </body>
 </html>

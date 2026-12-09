@@ -1,0 +1,78 @@
+"""Tüm sayfalara ortak ekler (site.py'den sonra çalışır, tekrar çalıştırılabilir):
+  1) Ana sayfa (/) Türkçe açılır: dil seçmemiş ziyaretçi /tr/'ye gider. Seçilen dil hatırlanır.
+  2) Türkçe sayfalarda ilk açılışta ortada Claude eğitimi duyurusu (oturumda bir kez).
+Kullanım: python3 tools/site_ekler.py"""
+import pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+A, B = "<!--ek:basla-->", "<!--ek:bitir-->"
+
+YONLENDIR = """<script>try{var l=localStorage.getItem('br_lang');if(!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)&&l!=='en'){location.replace(l==='ar'?'/ar/':'/tr/')}}catch(e){location.replace('/tr/')}</script>"""
+
+DUYURU = """<dialog class="duyuru" id="duyuru" aria-labelledby="duyuruH">
+  <button type="button" class="dx" aria-label="Kapat">✕</button>
+  <img src="/assets/egitim/claude.jpg" alt="" width="1200" height="670">
+  <div class="dbody">
+    <p class="dey"><span>Yeni</span> Claude ve yapay zekâ eğitimi</p>
+    <h2 id="duyuruH">Web sitesi, grafik, Reels ve reklamı <em>kendin üret.</em></h2>
+    <p class="dlead">Başlangıçtan ileri seviyeye; kurgu, colorist, 3D, sosyal medya ve daha fazlası. Video, online birebir, yüz yüze ve kurumsal.</p>
+    <div class="dbtn"><a class="dgo" href="/tr/claude/#paketler">Eğitimleri incele →</a><a class="dwa" href="https://wa.me/905306264363?text=Merhaba%20Bilal%2C%20e%C4%9Fitim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan sor</a></div>
+  </div>
+</dialog>
+<style>
+.duyuru{width:min(560px,calc(100% - 32px));max-height:calc(100svh - 32px);padding:0;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#0d0d0f;color:#fff;overflow:auto;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(252,2,165,.15)}
+.duyuru::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.duyuru[open]{animation:dIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes dIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.duyuru img{display:block;width:100%;height:auto!important;max-height:34svh;aspect-ratio:16/8.4;object-fit:cover}
+.duyuru .dx{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:999px;border:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;font-size:15px;cursor:pointer}
+.duyuru .dbody{padding:24px 28px 28px}
+.duyuru .dey{margin:0 0 10px;font:600 12px/1 var(--sans,Inter,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#ff82db;display:flex;align-items:center;gap:10px}
+.duyuru .dey span{background:#fc02a5;color:#fff;border-radius:999px;padding:5px 9px;letter-spacing:.08em}
+.duyuru h2{margin:0;font:700 clamp(26px,5.4vw,34px)/1.1 var(--serif,'Bricolage Grotesque',sans-serif);letter-spacing:-.02em}
+.duyuru h2 em{font-style:normal;color:#ff4fd0}
+.duyuru .dlead{margin:12px 0 0;color:#b9b9be;font-size:15px;line-height:1.5}
+.duyuru .dbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.duyuru .dbtn a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:999px;padding:15px 20px;font:600 15px/1 var(--sans,Inter,sans-serif)}
+.duyuru .dgo{background:#fc02a5;color:#fff}.duyuru .dgo:hover{background:#ff4fd0}
+.duyuru .dwa{border:1px solid rgba(255,255,255,.22);color:#fff}.duyuru .dwa:hover{border-color:#fff}
+@media (prefers-reduced-motion:reduce){.duyuru[open]{animation:none}}
+</style>
+<script>
+{
+  const d=document.getElementById('duyuru');
+  let seen=false;try{seen=sessionStorage.getItem('br_duyuru')==='1'}catch(e){}
+  if(d&&!seen&&d.showModal){setTimeout(()=>{d.showModal();try{sessionStorage.setItem('br_duyuru','1')}catch(e){}},700);}
+  if(d){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.dx'))d.close();});}
+}
+</script>"""
+
+DIL = """<script>document.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('br_lang',a.getAttribute('hreflang'))}catch(x){}});</script>"""
+
+
+def clean(s):
+    return re.sub(re.escape(A) + r".*?" + re.escape(B) + r"\n?", "", s, flags=re.S)
+
+
+def main():
+    n = 0
+    for f in ROOT.rglob("index.html"):
+        rel = "/" + f.parent.relative_to(ROOT).as_posix() + "/"
+        rel = "/" if rel == "/./" else rel
+        s = f.read_text(encoding="utf-8")
+        if "<header class=\"top\">" not in s:
+            continue  # site kabuğu dışındaki sayfalar (form, wifi, ornek...)
+        s = clean(s)
+        if rel == "/":
+            s = s.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n" + A + YONLENDIR + B, 1)
+        tail = DIL
+        if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/")):
+            tail += "\n" + DUYURU
+        s = s.replace("</body>", A + tail + B + "\n</body>", 1)
+        f.write_text(s, encoding="utf-8")
+        n += 1
+    print(f"ekler: {n} sayfa")
+
+
+if __name__ == "__main__":
+    main()
