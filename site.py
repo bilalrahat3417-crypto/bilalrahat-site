@@ -265,7 +265,7 @@ def build(L, page):
 
     # ------------------------------------------------------------------ pages
     if page == 'home':
-        title = t('Bilal Rahat · Film, CGI & AI Director', 'Bilal Rahat · Film, CGI ve Yapay Zekâ Yönetmeni', 'بلال راحت · مخرج أفلام وCGI وذكاء اصطناعي')
+        title = t('Bilal Rahat · Creative Director · AI Filmmaker', 'Bilal Rahat · Creative Director · AI Filmmaker', 'بلال راحت · Creative Director · AI Filmmaker')
         desc = t('Commercials, 3D product CGI, FPV drone films, photography, websites and ad campaigns, directed by Bilal Rahat, founder of Mozaik Film.',
                  "Mozaik Film'in kurucusu Bilal Rahat'tan reklam filmleri, 3D ürün CGI, FPV drone filmleri, fotoğraf, web siteleri ve reklam kampanyaları.",
                  'إعلانات وCGI ثلاثي الأبعاد للمنتجات وأفلام درون FPV وتصوير ومواقع وحملات إعلانية، بإخراج بلال راحت مؤسس موزاييك فيلم.')
@@ -703,7 +703,7 @@ def studio_band(t, ext):
     <div class="portrait"><img src="/assets/bilal-rahat.jpg" alt="Bilal Rahat" loading="lazy"></div>
     <div>
       <p class="eyebrow">{t('Studio', 'Stüdyo', 'الاستوديو')}</p>
-      <h2>{t('A director, backed by a production company.', 'Arkasında bir prodüksiyon şirketi olan yönetmen.', 'مخرج تدعمه شركة إنتاج.')}</h2>
+      <h2>{t('A creative director, backed by a production company.', 'Arkasında bir prodüksiyon şirketi olan kreatif direktör.', 'مدير إبداعي تدعمه شركة إنتاج.')}</h2>
       <p class="lead">{t("I'm Bilal Rahat. I founded Mozaik Film in 2009 and have spent the years since filming and producing for brands, from corporate campaigns to productions for National Geographic. Today I direct commercials, CGI product films, drone work and digital campaigns, with the Mozaik team behind every project.", "Ben Bilal Rahat. 2009'da Mozaik Film'i kurdum; o günden bu yana kurumsal kampanyalardan National Geographic çekimlerine kadar markalar için film çekip prodüksiyon yapıyorum. Bugün reklam filmleri, CGI ürün filmleri, drone çekimleri ve dijital kampanyalar yönetiyorum; her projenin arkasında Mozaik ekibi var.", 'أنا بلال راحت. أسست موزاييك فيلم عام 2009، ومنذ ذلك الحين أصوّر وأنتج للعلامات التجارية، من الحملات المؤسسية إلى إنتاجات لصالح ناشيونال جيوغرافيك. اليوم أخرج الإعلانات وأفلام CGI للمنتجات وتصوير الدرون والحملات الرقمية، مع فريق موزاييك خلف كل مشروع.')}</p>
       <p class="lead">{t('Offices in Istanbul and Şanlıurfa, GMT+3, the same working day as Europe and the Gulf. English, Turkish and Arabic.', 'İstanbul ve Şanlıurfa ofisleri, GMT+3; Avrupa ve Körfez ile aynı iş günü. İngilizce, Türkçe ve Arapça.', 'مكاتب في إسطنبول وشانلي أورفا، بتوقيت GMT+3، يوم العمل نفسه مع أوروبا والخليج. الإنجليزية والتركية والعربية.')}</p>
       <div class="facts">
@@ -732,7 +732,7 @@ def cgi_body(t, arrow, ext, U):
          [t('Hero stills', 'Ana görseller', 'صور رئيسية'), t('E-commerce loops', 'E-ticaret döngüleri', 'لقطات للمتاجر الإلكترونية'),
           t('Packaging CGI', 'Ambalaj CGI', 'CGI للتغليف'), t('Social assets in 9:16, 1:1, 16:9', '9:16, 1:1, 16:9 sosyal medya içerikleri', 'محتوى بمقاسات 9:16 و1:1 و16:9')]),
         ('03', 'can', t('AI-assisted production', 'Yapay zekâ destekli prodüksiyon', 'إنتاج بمساعدة الذكاء الاصطناعي'),
-         t('Generative AI for concepts, backgrounds and variations, finished by a director.', 'Konsept, arka plan ve varyasyonlar için üretken yapay zekâ; son dokunuş yönetmenden.', 'ذكاء اصطناعي توليدي للأفكار والخلفيات والنسخ، بلمسة مخرج نهائية.'),
+         t('Generative AI for concepts, backgrounds and variations, finished by a creative director.', 'Konsept, arka plan ve varyasyonlar için üretken yapay zekâ; son dokunuş kreatif direktörden.', 'ذكاء اصطناعي توليدي للأفكار والخلفيات والنسخ، بلمسة مدير إبداعي نهائية.'),
          [t('Concept frames in days', 'Günler içinde konsept kareler', 'إطارات مفاهيمية خلال أيام'), t('Scene and background generation', 'Sahne ve arka plan üretimi', 'توليد المشاهد والخلفيات'),
           t('Variations for testing', 'Test için varyasyonlar', 'نسخ متعددة للاختبار'), t('Hybrid AI + CGI + live action', 'Hibrit yapay zekâ + CGI + canlı çekim', 'مزيج من الذكاء الاصطناعي وCGI والتصوير الحي')]),
         ('04', 'drone', t('Technical CGI', 'Teknik CGI', 'CGI تقني'),
@@ -912,7 +912,7 @@ def jsonld(L, page, desc):
     }
     person = {
         '@type': 'Person', '@id': BASE + '/#bilal', 'name': 'Bilal Rahat',
-        'jobTitle': 'Film, CGI & AI Director', 'url': BASE + '/',
+        'jobTitle': 'Creative Director · AI Filmmaker', 'url': BASE + '/',
         'image': BASE + '/assets/bilal-rahat.jpg', 'email': EMAIL,
         'worksFor': {'@id': BASE + '/#mozaik'}, 'founder': {'@id': BASE + '/#mozaik'},
         'knowsLanguage': ['tr', 'en', 'ar'], 'sameAs': SAME_AS,
@@ -1048,7 +1048,7 @@ def shell(L, page, title, desc, body, NAV, t, ext):
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Bilal Rahat · {t('Director · Founder of Mozaik Film', 'Yönetmen · Mozaik Film Kurucusu', 'مخرج · مؤسس موزاييك فيلم')}</span>
+    <span>© 2026 Bilal Rahat · {t('Creative Director · AI Filmmaker · Founder of Mozaik Film', 'Creative Director · AI Filmmaker · Mozaik Film Kurucusu', 'Creative Director · AI Filmmaker · مؤسس موزاييك فيلم')}</span>
     <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://www.instagram.com/bilalrahat.ai/">@bilalrahat.ai</a> · <a href="https://www.instagram.com/bilalrahatstudio/">@bilalrahatstudio</a> · <a href="https://www.instagram.com/mozaikfilm/">@mozaikfilm</a> · <a href="https://www.linkedin.com/in/bilalrahat">LinkedIn</a></span>
   </div>
 </footer>
