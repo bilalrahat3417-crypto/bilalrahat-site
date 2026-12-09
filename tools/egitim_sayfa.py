@@ -56,7 +56,7 @@ def tr_block(tid, cid):
     for s, ders in enumerate(DERS[tid]):
         lis = "".join(f"<li>{e(x)}</li>" for x in ders)
         cols.append(f'<div class="ek-lv{" mid" if s == 1 else ""}"><span class="ek-lvn">{s + 1}</span><h4>{SEV[s]}</h4><ul>{lis}</ul>{add_btn(tid + "-s" + str(s + 1), title + " · " + SEV[s], True)}</div>')
-    img = f"/assets/egitim/t/{tid}.jpg" if (ROOT / f"assets/egitim/t/{tid}.jpg").exists() else f"/assets/egitim/{cid}.jpg"
+    img = f"/assets/egitim/t/{tid}.jpg" if (ROOT / f"assets/egitim/t/{tid}.jpg").exists() else f"/assets/egitim/{cid}.jpg?v=2"
     tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if s == 0 else "false"}" data-s="{s}">{SEV[s]}</button>' for s in range(3))
     return f'<article class="ek-tr" id="{tid}"><div class="ek-trh"><img src="{img}" alt="{e(title)} eğitimi" loading="lazy" width="800" height="450"><div class="ek-trt"><h3>{e(title)}</h3><p>{e(desc)}</p><div class="ek-tabs" role="tablist" aria-label="Seviye">{tabs}</div></div></div><div class="ek-lvs" data-s="0">{"".join(cols)}</div></article>'
 
@@ -65,7 +65,7 @@ def area_cards():
     for i, (cid, cname, cdesc, levels, mods) in enumerate(KATALOG, 1):
         n = sum(len(ids) for _, ids in GRUPLAR[cid])
         gl = "".join(f"<li>{e(g)}</li>" for g, _ in GRUPLAR[cid])
-        cards.append(f'<a class="ek-card" href="/tr/egitimler/{cid}/"><img src="/assets/egitim/{cid}.jpg" alt="" loading="lazy"><span class="ek-n">{i:02d}</span><b>{e(cname)}</b><small>{n} eğitim · her biri 3 seviye</small><ul class="ek-gl">{gl}</ul><span class="ek-go">Alanı incele →</span></a>')
+        cards.append(f'<a class="ek-card" href="/tr/egitimler/{cid}/"><img src="/assets/egitim/{cid}.jpg?v=2" alt="" loading="lazy"><span class="ek-n">{i:02d}</span><b>{e(cname)}</b><small>{n} eğitim · her biri 3 seviye</small><ul class="ek-gl">{gl}</ul><span class="ek-go">Alanı incele →</span></a>')
     return "".join(cards)
 
 ONE_CIKAN = [("kr-dav", "kurgu"), ("kr-col", "kurgu"), ("3d-bl", "uc")]
@@ -126,7 +126,7 @@ def alan_main(idx):
       <p class="ek-meta"><span>{len(groups)} alt grup</span><span>{n} eğitim</span><span>Her eğitim 3 seviye</span><span>Video · Birebir · Kurumsal</span></p>
       <div class="ctas"><a class="box solid" href="#g1">Eğitimlere göz at →</a><a class="box" href="#paket">Alan paketi →</a></div>
     </div>
-    <div class="ek-cover"><img src="/assets/egitim/{cid}.jpg" alt="{e(cname)} eğitimi"></div>
+    <div class="ek-cover"><img src="/assets/egitim/{cid}.jpg?v=2" alt="{e(cname)} eğitimi"></div>
   </div>
 </section>
 <nav class="ek-nav" aria-label="Alt gruplar"><a href="#paket">Alan paketi</a>{nav}<a href="#sekiller">Eğitim şekli</a></nav>
