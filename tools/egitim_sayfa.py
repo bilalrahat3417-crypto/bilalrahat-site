@@ -253,7 +253,7 @@ def build():
     out = ROOT / "tr/egitimler/index.html"; out.parent.mkdir(exist_ok=True)
     out.write_text(page(katalog_main(), "Eğitimler · Bilal Rahat",
         f"Claude ve yapay zekâ ile {len(KATALOG)} alanda {N_EG} eğitim; her biri başlangıç, orta ve ileri seviye. Sepete ekle, WhatsApp'tan teklif iste.",
-        base + "/tr/egitimler/", base + "/assets/egitim/claude.jpg"), encoding="utf-8")
+        base + "/tr/egitimler/", base + "/assets/egitim/claude.jpg?v=2"), encoding="utf-8")
     for i, c in enumerate(KATALOG):
         o = ROOT / f"tr/egitimler/{c[0]}/index.html"; o.parent.mkdir(exist_ok=True)
         o.write_text(page(alan_main(i), f"{c[1]} eğitimi · Bilal Rahat", f"{c[1]}: {c[2]}. Her eğitim başlangıç, orta ve ileri seviye; Claude ve yapay zekâ ile.",
