@@ -131,7 +131,7 @@ def build(L, page):
                     'Yırtık kâğıt kolaj tarzında, yerel işletmelere planlı içeriğin ve sponsorlu reklamın neden önemli olduğunu anlatan kısa seslendirmeli filmler.',
                     'أفلام قصيرة بتعليق صوتي وأسلوب كولاج الورق الممزق، تشرح للشركات المحلية أهمية المحتوى المخطط والإعلانات المدفوعة.')),
     ]
-    wall = ['National Geographic', 'New York Times', 'Şanlıurfa Büyükşehir Belediyesi', 'Haliliye Belediyesi', 'Transfomax',
+    wall = ['Şanlıurfa Büyükşehir Belediyesi', 'Haliliye Belediyesi', 'Transfomax',
             'Ferat Dalgıç Pompa', 'İmbo Boru', 'Korkmaz Süt', 'Canoğlu Grup', 'Yetimoğlu Grup', 'Rima Grup', 'Gapsan Tekstil',
             'Bahçeşehir Koleji', 'TED Koleji', 'Çamlıca Koleji', 'Endülüs Koleji', 'Nissan · Erik Otomotiv', 'Pirelli · Badıllı',
             'Ceramo Seramik', 'Öztiryakiler', 'Mutfacto', 'Miroğlu Künefe', 'Taşsaray', 'Tatvera', 'Maharet', 'Minik Dehalar',
@@ -306,7 +306,7 @@ def build(L, page):
         ]
         tiles_html = ''.join(f"""
       <a class="qtile" href="{U(p)}"><img src="/assets/tiles/{k}.jpg" alt="" loading="lazy">{'<em>' + t('New', 'Yeni', 'جديد') + '</em>' if new else ''}<span class="ql">{ic(i, 16)}{lab}</span></a>""" for k, p, i, lab, new in tiles)
-        home_pick = [v for v in refs.VIDEOS if v['v'] in ('y8e8dVpC8Y8', 'CaEpDxcQTCc', 'gI_szqyD9NU', 'JT1DtpHhIiQ', '1r3RrJj6mlE', 'uEO5Zouc2eI', 'HUCT3fpMwro', 'a79fNtnx72c', 'SLy5pIf6GoM')]
+        home_pick = [v for v in refs.VIDEOS if v['v'] in ('y8e8dVpC8Y8', 'CaEpDxcQTCc', 'gI_szqyD9NU', 'JT1DtpHhIiQ', '1r3RrJj6mlE', 'uEO5Zouc2eI', 'a79fNtnx72c', 'SLy5pIf6GoM')]
 
         def ccard(v):
             client = L3(v['client'])
@@ -334,7 +334,7 @@ def build(L, page):
             ('p-digital', 'digital', t('Social & digital', 'Sosyal medya ve dijital', 'التواصل والرقمي'), t('Reels, campaigns and content for restaurants and brands.', 'Restoran ve markalar için Reels, kampanya ve içerik.', 'Reels وحملات ومحتوى للمطاعم والعلامات.')),
         ]
         chips = ''.join(f'<a class="chip" href="#{pid}">{ic(d if d != "film" else "film", 14)}{h}</a>' for pid, d, h, _ in panels)
-        clients = ['National Geographic', 'New York Times', 'Nissan', 'Bahçeşehir Koleji', 'Öztiryakiler', 'Gapsan Tekstil', 'Transfomax', 'Ferat Dalgıç Pompa', 'Şanlıurfa Büyükşehir', 'Miroğlu Künefe', 'Taşsaray', 'Ceramo Seramik']
+        clients = ['Nissan', 'Bahçeşehir Koleji', 'Öztiryakiler', 'Gapsan Tekstil', 'Transfomax', 'Ferat Dalgıç Pompa', 'Şanlıurfa Büyükşehir', 'Miroğlu Künefe', 'Taşsaray', 'Ceramo Seramik']
         svc_opts = [t('Commercial', 'Reklam filmi', 'فيلم إعلاني'), t('3D product CGI', '3D ürün CGI', 'CGI للمنتج'), t('FPV drone', 'FPV drone', 'درون FPV'), t('Photography', 'Fotoğraf', 'تصوير'), t('Website', 'Web sitesi', 'موقع ويب'), t('Social media & ads', 'Sosyal medya ve reklam', 'تواصل وإعلانات'), NAV['claude']]
         sugg = [
             (t('A 3D ad film for my product', 'Ürünüm için 3D reklam filmi', 'فيلم إعلاني ثلاثي الأبعاد لمنتجي'), svc_opts[1]),
