@@ -1,6 +1,7 @@
 """Tüm sayfalara ortak ekler (site.py'den sonra çalışır, tekrar çalıştırılabilir):
   1) Ana sayfa (/) Türkçe açılır: dil seçmemiş ziyaretçi /tr/'ye gider. Seçilen dil hatırlanır.
   2) Türkçe sayfalarda ilk açılışta ortada Claude eğitimi duyurusu (oturumda bir kez).
+  3) Üst barda "Stüdyoya dön" düğmesi: /studyo/ sayfasına gider (üç dilde).
 Kullanım: python3 tools/site_ekler.py"""
 import pathlib, re
 
@@ -50,6 +51,14 @@ DUYURU = """<dialog class="duyuru" id="duyuru" aria-labelledby="duyuruH">
 DIL = """<script>document.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('br_lang',a.getAttribute('hreflang'))}catch(x){}});</script>"""
 
 
+STUDYO_AD = {"tr": "Stüdyoya dön", "en": "Back to studio", "ar": "العودة إلى الاستوديو"}
+STUDYO_CSS = """<style>.stdy{display:inline-flex;align-items:center;gap:8px;margin-inline-end:auto;padding:9px 15px;border-radius:999px;border:1px solid rgba(214,161,171,.45);background:rgba(94,30,42,.38);color:#fff;font:600 13px/1 var(--sans,Inter,sans-serif);text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s}.stdy:hover{border-color:#d6a1ab;background:rgba(94,30,42,.6)}.stdy img{width:22px;height:auto;flex:none}.brand-m+.stdy,.brand-m+* .stdy{margin-inline-start:0}@media (max-width:900px){.stdy{margin-inline-end:0;padding:8px 11px}.stdy span{display:none}}</style>"""
+
+
+def studyo_btn(lang):
+    return (A + f'<a class="stdy" href="/studyo/" aria-label="{STUDYO_AD[lang]}"><img src="/assets/logo.svg?v=5" alt="" width="22" height="16"><span>‹ {STUDYO_AD[lang]}</span></a>' + B)
+
+
 def clean(s):
     return re.sub(re.escape(A) + r".*?" + re.escape(B) + r"\n?", "", s, flags=re.S)
 
@@ -69,7 +78,9 @@ def main():
             on = " on" if rel.startswith("/tr/egitimler/") else ""
             link = (A + f'<a class="si{on}" href="/tr/egitimler/"><span class="fi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Tüm Eğitimler</span></a>' + B)
             s = re.sub(r'(<a class="si feat[^"]*" href="/tr/claude/"[^>]*>.*?</a>)', lambda m: m.group(1) + link, s, flags=re.S)
-        tail = DIL
+        lang = "tr" if rel.startswith("/tr/") else "ar" if rel.startswith("/ar/") else "en"
+        s = re.sub(r'(<a class="brand-m"[^>]*>.*?</a>)', lambda m: m.group(1) + studyo_btn(lang), s, count=1, flags=re.S)
+        tail = DIL + STUDYO_CSS
         if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/")):
             tail += "\n" + DUYURU
         s = s.replace("</body>", A + tail + B + "\n</body>", 1)

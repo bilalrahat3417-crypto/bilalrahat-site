@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Rahat · Stüdyo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0a;--card:#121314;--line:rgba(255,255,255,.1);--ink:#edeef0;--mute:#9a9ca3;--accent:#d6a1ab;--glow:#f3c9d1;--bur:#4d1822}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,b.t{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;line-height:1.1}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.view{position:fixed;inset:0;overflow:hidden;display:grid;place-items:center}
+.stage{position:relative;aspect-ratio:1376/768;width:max(100vw,calc(100vh*1376/768));flex:none}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s}
+.scene.on{opacity:1;visibility:visible}
+.scene>.pan{position:absolute;inset:-2%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scene img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#090a0acc,transparent 16%,transparent 70%,#090a0aee)}
+@media (max-aspect-ratio:1/1){.view{place-items:start center;padding-top:64px}.stage{width:100vw}.shade{display:none}}
+</style>
+<div class="view"><div class="stage" id="stage">
+  <section class="scene on" data-s="genis"><div class="pan"><img class="bg" src="img/genis.jpg" alt="Üç camlı odası olan stüdyonun geniş görünümü"><div class="hs" data-for="genis"></div></div></section>
+  <section class="scene" data-s="koridor"><div class="pan"><img class="bg" src="img/koridor.jpg" alt="İki yanı cam olan stüdyo koridoru"><div class="hs" data-for="koridor"></div></div></section>
+  <section class="scene" data-s="mozaik"><div class="pan"><img class="bg" src="img/mozaik.jpg" alt="Mozaik Film çekim seti"><div class="hs" data-for="mozaik"></div></div></section>
+  <section class="scene" data-s="ofis"><div class="pan"><img class="bg" src="img/ofis.jpg" alt="Bilal Rahat ofisi"><div class="hs" data-for="ofis"></div></div></section>
+  <section class="scene" data-s="egitim"><div class="pan"><img class="bg" src="img/egitim.jpg" alt="Eğitim odası"><div class="hs" data-for="egitim"></div></div></section>
+</div></div>
+<div class="shade"></div>
+
+<style>
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;z-index:8;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:46px;height:auto}
+.brand b{font-family:"Bricolage Grotesque";font-size:17px}.brand small{display:block;font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.tag{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 10px;background:rgba(9,10,10,.6)}
+.back{position:fixed;left:22px;top:78px;z-index:8;border:1px solid var(--line);background:rgba(18,19,20,.8);border-radius:99px;padding:9px 16px;font-size:13px;display:none}
+.back:hover{border-color:var(--accent)}
+.where{position:fixed;left:0;right:0;top:20px;text-align:center;z-index:7;pointer-events:none;font-family:"Bricolage Grotesque";font-weight:600;font-size:clamp(15px,1.6vw,22px)}
+.where small{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--mute);margin-top:4px}
+@media (max-aspect-ratio:1/1){.where{top:auto;bottom:calc(100vh - 64px - 56.25vw - 62px);font-size:17px}.back{top:auto;left:12px;bottom:calc(100vh - 64px - 56.25vw + 8px)}}
+</style>
+<div class="top">
+  <a class="brand" href="/tr/"><svg viewBox="0 0 968 697" aria-hidden="true"><use href="#brlogo" fill="#fff"/></svg><div><b>Bilal Rahat</b><small>Creative Director · AI Filmmaker</small></div></a>
+</div>
+<div class="where" id="where"></div>
+<button class="back" id="back">‹ Geniş görünüme dön</button>
+
+<style>
+.hs{position:absolute;inset:0}
+.area{position:absolute;border-radius:6px;transition:background .25s,box-shadow .25s;cursor:pointer}
+.area:hover,.area:focus-visible{background:rgba(214,161,171,.09);box-shadow:inset 0 0 0 1px rgba(243,201,209,.55),0 0 40px rgba(214,161,171,.18);outline:0}
+.area .cap{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+.area .cap b{display:block;font-family:"Bricolage Grotesque";font-size:clamp(13px,1.5vw,22px)}
+.area .cap i{display:block;font-style:normal;font-size:clamp(10px,.85vw,12.5px);color:var(--mute);margin-top:2px}
+.dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 5px rgba(243,201,209,.16),0 0 18px var(--glow);flex:none;animation:pulse 2.4s infinite}
+.dot span{font-size:clamp(10.5px,.95vw,13.5px);padding:6px 11px;border-radius:99px;background:rgba(12,13,13,.82);border:1px solid var(--line);transition:border-color .2s,opacity .2s}
+.dot.p1::before{width:16px;height:16px}.dot.p1 span{font-weight:600;border-color:rgba(243,201,209,.5);font-size:clamp(11.5px,1.05vw,15px)}
+.dot.p3 span{opacity:0}.dot.p3:hover span,.dot.p3:focus-visible span{opacity:1}
+.dot:hover span,.dot:focus-visible span{border-color:var(--glow)}.dot:focus-visible{outline:0}
+.dot.l{flex-direction:row-reverse}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(243,201,209,.05),0 0 26px var(--glow)}}
+@media (hover:none){.dot.p3 span{opacity:1}}
+.sign{position:absolute;display:grid;place-items:center;cursor:pointer}
+.sign svg{height:74%;width:auto;display:block}
+.floor{position:absolute;left:50%;transform:translateX(-50%);width:12.5%;cursor:pointer}
+.floor svg{display:block;width:100%;filter:drop-shadow(0 0 10px #f6d5db) drop-shadow(0 0 34px rgba(243,201,209,.75))}
+.floor svg.refl{transform:scaleY(-1);opacity:.28;filter:blur(3px);margin-top:1.5%;-webkit-mask-image:linear-gradient(transparent 25%,#000);mask-image:linear-gradient(transparent 25%,#000)}
+.play{animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.35}}
+.tip{position:absolute;left:50%;transform:translateX(-50%);bottom:104%;font-size:clamp(10.5px,.95vw,13.5px);padding:6px 11px;border-radius:99px;background:rgba(12,13,13,.82);border:1px solid rgba(243,201,209,.5);white-space:nowrap}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="brlogo"><g transform="scale(1,-1) translate(0,-697)"><path d="M581 187Q581 134 553.5 91.5Q526 49 474.0 24.5Q422 0 353 0H75V695H340Q411 695 462.0 671.0Q513 647 539.0 606.5Q565 566 565 516Q565 456 533.0 416.0Q501 376 447 357Q503 347 542.0 298.0Q581 249 581 187Z M189 403H330Q386 403 417.5 428.5Q449 454 449 502Q449 549 417.5 575.5Q386 602 330 602H189Z M467 199Q467 250 432.0 280.0Q397 310 339 310H189V93H343Q401 93 434.0 121.0Q467 149 467 199Z" transform="translate(-75,0)"/><path fill-rule="evenodd" d="M436 0 276 278H189V0H75V695H315Q395 695 450.5 667.0Q506 639 533.5 592.0Q561 545 561 487Q561 419 521.5 363.5Q482 308 400 288L572 0Z M220 365 L220 606 L449 486Z" transform="translate(396,0)"/></g></g>
+ <path id="brplay" d="M628 322 L628 101 L838 211Z"/>
+</defs></svg>
+
+<style>
+.board{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:7;width:min(680px,calc(100vw - 28px));background:linear-gradient(#141516,#0c0d0d);border:1px solid rgba(243,201,209,.35);border-radius:14px;padding:12px 16px 12px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 0 0 4px #090a0a,0 0 44px rgba(214,161,171,.22),inset 0 1px 0 rgba(255,255,255,.06);transition:opacity .35s,transform .35s}
+.board.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.board .h{font-size:10.5px;letter-spacing:.16em;color:var(--glow);text-shadow:0 0 12px var(--glow);border-right:1px solid var(--line);padding-right:14px;flex:none}
+.board .msgs{flex:1;min-width:0;position:relative;height:38px}
+.board .m{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s}
+.board .m.on{opacity:1}
+.board .m b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .m small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .n{font-size:10px;color:var(--mute);flex:none}
+@media (max-aspect-ratio:1/1){.board{bottom:12px}}
+</style>
+<aside class="board" id="board" aria-label="Duyuru tabelası">
+  <div class="h">DUYURU</div>
+  <div class="msgs" id="msgs"></div>
+</aside>
+
+<style>
+.ramp{position:fixed;inset:0;z-index:20;display:none;overflow:hidden;background:#090a0a}
+.ramp.on{display:block}
+.ramp img{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*1376/768));transform:translate(-50%,-50%) scale(1);transform-origin:50% 44%}
+.ramp.go img{animation:ramp 1.05s cubic-bezier(.75,0,1,.55) forwards}
+@keyframes ramp{0%{transform:translate(-50%,-50%) scale(1);filter:blur(0)}55%{transform:translate(-50%,-50%) scale(1.5);filter:blur(0)}85%{transform:translate(-50%,-50%) scale(4.2);filter:blur(5px) brightness(1.25)}100%{transform:translate(-50%,-50%) scale(11);filter:blur(16px) brightness(2.2)}}
+.ramp .flash{position:absolute;inset:0;background:#f6dde2;opacity:0}
+.ramp.go .flash{animation:flash 1.05s ease-in forwards}@keyframes flash{0%,82%{opacity:0}100%{opacity:1}}
+.arrive{position:fixed;inset:0;z-index:21;display:none;place-items:center;background:#090a0a;padding:24px;text-align:center}
+.arrive.on{display:grid;animation:in .45s ease-out}@keyframes in{from{opacity:0;transform:scale(1.04)}}
+.arrive .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.arrive h2{font-size:clamp(28px,4.4vw,54px);margin:10px 0 8px}
+.arrive p{color:var(--mute);margin:0 auto 22px;max-width:480px;font-size:15px;line-height:1.5}
+.btn{display:inline-block;border-radius:99px;padding:13px 22px;font-size:14.5px;font-weight:600;background:linear-gradient(135deg,#2f0d14,#4d1822 30%,#7a3a46 46%,#b07884 50%,#7a3a46 54%,#4d1822 70%,#2f0d14);border:1px solid rgba(214,161,171,.4);margin:4px}
+.btn.g{background:none;border-color:var(--line);font-weight:500}
+</style>
+<div class="ramp" id="ramp"><img src="img/koridor.jpg" alt=""><div class="flash"></div></div>
+<div class="arrive" id="arrive"><div>
+  <div class="k" id="aK"></div><h2 id="aH"></h2><p id="aP"></p>
+  <a class="btn" id="aGo">Sayfayı aç ›</a><button class="btn g" id="aBack">Stüdyoya dön</button>
+</div></div>
+
+<script>
+(function(){
+const SITE='https://bilalrahat.com.tr/tr/';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TITLES={genis:['Stüdyoya hoş geldin','Bir odaya, koridora ya da ışıklı tabelaya tıkla'],koridor:['Koridor','BR tabelasındaki play tuşu: Bilal Rahat kimdir'],mozaik:['Mozaik Film','Prodüksiyon şirketi · 2009'],ofis:['Bilal Rahat','Creative Director · AI Filmmaker'],egitim:['Eğitim','Yapay zekâ ile kendin üret']};
+const ABOUT={t:'Bilal Rahat kimdir',d:'',u:SITE+'#studio'};
+// x,y,w,h in % of the image. kind: area (go to scene), dot (link to site page), p = importance 1..3
+const HS={
+ genis:[
+  {k:'area',x:0,y:29,w:32.5,h:48,go:'mozaik',t:'Mozaik Film',s:'Prodüksiyon şirketi'},
+  {k:'area',x:33.8,y:29,w:32.6,h:48,go:'ofis',t:'Bilal Rahat',s:'Kendi işlerim'},
+  {k:'area',x:67.6,y:29,w:32.4,h:48,go:'egitim',t:'Eğitim',s:'Yapay zekâ eğitimleri'},
+  {k:'sign',x:36.6,y:11.6,w:27,h:12.4},
+  {k:'dot',p:2,x:50,y:86,go:'koridor',t:'Koridora gir'}],
+ koridor:[
+  {k:'floor',y:46.5},
+  {k:'dot',p:2,x:17,y:52,go:'mozaik',t:'Mozaik Film seti',l:1},
+  {k:'dot',p:2,x:83,y:52,go:'egitim',t:'Eğitim odası'},
+  {k:'dot',p:2,x:50,y:33,go:'ofis',t:'Bilal Rahat ofisi'}],
+ mozaik:[
+  {k:'dot',p:1,x:86,y:45,t:'Mozaik Film sitesine geç',u:'https://mozaikfilm.com.tr',d:'Prodüksiyon şirketinin kendi sitesi.'},
+  {k:'dot',p:2,x:49.5,y:55,t:'Reklam ve tanıtım filmi',u:SITE+'film/',d:'Kamera ve fon: çekim işleri.'},
+  {k:'dot',p:2,x:35.5,y:48,t:'Referanslar',u:SITE+'references/',d:'Duvardaki ekran: 500+ marka.',l:1},
+  {k:'dot',p:3,x:45.5,y:39,t:'Ürün ve stüdyo fotoğrafı',u:SITE+'photo/',d:'Softbox ışığı.'},
+  {k:'dot',p:3,x:16,y:69,t:'Drone ve FPV',u:SITE+'drone/',d:'Ekipman çantası.'}],
+ ofis:[
+  {k:'dot',p:1,x:54.5,y:53,t:'Projeni anlat',u:SITE,d:'Masa: teklif ve iletişim.'},
+  {k:'dot',p:2,x:86.6,y:50,t:'3D CGI',u:SITE+'cgi/',d:'Podyumdaki heykel: 3D ürün filmleri.'},
+  {k:'dot',p:2,x:14.5,y:52,t:'Web ve Reklam',u:SITE+'digital/',d:'Cam duvar: web tasarım, Meta ve Google reklamları.',l:1},
+  {k:'dot',p:3,x:50,y:43,t:'Referanslar',u:SITE+'references/',d:'Raf: seçili işler.'}],
+ egitim:[
+  {k:'dot',p:1,x:46,y:45,t:'Claude Eğitimi',u:SITE+'claude/',d:'Duvar ekranı: genel eğitim, Temel ve İleri.'},
+  {k:'dot',p:1,x:17,y:52,t:'Öğrenci Paneli',u:null,d:'Işıklı kapı: videolar, ödevler, canlı ders bağlantıları, belgeler ve sonuçlar. Panel henüz kurulmadı.',l:1},
+  {k:'dot',p:2,x:50,y:66,t:'Tüm eğitimler ve sepet',u:SITE+'egitimler/',d:'Masa: eğitim seç, sepete ekle, talep gönder.'},
+  {k:'dot',p:2,x:81,y:49,t:'Kurgu ve renk eğitimleri',u:SITE+'egitimler/kurgu/',d:'Cam duvar: konuya özel eğitimler.'},
+  {k:'dot',p:3,x:60.5,y:53,t:'Birebir ve kurumsal eğitim',u:SITE+'egitimler/',d:'Eğitmen: canlı dersler.'}]
+};
+const $=id=>document.getElementById(id),stage=$('stage');
+const logo=(fill,play)=>'<svg viewBox="0 0 968 697"><use href="#brlogo" fill="'+fill+'"/><use class="play" href="#brplay" fill="'+play+'"/></svg>';
+let cur='genis',busy=false;
+
+Object.keys(HS).forEach(s=>{const box=document.querySelector('.hs[data-for="'+s+'"]');
+ HS[s].forEach(h=>{let el;
+  if(h.k==='area'){el=document.createElement('button');el.className='area';el.style.cssText='left:'+h.x+'%;top:'+h.y+'%;width:'+h.w+'%;height:'+h.h+'%';el.innerHTML='<span class="cap"><b>'+h.t+'</b><i>'+h.s+'</i></span>';el.setAttribute('aria-label',h.t+' odasına gir');el.onclick=e=>enter(h.go,h.x+h.w/2,h.y+h.h/2)}
+  else if(h.k==='sign'){el=document.createElement('button');el.className='sign';el.style.cssText='left:'+h.x+'%;top:'+h.y+'%;width:'+h.w+'%;height:'+h.h+'%';el.innerHTML=logo('#1b1113','#7a3a46');el.setAttribute('aria-label','Bilal Rahat kimdir');el.onclick=()=>leave(ABOUT)}
+  else if(h.k==='floor'){el=document.createElement('button');el.className='floor';el.style.top=h.y+'%';el.innerHTML='<span class="tip">▶ Bilal Rahat kimdir</span>'+logo('#fbeef0','#d6a1ab')+logo('#fbeef0','#d6a1ab').replace('<svg','<svg class="refl"');el.setAttribute('aria-label','Bilal Rahat kimdir');el.onclick=()=>leave(ABOUT)}
+  else{el=document.createElement('button');el.className='dot p'+h.p+(h.l?' l':'');el.style.cssText='left:'+h.x+'%;top:'+h.y+'%';el.innerHTML='<span>'+h.t+'</span>';el.onclick=()=>h.go?enter(h.go,h.x,h.y):leave(h)}
+  box.appendChild(el)})});
+
+function label(){const t=TITLES[cur];$('where').innerHTML=t[0]+'<small>'+t[1]+'</small>';$('back').style.display=cur==='genis'?'none':'block';$('board').classList.toggle('off',cur!=='genis')}
+function show(s){document.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',n.dataset.s===s));cur=s;label();try{history.replaceState(null,'','#'+s)}catch(e){location.hash=s}}
+// walk into another scene: accelerate toward the clicked point, cut, settle
+function enter(s,x,y){if(busy||s===cur)return;if(reduce){show(s);return}busy=true;
+ const a=document.querySelector('.scene.on .pan'),b=document.querySelector('.scene[data-s="'+s+'"] .pan');
+ a.style.transformOrigin=x+'% '+y+'%';
+ const o=a.animate([{transform:'scale(1)',filter:'blur(0)'},{transform:'scale(1.25)',filter:'blur(0)',offset:.5},{transform:'scale(3.4)',filter:'blur(9px) brightness(1.4)'}],{duration:720,easing:'cubic-bezier(.7,0,1,.6)'});
+ o.onfinish=()=>{show(s);b.animate([{transform:'scale(1.18)',filter:'blur(6px)'},{transform:'scale(1)',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.1,.7,.2,1)'}).onfinish=()=>busy=false}}
+// leave to a site page: corridor speed ramp, then the page
+function leave(h){if(busy)return;const r=$('ramp'),ar=$('arrive');
+ $('aK').textContent=h.u?'Koridordan geçildi':'Yakında';$('aH').textContent=h.t;$('aP').textContent=h.d||'';
+ const go=$('aGo');if(h.u){go.href=h.u;go.style.display='inline-block';go.textContent='Sayfayı aç ›'}else go.style.display='none';
+ const done=()=>{if(h.u){location.href=h.u;return}r.classList.remove('on','go');ar.classList.add('on');busy=false};
+ if(reduce||!h.u){done();return}try{const l=document.createElement('link');l.rel='prefetch';l.href=h.u;document.head.appendChild(l)}catch(e){}busy=true;r.classList.add('on');void r.offsetWidth;r.classList.add('go');setTimeout(done,1060)}
+$('aBack').onclick=()=>$('arrive').classList.remove('on');
+$('back').onclick=()=>enter('genis',50,50);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('arrive').classList.contains('on'))$('arrive').classList.remove('on');else if(cur!=='genis')enter('genis',50,50)}});
+// parallax
+if(!reduce)addEventListener('pointermove',e=>{if(busy)return;const x=(e.clientX/innerWidth-.5)*-1.6,y=(e.clientY/innerHeight-.5)*-1.2;const p=document.querySelector('.scene.on .pan');if(p)p.style.transform='translate('+x+'%,'+y+'%)'});
+// announcement board (sample text)
+const MS=[['Claude Eğitimi ön kayıtları açık','Video eğitim, online birebir ve kurumsal'],['Eğitim kataloğu yayında','Kurgu, colorist, grafik, web ve daha fazlası'],['Kurumsal eğitim','Ekibine özel program, yarım ya da tam gün']];
+MS.forEach((m,i)=>{const d=document.createElement('div');d.className='m'+(i?'':' on');d.innerHTML='<b>'+m[0]+'</b><small>'+m[1]+'</small>';$('msgs').appendChild(d)});
+let mi=0;if(!reduce)setInterval(()=>{const a=$('msgs').children;a[mi].classList.remove('on');mi=(mi+1)%a.length;a[mi].classList.add('on')},4200);
+addEventListener('pageshow',()=>{$('ramp').classList.remove('on','go');busy=false});
+const h0=location.hash.slice(1);if(HS[h0])show(h0);else label();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(HS[h]&&h!==cur)show(h)});
+})();
+</script>
+</body>
+</html>
