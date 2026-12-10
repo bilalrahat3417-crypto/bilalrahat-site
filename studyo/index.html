@@ -19,7 +19,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 
 <style>
 .view{position:fixed;inset:0;overflow:hidden;display:grid;place-items:center}
-.stage{position:relative;aspect-ratio:1376/768;width:max(100vw,calc(100vh*1376/768));flex:none}
+.stage{position:relative;height:100vh;width:calc(100vh*1376/768);flex:none;z-index:1}
+.view::before{content:"";position:absolute;inset:-60px;background:var(--bgimg) center/cover no-repeat;filter:blur(46px) brightness(.55);transition:background-image .4s}
+@media (min-aspect-ratio:1377/768){.stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s}
 .scene.on{opacity:1;visibility:visible}
 .scene>.pan{position:absolute;inset:-2%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -177,7 +179,7 @@ Object.keys(HS).forEach(s=>{const box=document.querySelector('.hs[data-for="'+s+
 function label(){const t=TITLES[cur];$('where').innerHTML=t[0]+'<small>'+t[1]+'</small>';$('back').style.display=cur==='genis'?'none':'block';$('board').classList.toggle('off',cur!=='genis')}
 const vw=document.querySelector('.view');let prog=0;function center(){requestAnimationFrame(()=>{prog=Date.now();vw.scrollLeft=Math.max(0,(stage.offsetWidth-vw.clientWidth)/2)})}
 vw.addEventListener('scroll',()=>{if(Date.now()-prog<400)return;const w=$('swipe');if(w)w.style.opacity=0},{passive:true});
-function show(s){document.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',n.dataset.s===s));cur=s;label();center();try{history.replaceState(null,'','#'+s)}catch(e){location.hash=s}}
+function show(s){document.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',n.dataset.s===s));cur=s;label();center();vw.style.setProperty('--bgimg','url(img/'+s+'.jpg)');try{history.replaceState(null,'','#'+s)}catch(e){location.hash=s}}
 // walk into another scene: accelerate toward the clicked point, cut, settle
 function enter(s,x,y){if(busy||s===cur)return;if(reduce){show(s);return}busy=true;
  const a=document.querySelector('.scene.on .pan'),b=document.querySelector('.scene[data-s="'+s+'"] .pan');
@@ -200,7 +202,7 @@ const MS=[['Claude Eğitimi ön kayıtları açık','Video eğitim, online bireb
 MS.forEach((m,i)=>{const d=document.createElement('div');d.className='m'+(i?'':' on');d.innerHTML='<b>'+m[0]+'</b><small>'+m[1]+'</small>';$('msgs').appendChild(d)});
 let mi=0;if(!reduce)setInterval(()=>{const a=$('msgs').children;a[mi].classList.remove('on');mi=(mi+1)%a.length;a[mi].classList.add('on')},4200);
 addEventListener('pageshow',()=>{$('ramp').classList.remove('on','go');busy=false});
-const h0=location.hash.slice(1);if(HS[h0])show(h0);else{label();center()}addEventListener('load',center);
+const h0=location.hash.slice(1);if(HS[h0])show(h0);else{label();center();vw.style.setProperty('--bgimg','url(img/genis.jpg)')}addEventListener('load',center);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(HS[h]&&h!==cur)show(h)});
 })();
 </script>
