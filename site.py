@@ -438,7 +438,7 @@ def build(L, page):
               t('Video lessons by topic', 'Konu konu video dersler', 'دروس فيديو حسب الموضوع'),
               t('Ready-made Claude skills', 'Hazır Claude skill\'leri', 'مهارات Claude جاهزة')]),
             (t('One-to-one', 'Birebir eğitim', 'تدريب فردي'), t('On your own work', 'Kendi işin üzerinde', 'على عملك أنت'), True,
-             [t('Online or in person', 'Online ya da yüz yüze', 'عبر الإنترنت أو حضوريًا'),
+             [t('Live, online', 'Canlı, online', 'مباشر عبر الإنترنت'),
               t('Your first site, visual and Reels', 'İlk siten, görselin ve Reels\'in', 'موقعك وتصميمك وReels الأولى'),
               t('Skills set up for you', 'Sana özel skill\'ler', 'مهارات مخصصة لك')]),
             (t('Team training', 'Kurumsal eğitim', 'تدريب الشركات'), t('For your company', 'Şirketin için', 'لشركتك'), False,

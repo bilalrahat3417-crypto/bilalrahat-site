@@ -138,7 +138,6 @@ def build():
     <div class="pk-tiers">
       <article><b class="pk-lvl">₺ · En uygun</b><h4>Video eğitim</h4><p>Kayıtlı dersler, kendi hızında. Hazır skill dosyaları dahil.</p></article>
       <article><b class="pk-lvl">₺₺</b><h4>Online birebir</h4><p>Canlı görüntülü seans, kendi işin üzerinde. Sorularına anında cevap.</p></article>
-      <article><b class="pk-lvl">₺₺₺</b><h4>Yüz yüze birebir</h4><p>İstanbul veya Şanlıurfa'da, bilgisayarının başında.</p></article>
       <article><b class="pk-lvl">Teklifle</b><h4>Kurumsal</h4><p>Ekibine özel program, yarım ya da tam gün, sonrasında destek.</p></article>
     </div>
     <p class="note">Kesin fiyat konuya, şekle ve kapsama göre belirlenir. Sepetini WhatsApp'tan gönder, bir iş günü içinde teklif al. Aradığın konu listede yoksa sepete not olarak yaz.</p>

@@ -29,11 +29,10 @@ def add_btn(id_, name, small=False):
 TIERS = '''<section class="band" id="sekiller">
   <div class="wrap">
     <p class="eyebrow">Eğitim şekli</p>
-    <h2>Her eğitim dört şekilde.<span class="sub">Fiyat seçtiğin şekle göre değişir.</span></h2>
+    <h2>Her eğitim üç şekilde.<span class="sub">Fiyat seçtiğin şekle göre değişir.</span></h2>
     <div class="pk-tiers">
       <article><b class="pk-lvl">₺ · En uygun</b><h4>Video eğitim</h4><p>Kayıtlı dersler, kendi hızında. Hazır skill dosyaları dahil.</p></article>
       <article><b class="pk-lvl">₺₺</b><h4>Online birebir</h4><p>Canlı görüntülü seans, kendi işin üzerinde. Sorularına anında cevap.</p></article>
-      <article><b class="pk-lvl">₺₺₺</b><h4>Yüz yüze birebir</h4><p>İstanbul veya Şanlıurfa'da, bilgisayarının başında.</p></article>
       <article><b class="pk-lvl">Teklifle</b><h4>Kurumsal</h4><p>Ekibine özel program, yarım ya da tam gün, sonrasında destek.</p></article>
     </div>
     <p class="note">Kesin fiyat konuya, seviyeye, şekle ve kapsama göre belirlenir. Sepetini WhatsApp'tan gönder, bir iş günü içinde teklif al. Aradığın konu listede yoksa sepette not olarak yaz.</p>
