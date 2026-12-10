@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .scene>.pan{position:absolute;inset:-2%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .scene img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#090a0acc,transparent 16%,transparent 70%,#090a0aee)}
-@media (max-aspect-ratio:1/1){.view{place-items:start center;padding-top:64px}.stage{width:100vw}.shade{display:none}}
+@media (max-aspect-ratio:1/1){.view{display:block;place-items:normal;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.view::-webkit-scrollbar{display:none}.stage{height:100vh;height:100svh;width:calc(100svh*1376/768);margin:0;justify-self:start}.scene>.pan{inset:0}}
 </style>
 <div class="view"><div class="stage" id="stage">
   <section class="scene on" data-s="genis"><div class="pan"><img class="bg" src="img/genis.jpg" alt="Üç camlı odası olan stüdyonun geniş görünümü"><div class="hs" data-for="genis"></div></div></section>
@@ -47,13 +47,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .back:hover{border-color:var(--accent)}
 .where{position:fixed;left:0;right:0;top:20px;text-align:center;z-index:7;pointer-events:none;font-family:"Bricolage Grotesque";font-weight:600;font-size:clamp(15px,1.6vw,22px)}
 .where small{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--mute);margin-top:4px}
-@media (max-aspect-ratio:1/1){.where{top:auto;bottom:calc(100vh - 64px - 56.25vw - 62px);font-size:17px}.back{top:auto;left:12px;bottom:calc(100vh - 64px - 56.25vw + 8px)}}
+@media (max-aspect-ratio:1/1){.where{top:66px;font-size:17px;padding:0 16px}.where small{display:none}.back{left:12px;top:auto;bottom:92px}.swipe{display:block!important;top:auto;bottom:auto;top:196px}}
+.swipe{display:none;position:fixed;left:0;right:0;bottom:96px;text-align:center;font-size:12px;color:var(--mute);z-index:7;pointer-events:none;transition:opacity .4s}
 </style>
 <div class="top">
   <a class="brand" href="/tr/"><svg viewBox="0 0 968 697" aria-hidden="true"><use href="#brlogo" fill="#fff"/></svg><div><b>Bilal Rahat</b><small>Creative Director · AI Filmmaker</small></div></a>
 </div>
 <div class="where" id="where"></div>
 <button class="back" id="back">‹ Geniş görünüme dön</button>
+<div class="swipe" id="swipe">‹ kaydırarak stüdyoyu gez ›</div>
 
 <style>
 .hs{position:absolute;inset:0}
@@ -173,7 +175,9 @@ Object.keys(HS).forEach(s=>{const box=document.querySelector('.hs[data-for="'+s+
   box.appendChild(el)})});
 
 function label(){const t=TITLES[cur];$('where').innerHTML=t[0]+'<small>'+t[1]+'</small>';$('back').style.display=cur==='genis'?'none':'block';$('board').classList.toggle('off',cur!=='genis')}
-function show(s){document.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',n.dataset.s===s));cur=s;label();try{history.replaceState(null,'','#'+s)}catch(e){location.hash=s}}
+const vw=document.querySelector('.view');let prog=0;function center(){requestAnimationFrame(()=>{prog=Date.now();vw.scrollLeft=Math.max(0,(stage.offsetWidth-vw.clientWidth)/2)})}
+vw.addEventListener('scroll',()=>{if(Date.now()-prog<400)return;const w=$('swipe');if(w)w.style.opacity=0},{passive:true});
+function show(s){document.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',n.dataset.s===s));cur=s;label();center();try{history.replaceState(null,'','#'+s)}catch(e){location.hash=s}}
 // walk into another scene: accelerate toward the clicked point, cut, settle
 function enter(s,x,y){if(busy||s===cur)return;if(reduce){show(s);return}busy=true;
  const a=document.querySelector('.scene.on .pan'),b=document.querySelector('.scene[data-s="'+s+'"] .pan');
@@ -190,13 +194,13 @@ $('aBack').onclick=()=>$('arrive').classList.remove('on');
 $('back').onclick=()=>enter('genis',50,50);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('arrive').classList.contains('on'))$('arrive').classList.remove('on');else if(cur!=='genis')enter('genis',50,50)}});
 // parallax
-if(!reduce)addEventListener('pointermove',e=>{if(busy)return;const x=(e.clientX/innerWidth-.5)*-1.6,y=(e.clientY/innerHeight-.5)*-1.2;const p=document.querySelector('.scene.on .pan');if(p)p.style.transform='translate('+x+'%,'+y+'%)'});
+if(!reduce&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(busy)return;const x=(e.clientX/innerWidth-.5)*-1.6,y=(e.clientY/innerHeight-.5)*-1.2;const p=document.querySelector('.scene.on .pan');if(p)p.style.transform='translate('+x+'%,'+y+'%)'});
 // announcement board (sample text)
 const MS=[['Claude Eğitimi ön kayıtları açık','Video eğitim, online birebir ve kurumsal'],['Eğitim kataloğu yayında','Kurgu, colorist, grafik, web ve daha fazlası'],['Kurumsal eğitim','Ekibine özel program, yarım ya da tam gün']];
 MS.forEach((m,i)=>{const d=document.createElement('div');d.className='m'+(i?'':' on');d.innerHTML='<b>'+m[0]+'</b><small>'+m[1]+'</small>';$('msgs').appendChild(d)});
 let mi=0;if(!reduce)setInterval(()=>{const a=$('msgs').children;a[mi].classList.remove('on');mi=(mi+1)%a.length;a[mi].classList.add('on')},4200);
 addEventListener('pageshow',()=>{$('ramp').classList.remove('on','go');busy=false});
-const h0=location.hash.slice(1);if(HS[h0])show(h0);else label();
+const h0=location.hash.slice(1);if(HS[h0])show(h0);else{label();center()}addEventListener('load',center);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(HS[h]&&h!==cur)show(h)});
 })();
 </script>

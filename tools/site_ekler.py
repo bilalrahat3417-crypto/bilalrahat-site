@@ -1,5 +1,5 @@
 """Tüm sayfalara ortak ekler (site.py'den sonra çalışır, tekrar çalıştırılabilir):
-  1) Ana sayfa (/) Türkçe açılır: dil seçmemiş ziyaretçi /tr/'ye gider. Seçilen dil hatırlanır.
+  1) Siteye girişte (/) stüdyo açılır: dil seçmemiş ziyaretçi /studyo/'ya gider (EN seçen ana sayfada, AR seçen /ar/'de kalır).
   2) Türkçe sayfalarda ilk açılışta ortada Claude eğitimi duyurusu (oturumda bir kez).
   3) Üst barda "Stüdyoya dön" düğmesi: /studyo/ sayfasına gider (üç dilde).
 Kullanım: python3 tools/site_ekler.py"""
@@ -8,7 +8,7 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 A, B = "<!--ek:basla-->", "<!--ek:bitir-->"
 
-YONLENDIR = """<script>try{var l=localStorage.getItem('br_lang');if(!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)&&l!=='en'){location.replace(l==='ar'?'/ar/':'/tr/')}}catch(e){location.replace('/tr/')}</script>"""
+YONLENDIR = """<script>try{var l=localStorage.getItem('br_lang');if(!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)&&l!=='en'){location.replace(l==='ar'?'/ar/':'/studyo/')}}catch(e){location.replace('/studyo/')}</script>"""
 
 DUYURU = """<dialog class="duyuru" id="duyuru" aria-labelledby="duyuruH">
   <button type="button" class="dx" aria-label="Kapat">✕</button>
