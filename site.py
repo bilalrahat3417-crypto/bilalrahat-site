@@ -336,7 +336,14 @@ def build(L, page):
         chips = ''.join(f'<a class="chip" href="#{pid}">{ic(d if d != "film" else "film", 14)}{h}</a>' for pid, d, h, _ in panels)
         clients = ['Nissan', 'Bahçeşehir Koleji', 'Öztiryakiler', 'Gapsan Tekstil', 'Transfomax', 'Ferat Dalgıç Pompa', 'Şanlıurfa Büyükşehir', 'Miroğlu Künefe', 'Taşsaray', 'Ceramo Seramik']
         svc_opts = [t('Commercial', 'Reklam filmi', 'فيلم إعلاني'), t('3D product CGI', '3D ürün CGI', 'CGI للمنتج'), t('FPV drone', 'FPV drone', 'درون FPV'), t('Photography', 'Fotoğraf', 'تصوير'), t('Website', 'Web sitesi', 'موقع ويب'), t('Social media & ads', 'Sosyal medya ve reklam', 'تواصل وإعلانات'), NAV['claude']]
-        sugg = [
+        # Yapay Zekâ Danışmanlığı (yalnız TR): tools/yapay_zeka_sayfa.py ile aynı içerik
+        yz_home = ''
+        if L == 'tr':
+            import sys as _sys; _sys.path.insert(0, 'tools')
+            from yapay_zeka_sayfa import home_block as _yz_home
+            yz_home = _yz_home()
+            svc_opts = svc_opts + ['Yapay zekâ danışmanlığı']
+        sugg = ([('İşletmeme yapay zekâ kur', 'Yapay zekâ danışmanlığı')] if L == 'tr' else []) + [
             (t('A 3D ad film for my product', 'Ürünüm için 3D reklam filmi', 'فيلم إعلاني ثلاثي الأبعاد لمنتجي'), svc_opts[1]),
             (t('FPV drone film of my venue', 'Mekânım için FPV drone çekimi', 'فيلم درون FPV لمكاني'), svc_opts[2]),
             (t('A website for my business', 'İşletmeme web sitesi', 'موقع لعملي'), svc_opts[4]),
@@ -359,7 +366,7 @@ def build(L, page):
     <div class="sugg">{''.join(f'<button type="button" data-fill="{q}" data-svc="{sv}">{q} <span aria-hidden="true">↖</span></button>' for q, sv in sugg)}</div>
   </div>
 </section>
-
+{yz_home}
 <section class="osec">
   <h2 class="oh">{t('What shall we make?', 'Ne üretelim?', 'ماذا نصنع؟')}</h2>
   <div class="qgrid">{tiles_html}

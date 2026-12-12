@@ -2,6 +2,7 @@
   1) Siteye girişte (/) stüdyo açılır: dil seçmemiş ziyaretçi /studyo/'ya gider (EN seçen ana sayfada, AR seçen /ar/'de kalır).
   2) Türkçe sayfalarda ilk açılışta ortada Claude eğitimi duyurusu (oturumda bir kez).
   3) Üst barda "Stüdyoya dön" düğmesi: /studyo/ sayfasına gider (üç dilde).
+  4) Türkçe sol menüde "Danışmanlık > Yapay Zekâ Danışmanlığı" (/tr/yapay-zeka/), Eğitim grubunun üstünde.
 Kullanım: python3 tools/site_ekler.py"""
 import pathlib, re
 
@@ -78,10 +79,13 @@ def main():
             on = " on" if rel.startswith("/tr/egitimler/") else ""
             link = (A + f'<a class="si{on}" href="/tr/egitimler/"><span class="fi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Tüm Eğitimler</span></a>' + B)
             s = re.sub(r'(<a class="si feat[^"]*" href="/tr/claude/"[^>]*>.*?</a>)', lambda m: m.group(1) + link, s, flags=re.S)
+            yon = " on" if rel.startswith("/tr/yapay-zeka/") else ""
+            yz = (A + '<p class="sg">Danışmanlık</p>\n  ' + f'<a class="si feat{yon}" href="/tr/yapay-zeka/"' + (' aria-current="page"' if yon else '') + '><span class="fi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></span><span style="flex:1 1 auto;min-width:0;line-height:1.2">Yapay Zekâ Danışmanlığı</span><em style="flex:none">Yeni</em></a>\n  ' + B)
+            s = s.replace('<p class="sg">Eğitim</p>', yz + '<p class="sg">Eğitim</p>')
         lang = "tr" if rel.startswith("/tr/") else "ar" if rel.startswith("/ar/") else "en"
         s = re.sub(r'(<a class="brand-m"[^>]*>.*?</a>)', lambda m: m.group(1) + studyo_btn(lang), s, count=1, flags=re.S)
         tail = DIL + STUDYO_CSS
-        if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/")):
+        if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/", "/tr/yapay-zeka/")):
             tail += "\n" + DUYURU
         s = s.replace("</body>", A + tail + B + "\n</body>", 1)
         f.write_text(s, encoding="utf-8")
