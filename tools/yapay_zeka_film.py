@@ -277,6 +277,43 @@ def page(L):
     return s.replace("</body>", A + JS + B + "\n</body>", 1)
 
 
+def reel_page():
+    """/ai-reel/: ai-film ile aynı filmler; menü, iletişim ve sosyal bağlantı YOK (platform başvuruları için), arama motoruna kapalı."""
+    src = (ROOT / "film/index.html").read_text(encoding="utf-8")
+    fonts = "".join(re.findall(r'<link (?:rel="preconnect"|href="https://fonts\.googleapis)[^>]*>\n?', src))
+    css = re.search(r'<link rel="stylesheet" href="/assets/site\.css[^>]*>', src).group(0)
+    return f"""<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Film Portfolio · Bilal Rahat</title>
+<meta name="description" content="{e(T['en']['desc'])}">
+<meta property="og:title" content="AI Film Portfolio · Bilal Rahat">
+<meta property="og:image" content="{BASE}{V}the-rope.jpg">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090a0a">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
+{fonts}{css}
+<style>body{{padding:0!important}}.reel{{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 80px}}.reel-h{{display:flex;align-items:center;gap:12px;padding:22px 0;font:600 17px/1 var(--sans)}}.reel-h img{{width:32px;height:auto}}</style>
+</head>
+<body>
+<div class="reel">
+<div class="reel-h"><img src="/assets/logo.svg?v=5" alt="" width="32" height="23">Bilal Rahat</div>
+<main>{main_html('en')}</main>
+</div>
+<script>
+{{
+  const io = new IntersectionObserver(es => es.forEach(x => {{ const v = x.target; if (x.isIntersecting) {{ if (!v.src) v.src = v.dataset.src; v.play().catch(() => {{}}); }} else v.pause(); }}), {{ rootMargin: '200px' }});
+  document.querySelectorAll('video[data-src]').forEach(v => io.observe(v));
+}}
+</script>
+{JS}
+</body>
+</html>
+"""
+
+
 def home_block(L):
     t = T[L]
     return A + f"""
@@ -295,6 +332,8 @@ def build():
     for L, u in URLS.items():
         out = ROOT / u.strip("/") / "index.html"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(L), encoding="utf-8")
+    reel = ROOT / "ai-reel/index.html"; reel.parent.mkdir(exist_ok=True)
+    reel.write_text(reel_page(), encoding="utf-8")
     n = 0
     for f in ROOT.rglob("index.html"):
         rel = "/" + f.parent.relative_to(ROOT).as_posix() + "/"
