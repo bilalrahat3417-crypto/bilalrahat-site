@@ -90,25 +90,32 @@
 .yf-p div{position:absolute;z-index:1;inset-inline:24px;bottom:22px}
 .yf-p small{font:600 13px/1 var(--sans);color:#d6a1ab}.yf-p h3{margin:8px 0 6px;font:600 clamp(22px,2.2vw,32px)/1.15 var(--serif);letter-spacing:-.02em}.yf-p p{margin:0;color:#d5d6da;font-size:15.5px;line-height:1.5}
 .yf-p a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.yf-p.p3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.6fr)}.yf-p.p3 a:first-child img{object-position:68% 50%}
+.yf-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:clamp(32px,4vw,52px)}
+.yf-i button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.yf-i .cm{display:block;border-radius:18px}.yf-i button:hover .cm img{transform:scale(1.04)}.yf-i button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:18px}
+.yf-i .pi{position:absolute;inset:auto auto 16px 16px}
+.yf-i strong{display:block;margin:14px 0 4px;font:600 20px/1.25 var(--serif)}.yf-i em{font-style:normal;color:var(--mute);font-size:15px}
 .yf-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
 .yf-facts dt{color:var(--mute);font-size:13px}.yf-facts dd{margin:5px 0 0;font-size:16px;font-weight:600}
 .yf-proj{border-top:1px solid var(--line)!important}.yf-st{margin:clamp(48px,6vw,80px) 0 0}.yf-st h3{margin:0;font:600 clamp(24px,2.8vw,36px)/1.15 var(--serif);letter-spacing:-.02em}.yf-st p{margin:8px 0 0;color:var(--mute);font-size:16px}
-@media (max-width:900px){.yf-p{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
-@media (max-width:560px){.yf-s .yf-v,.yf-film{border-radius:12px}}
+@media (max-width:900px){.yf-p,.yf-p.p3{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
+@media (max-width:560px){.yf-i{grid-template-columns:minmax(0,1fr)}.yf-s .yf-v,.yf-film{border-radius:12px}}
 </style>
 <section class="phero">
   <div class="wrap">
     <p class="eyebrow">Yapay Zekâ Film Çalışmaları</p>
     <h1>Yapay zekâyla çekilen,<br>yönetmen gözüyle kurulan filmler.</h1>
-    <p class="lead">Hikâye, çekim planı, ışık, ses ve kurgu bizden; kamera yapay zekâ. Aşağıda iki çalışma var: Göbekli Tepe&#x27;de geçen THE ROPE ve Şanlıurfa&#x27;yı dolaşan bir geçiş filmi.</p>
+    <p class="lead">Hikâye, çekim planı, ışık, ses ve kurgu bizden; kamera yapay zekâ. İki yapay zekâ filmi, Göbekli Tepe&#x27;de geçen THE ROPE ve Şanlıurfa geçiş filmi; yanında da gerçek şantiyelerde çektiğimiz inşaat filmleri.</p>
   </div>
 </section>
 <section class="band" id="projeler" style="padding-bottom:0">
   <div class="wrap">
     <p class="eyebrow">Projeler</p>
-    <div class="yf-p">
+    <div class="yf-p p3">
       <a href="#the-rope"><img src="/assets/video/yapay-zeka-film/the-rope.jpg" alt=""><div><small>Proje 1</small><h3>THE ROPE</h3><p>Bir çocuğun oyuncağı dev bir taşı ayağa kaldırır.</p></div></a>
       <a href="#urfa"><img src="/assets/video/yapay-zeka-film/urfa-01.jpg" alt=""><div><small>Proje 2</small><h3>Şanlıurfa geçiş filmi</h3><p>Bir çift, on bir durak, kesintisiz geçişler.</p></div></a>
+      <a href="#insaat"><img src="/assets/covers/9jWvC-lClcs.jpg" alt=""><div><small>Proje 3 · Gerçek çekim</small><h3>İnşaat filmleri</h3><p>Teleferikten hastaneye, gerçek projeler.</p></div></a>
     </div>
   </div>
 </section>
@@ -190,6 +197,23 @@
       <article><div class="yf-v"><video data-src="/assets/video/yapay-zeka-film/urfa-09.mp4" poster="/assets/video/yapay-zeka-film/urfa-09.jpg" muted loop playsinline preload="none" aria-label="Halfeti"></video><button type="button" class="yf-m" aria-pressed="false" data-on="Sesi aç" data-off="Sesi kapat" aria-label="Halfeti: Sesi aç">Sesi aç</button></div><h3>Halfeti</h3><p>Fırat kıyısı, tekne ve köprü.</p></article>
       <article><div class="yf-v"><video data-src="/assets/video/yapay-zeka-film/urfa-10.mp4" poster="/assets/video/yapay-zeka-film/urfa-10.jpg" muted loop playsinline preload="none" aria-label="Takoran Vadisi"></video><button type="button" class="yf-m" aria-pressed="false" data-on="Sesi aç" data-off="Sesi kapat" aria-label="Takoran Vadisi: Sesi aç">Sesi aç</button></div><h3>Takoran Vadisi</h3><p>Kanyonun üzerinden uçuş, uçurumun kenarında mola.</p></article>
       <article><div class="yf-v"><video data-src="/assets/video/yapay-zeka-film/urfa-11.mp4" poster="/assets/video/yapay-zeka-film/urfa-11.jpg" muted loop playsinline preload="none" aria-label="Karacadağ"></video><button type="button" class="yf-m" aria-pressed="false" data-on="Sesi aç" data-off="Sesi kapat" aria-label="Karacadağ: Sesi aç">Sesi aç</button></div><h3>Karacadağ</h3><p>Yolculuk karda biter.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band yf-proj" id="insaat">
+  <div class="wrap">
+    <p class="eyebrow">Proje 3 · Gerçek çekim</p>
+    <div class="yf-head"><h2>İnşaat filmleri<span class="yf-sub">Uluyıl İnşaat</span></h2><p>Bu seride kamera gerçek. Uluyıl İnşaat'ın Türkiye'nin farklı şehirlerindeki projelerini drone çekimleriyle filme aldık: teleferikler, hastane, kampüs, otel ve konut.</p></div>
+    <dl class="yf-facts"><div><dt>Tür</dt><dd>Tanıtım ve süreç filmleri</dd></div><div><dt>Film</dt><dd>8 film</dd></div><div><dt>Çekim</dt><dd>Drone ile hava çekimi</dd></div><div><dt>Yıl</dt><dd>2018</dd></div></dl>
+    <div class="yf-i">
+      <button type="button" data-yt="thkcmZ0u60o" aria-label="Oynat: Tanıtım filmi"><span class="cm"><img src="/assets/covers/thkcmZ0u60o.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Tanıtım filmi</strong><em>Firmanın projelerini tek filmde toplayan tanıtım.</em></button>
+      <button type="button" data-yt="9jWvC-lClcs" aria-label="Oynat: Antalya Tünektepe Teleferiği"><span class="cm"><img src="/assets/covers/9jWvC-lClcs.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Antalya Tünektepe Teleferiği</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="hBPvNMhrGLs" aria-label="Oynat: Kastamonu Teleferiği"><span class="cm"><img src="/assets/covers/hBPvNMhrGLs.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Kastamonu Teleferiği</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="7llCJtcudgc" aria-label="Oynat: Davraz Dağı Teleferiği"><span class="cm"><img src="/assets/covers/7llCJtcudgc.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Davraz Dağı Teleferiği</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="10b0gVbtynU" aria-label="Oynat: Harran Üniversitesi Hastanesi"><span class="cm"><img src="/assets/covers/10b0gVbtynU.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Harran Üniversitesi Hastanesi</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="jHX2OT-ctVA" aria-label="Oynat: Harran Üniversitesi Osmanbey Kampüsü"><span class="cm"><img src="/assets/covers/jHX2OT-ctVA.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Harran Üniversitesi Osmanbey Kampüsü</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="vNzuvwRNN78" aria-label="Oynat: Maxima Paradise Resort"><span class="cm"><img src="/assets/covers/vNzuvwRNN78.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Maxima Paradise Resort</strong><em>Yapım sürecinin filmi.</em></button>
+      <button type="button" data-yt="ynNXkSpJM6k" aria-label="Oynat: Kırıkkale 340 Konut"><span class="cm"><img src="/assets/covers/ynNXkSpJM6k.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>Kırıkkale 340 Konut</strong><em>Yapım sürecinin filmi.</em></button>
     </div>
   </div>
 </section>

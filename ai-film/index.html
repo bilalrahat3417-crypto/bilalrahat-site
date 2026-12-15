@@ -89,11 +89,17 @@
 .yf-p div{position:absolute;z-index:1;inset-inline:24px;bottom:22px}
 .yf-p small{font:600 13px/1 var(--sans);color:#d6a1ab}.yf-p h3{margin:8px 0 6px;font:600 clamp(22px,2.2vw,32px)/1.15 var(--serif);letter-spacing:-.02em}.yf-p p{margin:0;color:#d5d6da;font-size:15.5px;line-height:1.5}
 .yf-p a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.yf-p.p3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.6fr)}.yf-p.p3 a:first-child img{object-position:68% 50%}
+.yf-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:clamp(32px,4vw,52px)}
+.yf-i button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.yf-i .cm{display:block;border-radius:18px}.yf-i button:hover .cm img{transform:scale(1.04)}.yf-i button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:18px}
+.yf-i .pi{position:absolute;inset:auto auto 16px 16px}
+.yf-i strong{display:block;margin:14px 0 4px;font:600 20px/1.25 var(--serif)}.yf-i em{font-style:normal;color:var(--mute);font-size:15px}
 .yf-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
 .yf-facts dt{color:var(--mute);font-size:13px}.yf-facts dd{margin:5px 0 0;font-size:16px;font-weight:600}
 .yf-proj{border-top:1px solid var(--line)!important}.yf-st{margin:clamp(48px,6vw,80px) 0 0}.yf-st h3{margin:0;font:600 clamp(24px,2.8vw,36px)/1.15 var(--serif);letter-spacing:-.02em}.yf-st p{margin:8px 0 0;color:var(--mute);font-size:16px}
-@media (max-width:900px){.yf-p{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
-@media (max-width:560px){.yf-s .yf-v,.yf-film{border-radius:12px}}
+@media (max-width:900px){.yf-p,.yf-p.p3{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
+@media (max-width:560px){.yf-i{grid-template-columns:minmax(0,1fr)}.yf-s .yf-v,.yf-film{border-radius:12px}}
 </style>
 <section class="phero">
   <div class="wrap">

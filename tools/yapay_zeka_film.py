@@ -50,13 +50,25 @@ URFA = [
     ("Karacadağ", "Yolculuk karda biter.", "Karacadağ", "The journey ends in the snow."),
 ]
 
+# Gerçek çekim (yapay zekâ değil); yalnız Türkçe sayfada. YouTube kimlikleri refs.py ile aynı.
+INSAAT = [
+    ("thkcmZ0u60o", "Tanıtım filmi", "Firmanın projelerini tek filmde toplayan tanıtım."),
+    ("9jWvC-lClcs", "Antalya Tünektepe Teleferiği", "Yapım sürecinin filmi."),
+    ("hBPvNMhrGLs", "Kastamonu Teleferiği", "Yapım sürecinin filmi."),
+    ("7llCJtcudgc", "Davraz Dağı Teleferiği", "Yapım sürecinin filmi."),
+    ("10b0gVbtynU", "Harran Üniversitesi Hastanesi", "Yapım sürecinin filmi."),
+    ("jHX2OT-ctVA", "Harran Üniversitesi Osmanbey Kampüsü", "Yapım sürecinin filmi."),
+    ("vNzuvwRNN78", "Maxima Paradise Resort", "Yapım sürecinin filmi."),
+    ("ynNXkSpJM6k", "Kırıkkale 340 Konut", "Yapım sürecinin filmi."),
+]
+
 T = {
     "tr": dict(
         title="Yapay Zekâ Film Çalışmaları · Bilal Rahat",
         desc="THE ROPE: Göbekli Tepe'nin ilk sütununu anlatan yapay zekâ kısa filmi, sahne sahne. Ve Şanlıurfa geçiş filminden kareler.",
         nav="Yapay Zekâ Filmleri", new="Yeni", eyebrow="Yapay Zekâ Film Çalışmaları",
         h1a="Yapay zekâyla çekilen,", h1b="yönetmen gözüyle kurulan filmler.",
-        lead="Hikâye, çekim planı, ışık, ses ve kurgu bizden; kamera yapay zekâ. Aşağıda iki çalışma var: Göbekli Tepe'de geçen THE ROPE ve Şanlıurfa'yı dolaşan bir geçiş filmi.",
+        lead="Hikâye, çekim planı, ışık, ses ve kurgu bizden; kamera yapay zekâ. İki yapay zekâ filmi, Göbekli Tepe'de geçen THE ROPE ve Şanlıurfa geçiş filmi; yanında da gerçek şantiyelerde çektiğimiz inşaat filmleri.",
         projs="Projeler", r_facts=[("Tür","Kısa film"),("Süre","84 saniye"),("Format","21:9, yatay"),("Yıl","2026")], u_facts=[("Tür","Şehir ve gezi filmi"),("Format","9:16, dikey"),("Çözünürlük","1080 × 1920"),("Durum","Yapım sürüyor")], u_sub="Kaleden Karacadağ'a tek nefeste", u_c="Bir çift, on bir durak, kesintisiz geçişler.", r_c="Bir çocuğun oyuncağı dev bir taşı ayağa kaldırır.", u_scenes="Duraklar", u_scenes_p="Her durak çalışmadan seçilmiş bir sahne. Sesi kendi düğmesinden açılır.", r_tag="Proje 1", r_h="THE ROPE", r_sub="Göbekli Tepe'nin ilk sütunu",
         r_p="On iki bin yıl önce koca bir halkın kaldıramadığı taşı, bir çocuğun oyuncağı ayağa kaldırır. Neredeyse sözsüz bir film: başarısızlık, oyun ve bir fikrin doğduğu an üzerine. Runtime Hackathon için üretildi.",
         full="Filmin tamamını sesli izleyin", story="Sahne sahne hikâye", story_p="On bir sahne, bir taş, bir ip. Her sahnenin sesini kendi düğmesinden açabilirsiniz.",
@@ -106,11 +118,17 @@ CSS = """<style>
 .yf-p div{position:absolute;z-index:1;inset-inline:24px;bottom:22px}
 .yf-p small{font:600 13px/1 var(--sans);color:#d6a1ab}.yf-p h3{margin:8px 0 6px;font:600 clamp(22px,2.2vw,32px)/1.15 var(--serif);letter-spacing:-.02em}.yf-p p{margin:0;color:#d5d6da;font-size:15.5px;line-height:1.5}
 .yf-p a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.yf-p.p3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.6fr)}.yf-p.p3 a:first-child img{object-position:68% 50%}
+.yf-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:clamp(32px,4vw,52px)}
+.yf-i button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.yf-i .cm{display:block;border-radius:18px}.yf-i button:hover .cm img{transform:scale(1.04)}.yf-i button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:18px}
+.yf-i .pi{position:absolute;inset:auto auto 16px 16px}
+.yf-i strong{display:block;margin:14px 0 4px;font:600 20px/1.25 var(--serif)}.yf-i em{font-style:normal;color:var(--mute);font-size:15px}
 .yf-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
 .yf-facts dt{color:var(--mute);font-size:13px}.yf-facts dd{margin:5px 0 0;font-size:16px;font-weight:600}
 .yf-proj{border-top:1px solid var(--line)!important}.yf-st{margin:clamp(48px,6vw,80px) 0 0}.yf-st h3{margin:0;font:600 clamp(24px,2.8vw,36px)/1.15 var(--serif);letter-spacing:-.02em}.yf-st p{margin:8px 0 0;color:var(--mute);font-size:16px}
-@media (max-width:900px){.yf-p{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
-@media (max-width:560px){.yf-s .yf-v,.yf-film{border-radius:12px}}
+@media (max-width:900px){.yf-p,.yf-p.p3{grid-template-columns:minmax(0,1fr)}.yf-p a{height:300px}.yf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-head,.yf-t{grid-template-columns:minmax(0,1fr)}.yf-u{grid-template-columns:repeat(2,minmax(0,1fr))}.yf-u .yf-m{inset-inline-end:8px;bottom:8px;padding:0 12px}}
+@media (max-width:560px){.yf-i{grid-template-columns:minmax(0,1fr)}.yf-s .yf-v,.yf-film{border-radius:12px}}
 </style>"""
 
 JS = """<script>
@@ -142,6 +160,30 @@ def facts(rows):
     return '<dl class="yf-facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in rows) + "</dl>"
 
 
+def kapak(v):
+    return f"/assets/covers/{v}.jpg" if (ROOT / f"assets/covers/{v}.jpg").exists() else f"https://i.ytimg.com/vi/{v}/hqdefault.jpg"
+
+
+def insaat_kart():
+    return f"""
+      <a href="#insaat"><img src="{kapak('9jWvC-lClcs')}" alt=""><div><small>Proje 3 · Gerçek çekim</small><h3>İnşaat filmleri</h3><p>Teleferikten hastaneye, gerçek projeler.</p></div></a>"""
+
+
+def insaat_html():
+    cells = "".join(f"""
+      <button type="button" data-yt="{v}" aria-label="Oynat: {e(h)}"><span class="cm"><img src="{kapak(v)}" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span></span><strong>{e(h)}</strong><em>{e(x)}</em></button>""" for v, h, x in INSAAT)
+    return f"""<section class="band yf-proj" id="insaat">
+  <div class="wrap">
+    <p class="eyebrow">Proje 3 · Gerçek çekim</p>
+    <div class="yf-head"><h2>İnşaat filmleri<span class="yf-sub">Uluyıl İnşaat</span></h2><p>Bu seride kamera gerçek. Uluyıl İnşaat'ın Türkiye'nin farklı şehirlerindeki projelerini drone çekimleriyle filme aldık: teleferikler, hastane, kampüs, otel ve konut.</p></div>
+    {facts([("Tür", "Tanıtım ve süreç filmleri"), ("Film", f"{len(INSAAT)} film"), ("Çekim", "Drone ile hava çekimi"), ("Yıl", "2018")])}
+    <div class="yf-i">{cells}
+    </div>
+  </div>
+</section>
+"""
+
+
 def main_html(L):
     t = T[L]; k = 0 if L == "tr" else 2
     scenes = "".join(f"""
@@ -162,9 +204,9 @@ def main_html(L):
 <section class="band" id="{'projeler' if L == 'tr' else 'projects'}" style="padding-bottom:0">
   <div class="wrap">
     <p class="eyebrow">{t['projs']}</p>
-    <div class="yf-p">
+    <div class="yf-p{' p3' if L == 'tr' else ''}">
       <a href="#the-rope"><img src="{V}the-rope.jpg" alt=""><div><small>{t['r_tag']}</small><h3>{t['r_h']}</h3><p>{e(t['r_c'])}</p></div></a>
-      <a href="#urfa"><img src="{V}urfa-01.jpg" alt=""><div><small>{t['u_tag']}</small><h3>{e(t['u_h'])}</h3><p>{e(t['u_c'])}</p></div></a>
+      <a href="#urfa"><img src="{V}urfa-01.jpg" alt=""><div><small>{t['u_tag']}</small><h3>{e(t['u_h'])}</h3><p>{e(t['u_c'])}</p></div></a>{insaat_kart() if L == 'tr' else ''}
     </div>
   </div>
 </section>
@@ -194,7 +236,7 @@ def main_html(L):
     </div>
   </div>
 </section>
-"""
+{insaat_html() if L == 'tr' else ''}"""
 
 
 def strip(s):
