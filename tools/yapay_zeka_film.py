@@ -295,7 +295,7 @@ def reel_page():
 <meta name="theme-color" content="#090a0a">
 <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
 {fonts}{css}
-<style>body{{padding:0!important}}.reel{{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 80px}}.reel-h{{display:flex;align-items:center;gap:12px;padding:22px 0;font:600 17px/1 var(--sans)}}.reel-h img{{width:32px;height:auto}}</style>
+<style>body{{padding:0!important}}.reel{{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 80px}}.reel-h{{position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding:22px 0;font:600 17px/1 var(--sans)}}.reel-h img{{width:32px;height:auto}}</style>
 </head>
 <body>
 <div class="reel">
