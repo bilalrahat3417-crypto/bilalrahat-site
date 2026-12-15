@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekip rehberi · Mozaik Film × Bilal Rahat</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090a0a">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0a;--card:#121314;--line:rgba(255,255,255,.08);--ink:#edeef0;--mute:#9a9ca3;--pink:#fb23c2;--pinkb:#ff82db;--pinks:rgba(252,2,165,.19);--green:#c8f54a;--r:16px;--p:24px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+a{color:var(--pinkb)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(9,10,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+.top a{white-space:nowrap;font:600 13px Inter;color:var(--ink);text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(214,225,255,.06)}
+.top a:hover{background:rgba(214,225,255,.12)}
+.top .b{font:600 15px "Bricolage Grotesque";margin-right:10px;background:none;padding:0;color:#fff}
+.hero{padding:64px 0 40px;background:radial-gradient(60% 80% at 15% 100%,rgba(255,90,60,.22),transparent),radial-gradient(60% 80% at 90% 100%,rgba(226,76,242,.22),transparent)}
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid rgba(200,245,74,.35);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,64px);background:linear-gradient(90deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:15ch}
+.lead{font-size:19px;color:#cfd1d6;max-width:62ch;margin:20px 0 0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);max-width:68ch;margin:0 0 28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:6px 0;color:#c4c6cc;font-size:15px}
+.card small,.mut{color:var(--mute)}
+.pill{display:inline-block;font:600 12px Inter;padding:4px 10px;border-radius:999px;background:var(--pinks);color:var(--pinkb);margin:0 6px 6px 0}
+.pill.g{background:rgba(200,245,74,.12);color:var(--green)}
+.big{border-radius:24px;padding:28px}
+.kutu{border-left:3px solid var(--pink)}
+.kutu.k2{border-color:var(--green)}.kutu.k3{border-color:#7cc4ff}
+.svc{display:flex;flex-direction:column;gap:2px}
+.svc .row{font-size:14px;color:#c4c6cc}.svc .row b{color:#fff;font-weight:600}
+.vids{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid var(--line)}
+.vid button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vid img,.vid iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.vid .play i{width:48px;height:48px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.vid .play i:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid .cap{position:absolute;left:12px;bottom:10px;right:12px;font:600 13px Inter;text-shadow:0 1px 6px #000}
+.vid .cap span{display:block;font-weight:400;color:#ddd;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button,.btn{font:600 14px Inter;color:var(--ink);background:rgba(214,225,255,.07);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.tabs button.on,.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:rgba(255,255,255,.02);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.grp td{background:rgba(255,255,255,.035);font:600 13px Inter;color:var(--pinkb)}
+.note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.warn{background:rgba(255,200,60,.08);border:1px solid rgba(255,200,60,.3);border-radius:var(--r);padding:14px 18px;font-size:14.5px;color:#f0dca0;margin:0 0 20px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:18px}
+label{font:600 12px Inter;color:var(--mute);display:grid;gap:6px;text-transform:uppercase;letter-spacing:.04em}
+input,select{font:500 15px Inter;color:var(--ink);background:#0c0d0e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.res b{display:block;font:600 22px "Bricolage Grotesque";margin-top:2px}.res span{font-size:12px;color:var(--mute)}
+.res .hl{border-color:rgba(251,35,194,.5);background:var(--pinks)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 62px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--pinks);color:var(--pinkb);display:grid;place-items:center;font:600 15px "Bricolage Grotesque"}
+ol.steps b{color:#fff}
+dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:10px 20px;margin:0}
+dt{font-weight:600;color:#fff}dd{margin:0;color:#c4c6cc}
+@media(max-width:640px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer li{margin:4px 0}
+.say{font-style:italic;color:#fff;background:rgba(255,255,255,.04);border-left:3px solid var(--pink);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="b" href="#top">Ekip rehberi</a><a href="#neyapiyoruz">Ne yapıyoruz</a><a href="#hizmetler">Hizmetler</a><a href="#referans">Referanslar</a><a href="#fiyat">Fiyatlar</a><a href="#gider">Giderler</a><a href="#satis">Nasıl satılır</a><a href="#kazanc">Kazanç</a><a href="#plan">30 gün planı</a><a href="#sozluk">Sözlük</a></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="tag">Sadece ekibe özel · paylaşmayın</span>
+<h1>Mozaik Film işini sıfırdan öğren.</h1>
+<p class="lead">Bu sektöre yeni mi giriyorsun? Sorun değil. Bu sayfa; ne yaptığımızı, kime ne satabileceğini, hangi işin kaç liraya satıldığını (İstanbul, Adana, Şanlıurfa), işin giderlerini ve senin ne kadar kazanabileceğini adım adım anlatır.</p>
+<p class="lead" style="font-size:15px;color:var(--mute)">Fiyat ve prim rakamları 2026 Aralık piyasa taramasından ve şirket varsayımlarından gelir. <b style="color:#fff">Son kararı her zaman Bilal verir.</b> Teklif vermeden önce ona sor.</p>
+</div></header>
+
+<section id="neyapiyoruz"><div class="wrap">
+<h2>1. Ne yapıyoruz? Üç kutu</h2>
+<p class="sub">Mozaik Film 2009'dan beri Şanlıurfa ve İstanbul ofisleriyle çalışır. Senaryo, çekim, kurgu, renk, ses ve yayın aynı ekipte. Sen film ya da site satmıyorsun; işletmenin <b>daha iyi görünmesini ve daha kolay bulunmasını</b> satıyorsun. Müşteriyle konuşurken tek bir soru yeter: hangi kutuya ihtiyacı var?</p>
+<div class="grid g3">
+<div class="card big kutu"><h3>1 · Görüntü</h3><p>İşletmeyi gösteren her şey: tanıtım filmi, reklam filmi, Reels, drone, fotoğraf, 3D ürün.</p><p class="mut">Tek seferlik, yüksek tutarlı işler. Referans filmi olan müşteri daha kolay ikna olur.</p></div>
+<div class="card big kutu k2"><h3>2 · Dijital</h3><p>İşletmeyi bulduran her şey: sosyal medya yönetimi, internet sitesi, Google Haritalar, QR menü, Meta ve Google reklamları, logo ve kimlik.</p><p class="mut">Aylık işler her ay tekrar eder. Senin için en değerli satış budur.</p></div>
+<div class="card big kutu k3"><h3>3 · Yapay zekâ</h3><p>Müşteri mesajlarına cevap, teklif, ilan metni, rapor: bu işleri yapay zekâya yaptıran düzeni kurar ve ekibe öğretiriz. Claude eğitimi ve AI film de bu kutuda.</p><p class="mut">Yeni ve ilgi çeken bir alan. İlk görüşme ücretsiz, kapıyı açmanın en kolay yolu.</p></div>
+</div>
+<div class="grid g4" style="margin-top:16px">
+<div class="card"><h3>15+ yıl</h3><p>2009'dan beri aynı ekip.</p></div>
+<div class="card"><h3>64 film</h3><p>mozaikfilm.com.tr/isler arşivinde.</p></div>
+<div class="card"><h3>3 dil</h3><p>Türkçe, İngilizce, Arapça teslim.</p></div>
+<div class="card"><h3>2 ofis</h3><p>Şanlıurfa (Karaköprü) ve İstanbul (Ümraniye).</p></div>
+</div>
+</div></section>
+
+<section id="hizmetler"><div class="wrap">
+<h2>2. Neyi satabiliriz? 14 hizmet + yapay zekâ</h2>
+<p class="sub">Her kartta: ne olduğu, kime uygun olduğu, müşteriye soracağın soru ve fiyatın türü. Fiyatlar aşağıdaki fiyat bölümünde.</p>
+<div class="grid g3" id="svcgrid"></div>
+</div></section>
+
+<section id="referans"><div class="wrap">
+<h2>3. Referanslar: videoyla öğren</h2>
+<p class="sub">Müşteriye "bunu biz yaptık" diyebilmek için bu filmleri izle. Oynatmak için karta dokun. Tüm 64 işi <a href="https://mozaikfilm.com.tr/isler/" target="_blank" rel="noopener">mozaikfilm.com.tr/isler</a> sayfasında görebilirsin.</p>
+<div class="vids" id="vids"></div>
+<div class="card" style="margin-top:20px"><h3>Referans nasıl kullanılır?</h3>
+<p>Restorana Taşsaray ve Miroğlu Künefe'yi (Taşsaray'ın lahmacun filmi 39.000 izlenmeyi geçti). Fabrikaya Transfomax ve Ferat'ı. Okula Bahçeşehir Koleji ve TED Koleji'ni. Belediyeye Şanlıurfa Büyükşehir'in 30'dan fazla filmini. Üretici ve ihracatçıya Ceramo'nun 3D filmini göster. <b>Sektörü aynı olan bir referans, müşterinin kafasındaki soruyu kapatır.</b></p>
+<p class="mut">Başka markalar: Nissan (Erik Otomotiv), Pirelli, Öztiryakiler, Gapsan Tekstil, Rima Grup, IYGO Lojistik, Esomed, Tamirvar.com ve daha fazlası.</p></div>
+</div></section>
+
+<section id="fiyat"><div class="wrap">
+<h2>4. Hangi işe ne kadar? İstanbul · Adana · Şanlıurfa</h2>
+<p class="sub">Tüm fiyatlar <b>KDV hariç</b>, TL. "Piyasa" sütunu Aralık 2026'da yayınlanan İstanbul ajans fiyatlarından gelir. "Önerilen satış bandı" bizim önerimizdir ve Bilal düzeltebilir.</p>
+<div class="warn"><b>Adana ve Şanlıurfa için dikkat:</b> bu iki şehir için yayınlanmış net veri azdır (birkaç yerel ajans ve Gaziantep örneği). Bu yüzden İstanbul fiyatına bir şehir katsayısı uyguluyorum: Adana ≈ %80, Şanlıurfa ≈ %70. Bu bir tahmindir. Aşağıdaki kutulardan değiştirebilirsin.</div>
+<div class="form" style="max-width:520px"><label>Adana katsayısı (%)<input id="fAd" type="number" value="80" min="40" max="130"></label><label>Şanlıurfa katsayısı (%)<input id="fUr" type="number" value="70" min="40" max="130"></label></div>
+<div class="tw"><table id="ptab"><thead><tr><th>Hizmet</th><th>Tür</th><th class="n">Piyasa İstanbul</th><th class="n">İstanbul (öneri)</th><th class="n">Adana (öneri)</th><th class="n">Şanlıurfa (öneri)</th></tr></thead><tbody></tbody></table></div>
+<p class="note"><b>Alt sınır kuralı:</b> bandın alt rakamının altına kendin inme. Daha düşük bütçe varsa indirim yapma, <b>işi küçült</b> (daha az video, daha az sayfa, daha kısa süre). Başka bir rakam gerekiyorsa önce Bilal'e sor.<br><b>Aylık işler</b> taahhütle satılır (en az 3 ay önerilir). <b>Reklam bütçesi</b> (Meta/Google'a giden para) bu fiyatların dışındadır; müşteri doğrudan platforma öder.<br>Yurt dışı müşteriye 3D CGI paketleri dolarla satılır: Ürün Döngüsü $600'dan, Ana Ürün Filmi $1.200'dan, Kampanya Paketi $2.500'dan (bilalrahat.com.tr/cgi).</p>
+<div class="card" style="margin-top:18px"><h3>Piyasa nasıl? Kısa özet</h3>
+<dl>
+<dt>Sosyal medya</dt><dd>Giriş paketleri 8-15 bin TL/ay; Reels ve topluluk yönetimi dahil 15-30 bin; çekim ve reklamlı kapsamlı paketler 30-75 bin TL/ay. Şanlıurfa'da yerel bir ajans 15-50 bin, Gaziantep'te 20-30 bin TL/ay yayınlıyor.</dd>
+<dt>Tanıtım filmi</dt><dd>İstanbul'da başlangıç 30 bin civarı ama kurumsal film çoğunlukla 50-160 bin TL; premium ve oyunculu işler 400 bine kadar çıkıyor. Adana'da 15 bin TL+KDV'den başlayan teklifler var (en basit kapsam).</dd>
+<dt>Web sitesi</dt><dd>Şanlıurfa'da temel kurumsal site 35-50 bin TL (bir yerel firma kampanyayla 10-15 bin ilan ediyor). İstanbul'da tanıtım sitesi 19 binden, kurumsal 35 binden başlıyor.</dd>
+<dt>Yapay zekâ</dt><dd>Danışmanlık saati 2.500-8.000 TL; aylık destek 25-120 bin; kurumsal eğitim günlük 20-80 bin TL.</dd>
+<dt>Neden aralık bu kadar geniş?</dt><dd>Ucuz teklifler çoğunlukla şablon, tek kişilik ekip ve çekimsiz iştir. Biz senaryo, çekim, kurgu, renk ve sesi aynı ekipte yaptığımız için bandın alt yarısının altına inmiyoruz.</dd>
+</dl></div>
+</div></section>
+
+<section id="gider"><div class="wrap">
+<h2>5. Bu işin giderleri</h2>
+<p class="sub">Ciro kazanç değildir. Bir satışta müşteriden gelen paranın bir kısmı üretime gider. Kalan, şirketin ve senin payındır. Aşağıdaki oranlar <b>tahminidir</b> ve gerçek işte değişir; hesap aracında kendi rakamını yazabilirsin.</p>
+<div class="grid g2">
+<div class="card"><h3>Her işte çıkan kalemler</h3>
+<dl><dt>Ekip günü</dt><dd>Yönetmen günlük 8-25 bin, görüntü yönetmeni 7-20 bin TL (piyasa). Biz kendi ekibimizle çalıştığımız için bu, şirket içi maliyet olarak sayılır.</dd>
+<dt>Yol, yemek, konaklama</dt><dd>Şehir dışı çekimde (örneğin İstanbul'dan Urfa'ya) ayrıca eklenir.</dd>
+<dt>Ekipman</dt><dd>Kamera, drone, ışık, ses. Kiralanırsa fatura gelir.</dd>
+<dt>Kurgu, renk, ses</dt><dd>Programlar ve iş günleri. Müzik lisansı, seslendirme, altyazı ve çeviri (EN/AR/FR) ayrı kalemdir.</dd>
+<dt>Yazılım ve abonelik</dt><dd>Alan adı, hosting, QR menü altyapısı, yapay zekâ araçları.</dd></dl></div>
+<div class="card"><h3>Hizmete göre tahmini gider oranı</h3>
+<dl><dt>Sosyal medya, Reels</dt><dd>%45-50 (ekip aylık çalışır, çekim günü var)</dd>
+<dt>Tanıtım ve reklam filmi</dt><dd>%50-55 (çekim, kurgu, oyuncu, müzik)</dd>
+<dt>Drone, fotoğraf</dt><dd>%35-40</dd>
+<dt>Web sitesi, SEO, reklam yönetimi</dt><dd>%30-35 (iş gücü ağırlıklı)</dd>
+<dt>3D CGI</dt><dd>%45 (render ve uzman saati)</dd>
+<dt>Açılış organizasyonu</dt><dd>%65-70 (ikram, dekor, DJ, personel dışarıdan alınır)</dd>
+<dt>Promosyon ürünleri</dt><dd>Maliyet + %30-40 marj (ürün tedarikçiden alınır)</dd>
+<dt>Yapay zekâ danışmanlığı, eğitim</dt><dd>%25-30</dd></dl>
+<p class="note">Ayrıca: <b>KDV</b> müşteriden alınır ve devlete ödenir, kazanç değildir. <b>Tahsilat</b> gecikirse prim de gecikir.</p></div>
+</div>
+</div></section>
+
+<section id="satis"><div class="wrap">
+<h2>6. Nasıl satılır?</h2>
+<p class="sub">Sade bir akış: bak, dinle, göster, fiyat söyle, takip et.</p>
+<ol class="steps">
+<li><b>Gitmeden önce bak.</b> Müşterinin Instagram'ına ve Google'daki kaydına gir. Fotoğraf kötü mü, son paylaşım eski mi, Haritalar'da yorum cevapsız mı? Eksiği gör, onunla konuş.</li>
+<li><b>Dinle.</b> Üç soru sor: <span class="say">Müşterilerin seni nereden buluyor?</span><span class="say">En çok neyi satmak istiyorsun?</span><span class="say">Şu ana kadar ne denedin, ne işe yaradı?</span></li>
+<li><b>Benzer işi göster.</b> Aynı sektörden referans filmini telefonda aç. Anlatmak yerine izlet.</li>
+<li><b>Tek bir ilk adım öner.</b> Hepsini birden satma. Restoranın ilk işi Reels paketi ya da QR menü olsun. Sonra aylık sosyal medyaya geçersin.</li>
+<li><b>Fiyatı en son söyle.</b> Bandı bil, alt sınırın altına inme. Aylık işte taahhüt süresini söyle.</li>
+<li><b>Takip et.</b> "Düşüneyim" derse gün ve saat kararlaştır: <span class="say">Perşembe öğleden sonra sizi arayayım, uygun mu?</span></li>
+<li><b>Teklifi Bilal'e ilet.</b> Yazılı teklif bir iş günü içinde çıkar. Brief'te şunlar olsun: ne satıyor, nerede yayınlanacak, ne zaman lazım.</li>
+</ol>
+
+<h3 style="margin:36px 0 14px;font-size:24px">Kime ne satılır?</h3>
+<div class="tw"><table><thead><tr><th>Müşteri</th><th>İlk önerin</th><th>Sonra</th><th>Göster</th></tr></thead><tbody>
+<tr><td>Restoran, kafe, tatlıcı</td><td>Reels paketi + QR menü</td><td>Aylık sosyal medya, Google Haritalar, Meta reklam</td><td>Taşsaray, Miroğlu, Gülabi Künefe</td></tr>
+<tr><td>Fabrika, üretici, ihracatçı</td><td>Tanıtım filmi (3 dilli)</td><td>3D ürün filmi, drone, kurumsal site</td><td>Transfomax, Ferat, İmbo Boru</td></tr>
+<tr><td>Okul, kreş</td><td>Kayıt dönemi tanıtım filmi + drone</td><td>Aylık sosyal medya, Meta reklam</td><td>Bahçeşehir, TED, Doğa Koleji</td></tr>
+<tr><td>İnşaat, müteahhit</td><td>Proje filmi + drone</td><td>Site, aylık süreç çekimi</td><td>Uluyıl, Canoğlu, Yetimoğlu</td></tr>
+<tr><td>Klinik, sağlık</td><td>Google Haritalar + site</td><td>Sosyal medya, reklam filmi</td><td>Esomed</td></tr>
+<tr><td>Mağaza, e-ticaret, mobilya</td><td>Ürün fotoğrafı veya 3D</td><td>Site, Meta reklam, aylık içerik</td><td>Baqlars, Hürrem Halı, Ceramo</td></tr>
+<tr><td>Yeni açılan işletme</td><td>Logo + kimlik + tabela</td><td>Açılış organizasyonu, site, sosyal medya, promosyon ürünleri</td><td>Minik Dehalar, Renkler Şatosu (reklam filmleri)</td></tr>
+<tr><td>Belediye, kurum</td><td>Kampanya filmi</td><td>Etkinlik çekimi, Reels serisi</td><td>Şanlıurfa Büyükşehir, Haliliye</td></tr>
+<tr><td>Her işletme (kapı açıcı)</td><td>Ücretsiz yapay zekâ görüşmesi</td><td>Teşhis, aylık destek, ekip eğitimi</td><td>bilalrahat.com.tr/yapay-zeka</td></tr>
+</tbody></table></div>
+
+<h3 style="margin:36px 0 14px;font-size:24px">İtirazlara cevap</h3>
+<div class="grid g2">
+<div class="card"><h3>"Pahalı."</h3><p>Savunmaya geçme. <span class="say">Neye göre pahalı? Elinizde başka bir teklif var mı?</span> Sonra farkı anlat: senaryodan renge kadar tek ekip, referanslar, 15 yıl. Gerekirse kapsamı küçült, fiyatı düşürme.</p></div>
+<div class="card"><h3>"Kuzenim telefonla çekiyor."</h3><p>Doğru, ve bir kısmı iyi olur. <span class="say">Telefon videosu paylaşım için yeter. Ama satış yapan film için senaryo, ışık ve kurgu gerekiyor.</span> Referans filmi izlet.</p></div>
+<div class="card"><h3>"Reklam verdim, işe yaramadı."</h3><p>Çoğunlukla sorun reklam görselidir ya da hedeflemedir. <span class="say">Hesabınıza bakalım, ne gösterilmiş?</span> Ücretsiz bir bakışla başla.</p></div>
+<div class="card"><h3>"Düşüneyim."</h3><p>Tamam de, ama tarih al: <span class="say">Hangi gün tekrar konuşalım?</span> Takip etmeyen satışı kaybeder.</p></div>
+</div>
+<div class="warn" style="margin-top:22px"><b>Asla yapma:</b> takipçi, satış, sıralama ya da "Google'da ilk sıra" garantisi verme. Bilal'e sormadan alt sınırın altında fiyat söyleme. Tahsilat almadan işi başlatma (aylık işler peşin, tek seferlik işlerde %50 başlangıç, %50 teslim önerilir). Reklam bütçesinin ayrı olduğunu baştan söyle.</div>
+</div></section>
+
+<section id="kazanc"><div class="wrap">
+<h2>7. Ben ne kazanırım?</h2>
+<p class="sub">İki model var: <b>A) Sadece prim</b> (satıştan yüzde) ve <b>B) Sabit maaş + prim</b>. Aşağıdaki oranlar örnektir; şirketin kararı Bilal'dedir. Kutuları değiştirerek kendi senaryonu hesapla.</p>
+<div class="form">
+<label>Hizmet (tek seferlik)<select id="cT"></select></label>
+<label>Hizmet (aylık)<select id="cA"></select></label>
+<label>Şehir<select id="cC"><option value="ist">İstanbul</option><option value="ad">Adana</option><option value="ur" selected>Şanlıurfa</option></select></label>
+<label>Ayda kaç tek seferlik satış?<input id="cN1" type="number" value="2" min="0"></label>
+<label>Ayda kaç yeni aylık müşteri?<input id="cN2" type="number" value="1" min="0"></label>
+<label>Prim oranı A (%)<input id="cP1" type="number" value="10" min="0"></label>
+<label>Prim oranı B (%)<input id="cP2" type="number" value="4" min="0"></label>
+<label>B: aylık net maaş (TL)<input id="cM" type="number" value="28075.5"></label>
+</div>
+<p class="note" style="margin:-4px 0 16px">Varsayılan maaş 2026 net asgari ücrettir (28.075,50 TL). İşverene maliyeti SGK ile birlikte yaklaşık 40.200-40.900 TL'dir. Aylık müşteri primi, müşterinin ilk 6 ayı için sayılır. Müşteri kaybı hesaba katılmadı.</p>
+<div class="tw"><table id="ktab"><thead><tr><th>Ay</th><th class="n">Aktif aylık müşteri</th><th class="n">Ciro</th><th class="n">Tahmini gider</th><th class="n">A: senin primin</th><th class="n">B: maaş + prim</th><th class="n">Şirkete kalan (A)</th></tr></thead><tbody></tbody></table></div>
+<div class="res" id="kres" style="margin-top:18px"></div>
+<p class="note">Bu bir kazanç vaadi değil, bir hesap örneğidir. Gerçek kazanç; kaç müşteriyle görüştüğüne, kaçının satın aldığına ve tahsilata bağlıdır. Prim yalnız <b>tahsil edilmiş</b> satıştan ödenir.</p>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<h2>8. İlk 30 günlük plan</h2>
+<div class="grid g4">
+<div class="card"><h3>1. hafta</h3><p>Bu sayfayı oku. Referans filmlerini izle. Şehrindeki 20 işletmelik liste çıkar (restoran, okul, fabrika, klinik). Her birinin Instagram ve Google kaydına bak, eksiği not et.</p></div>
+<div class="card"><h3>2. hafta</h3><p>Listeden 10 işletmeyi ara ya da ziyaret et. Hedef: 5 görüşme. Her görüşmede 3 soruyu sor, notunu al. İlk görüşmelere Bilal'le birlikte git.</p></div>
+<div class="card"><h3>3. hafta</h3><p>İlgilenenlere brief'i Bilal'e ilet, yazılı teklif çıkar. Teklifi götür, itirazları not et.</p></div>
+<div class="card"><h3>4. hafta</h3><p>Takip görüşmeleri. İlk satışı kapat. Her satıştan sonra memnun müşteriden bir tanıdık isimli referans iste.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Haftalık hedef (öneri)</h3><p>10 yeni işletme listesi · 5 görüşme · 2 teklif · ayda 1-2 satış. Bu bir başlangıç hedefidir; sektöre ve şehre göre Bilal'le birlikte güncelle.</p></div>
+</div></section>
+
+<section id="sozluk"><div class="wrap">
+<h2>9. Kısa sözlük</h2>
+<div class="card"><dl>
+<dt>Tanıtım filmi</dt><dd>Firmanın kim olduğunu anlatan 1-4 dakikalık film.</dd>
+<dt>Reklam filmi</dt><dd>Bir ürünü ya da kampanyayı satmak için kısa ve vurucu film.</dd>
+<dt>Reels</dt><dd>Telefonda dikey izlenen kısa video (Instagram, TikTok, Shorts).</dd>
+<dt>Drone, FPV</dt><dd>Havadan çekim. FPV, binanın içinde uçarak tek planda gezen çekimdir.</dd>
+<dt>CGI, 3D</dt><dd>Ürünün bilgisayarda yapılan gerçekçi modeli ve filmi. Çekim gerekmez.</dd>
+<dt>Sosyal medya yönetimi</dt><dd>Hesabın aylık planı, tasarımı, çekimi, paylaşımı ve raporu.</dd>
+<dt>Meta, Google reklamı</dt><dd>Instagram/Facebook ve Google'da para karşılığı gösterilen reklam. Bütçeyi müşteri öder, biz yönetimini yaparız.</dd>
+<dt>SEO, Google Haritalar</dt><dd>İşletmenin Google aramasında ve haritada üst sıralarda çıkması için yapılan işler.</dd>
+<dt>QR menü</dt><dd>Masadaki kodu okutunca açılan dijital menü; fiyat güncellemek kolaydır.</dd>
+<dt>Kurumsal kimlik</dt><dd>Logo, renkler, yazı tipleri, kartvizit, tabela, araç giydirme gibi marka görünümü.</dd>
+<dt>Brief</dt><dd>Müşterinin kısa isteği: ne satıyor, nerede yayınlanacak, ne zaman lazım.</dd>
+<dt>Retainer, aylık paket</dt><dd>Her ay tekrar eden hizmet bedeli.</dd>
+<dt>Prim</dt><dd>Satıştan sana ödenen pay.</dd>
+</dl></div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b style="color:#fff">Kaynaklar (Aralık 2026 taraması)</b></p>
+<ul>
+<li>Bilal Rahat: <a href="https://bilalrahat.com.tr" target="_blank" rel="noopener">bilalrahat.com.tr</a> · Mozaik Film: <a href="https://mozaikfilm.com.tr/hizmetler/" target="_blank" rel="noopener">mozaikfilm.com.tr</a> (14 hizmet, 64 iş, referanslar)</li>
+<li>Sosyal medya: <a href="https://yesnext.com.tr/sosyal-medya-yonetimi-fiyatlari-2026/" target="_blank" rel="noopener">YesNext</a>, <a href="https://www.vayes.com.tr/sosyal-medya-ajansi-fiyatlari" target="_blank" rel="noopener">Vayes</a>, <a href="https://www.digitalkure.com/blog/sosyal-medya/sosyal-medya-yonetimi-fiyatlari" target="_blank" rel="noopener">Digitalkure</a>, <a href="https://www.protan.com.tr/sanliurfa-sosyal-medya-yonetimi-ajansi/" target="_blank" rel="noopener">Protan (Şanlıurfa)</a>, <a href="https://aydingulermedya.com/gaziantep-sosyal-medya-yonetimi-fiyatlari-2026/" target="_blank" rel="noopener">Aydın Güler (Gaziantep)</a></li>
+<li>Film: <a href="https://tekproduksiyon.com/video-produksiyon-fiyatlari-2026/" target="_blank" rel="noopener">Tek Prodüksiyon</a>, <a href="https://sahneustalari.com/tanitim-filmi-fiyatlari" target="_blank" rel="noopener">Sahne Ustaları</a>, <a href="https://adorajans.com/tanitim-filmi-fiyatlari" target="_blank" rel="noopener">Ador Ajans</a>, <a href="https://kreatif360.com/adana-tanitim-filmi-cekimi/" target="_blank" rel="noopener">Kreatif 360 (Adana)</a>, <a href="https://medyografya.com.tr/video-cekimi-fiyatlari" target="_blank" rel="noopener">Medyografya</a></li>
+<li>Drone, fotoğraf, 3D: <a href="https://medyografya.com.tr/drone-cekimi-fiyatlari" target="_blank" rel="noopener">Medyografya</a>, <a href="https://martifilm.com/drone-cekim-fiyatlari/" target="_blank" rel="noopener">Marti Film</a>, <a href="https://www.anka3danimation.com/3d-animasyon-fiyatlari-2026/" target="_blank" rel="noopener">Anka 3D</a>, <a href="https://www.renderatolyesi.com/render-fiyatlari/" target="_blank" rel="noopener">Render Atölyesi</a></li>
+<li>Web, kimlik, SEO, reklam: <a href="https://www.protan.com.tr/sanliurfa-web-tasarim/" target="_blank" rel="noopener">Protan Şanlıurfa web</a>, <a href="https://devpixel.com.tr/pricing" target="_blank" rel="noopener">DevPixel</a>, <a href="https://websitesifiyatlari.tr/marka-tasarim/marka-tasarim-fiyatlari-2026-rehber/" target="_blank" rel="noopener">Marka tasarım rehberi</a>, <a href="https://www.vayes.com.tr/dijital-pazarlama-ajansi-fiyatlari" target="_blank" rel="noopener">Vayes dijital pazarlama</a>, <a href="https://techdatareklam.com/fiyatlar" target="_blank" rel="noopener">TechData</a></li>
+<li>QR menü: <a href="https://qrmenum.app/blog/qr-menu-maliyetleri-roi-hesabi-2026" target="_blank" rel="noopener">QrMenum</a> · Açılış: <a href="https://www.rb-organizasyon.com/2026/06/09/2026-isyeri-acilis-organizasyonu-icin-fiyat-teklifi-ucret-bilgisi/" target="_blank" rel="noopener">RB Organizasyon</a></li>
+<li>Yapay zekâ: <a href="https://websitesifiyatlari.tr/ai/yapay-zeka-ai-danismanlik-fiyatlari-2026-rehber/" target="_blank" rel="noopener">AI danışmanlık fiyatları</a>, <a href="https://websitesifiyatlari.tr/ai/ai-egitim-ve-kurumsal-atolye-fiyatlari/" target="_blank" rel="noopener">AI eğitim fiyatları</a>, <a href="https://yazilimpark.com/blog/kurumsal-yapay-zeka-egitimi" target="_blank" rel="noopener">Yazılımpark</a></li>
+<li>Maaş maliyeti: <a href="https://www.aliozansahin.com/2026da-isveren-maliyetleri-brut-ve-net-ucret-farki/" target="_blank" rel="noopener">2026 işveren maliyeti</a></li>
+</ul>
+<p>Piyasa rakamları yayınlanan başlangıç fiyatlarıdır, kesin teklif değildir. Sayfa sadece ekip içindir; bağlantıyı paylaşmayın.</p>
+</div></footer>
+
+<script>
+const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+const r5=n=>Math.round(n/500)*500;
+// kutu: 1 görüntü, 2 dijital, 3 yapay zekâ · tur: T tek seferlik, A aylık
+const S=[
+{id:'sm1',k:2,t:'A',ad:'Sosyal medya yönetimi (standart)',lo:15000,hi:30000,g:.45,ne:'Aylık içerik planı, gönderi ve hikâye tasarımı, Reels, mesaj ve yorum takibi, aylık rapor.',kime:'Restoran, otel, okul, klinik, galeri, yerel markalar.',soru:'Son paylaşımınız ne zaman? Müşteri sizi Instagram\'dan buluyor mu?'},
+{id:'sm2',k:2,t:'A',ad:'Sosyal medya (çekimli + reklam)',lo:35000,hi:75000,g:.5,ne:'Standart pakete aylık çekim günü, daha çok Reels ve reklam yönetimi eklenir.',kime:'Çok şubeli işletme, otomotiv, yeni açılan marka.',soru:'Ayda kaç yeni müşteri gelmesini istiyorsunuz?'},
+{id:'ads',k:2,t:'A',ad:'Meta ve Google reklam yönetimi',lo:10000,hi:45000,g:.3,ne:'Hesap ve piksel kurulumu, hedefleme, reklam görselleri, haftalık takip, bütçe raporu. Reklam bütçesi hariç.',kime:'Satış, randevu ya da mağaza ziyareti isteyen işletmeler.',soru:'Daha önce reklam verdiniz mi? Sonuç ne oldu?'},
+{id:'seo',k:2,t:'A',ad:'Google SEO ve Haritalar',lo:15000,hi:45000,g:.3,ne:'Google İşletme Profili, harita fotoğrafları, yorum yönetimi, yerel SEO, aylık sıralama raporu.',kime:'Yerel işletme: klinik, restoran, otel, esnaf.',soru:'Google Haritalar\'da "yakınımdaki ..." diye aratınca çıkıyor musunuz?'},
+{id:'web',k:2,t:'T',ad:'Kurumsal internet sitesi',lo:25000,hi:75000,g:.35,ne:'Mobil uyumlu site, WhatsApp ve harita bağlantısı, alan adı, kurumsal e-posta, bakım.',kime:'Sitesi olmayan ya da eskimiş işletme.',soru:'Müşteri adınızı Google\'da arayınca ne görüyor?'},
+{id:'qr',k:2,t:'T',ad:'QR menü ve QR satış sayfası',lo:5000,hi:15000,g:.3,ne:'Fotoğraflı, çok dilli (TR/EN/AR) dijital menü, canlı fiyat güncelleme, masa standı, menü fotoğrafı.',kime:'Restoran, kafe, otel, pastane.',soru:'Menü fiyatını her değiştirdiğinizde yeniden basıyor musunuz?'},
+{id:'kim',k:2,t:'T',ad:'Logo ve kurumsal kimlik',lo:15000,hi:50000,g:.3,ne:'Logo, renk ve yazı rehberi, kartvizit, menü, tabela, araç giydirme, logo animasyonu.',kime:'Yeni açılan işletme, markasını yenileyen firma.',soru:'Tabelanız ve kartvizitiniz aynı markayı mı anlatıyor?'},
+{id:'tan',k:1,t:'T',ad:'Kurumsal tanıtım filmi',lo:50000,hi:160000,g:.55,ne:'Senaryo, çekim, röportaj, kurgu, seslendirme ve altyazı; TR/EN/AR/FR versiyon.',kime:'Fabrika, ihracatçı, inşaat, okul, hastane, kurum.',soru:'Yeni bir müşteri firmanızı tanımak istese nereye bakıyor?'},
+{id:'rek',k:1,t:'T',ad:'Reklam filmi',lo:75000,hi:250000,g:.55,ne:'Fikir, senaryo, storyboard, oyuncu ve set, TV/YouTube/sosyal medya versiyonları.',kime:'Kampanya ya da ürün lansmanı yapan markalar.',soru:'Hangi ürünü, hangi sezonda öne çıkarmak istiyorsunuz?'},
+{id:'rl',k:1,t:'A',ad:'Reels ve kısa video paketi',lo:25000,hi:60000,g:.5,ne:'Aylık 8-12 dikey video: kanca, altyazı, müzik, motion grafik.',kime:'Haftalık video paylaşan markalar, restoranlar.',soru:'Haftada kaç video paylaşıyorsunuz, kim çekiyor?'},
+{id:'dr',k:1,t:'T',ad:'Drone ve FPV çekimi',lo:8000,hi:35000,g:.4,ne:'Tesis, otel, inşaat, etkinlik için havadan ve FPV iç mekân çekimi, kurgulu teslim.',kime:'Otel, restoran, fabrika, inşaat, emlak.',soru:'Tesisinizin en etkileyici açısı yukarıdan mı görünüyor?'},
+{id:'fo',k:1,t:'T',ad:'Ürün ve mekân fotoğrafı',lo:8000,hi:40000,g:.4,ne:'Stüdyo ya da yerinde çekim, rötuş; menü, katalog, e-ticaret, otel.',kime:'Restoran, e-ticaret, üretici, otel.',soru:'Ürün fotoğraflarınız rakiplerinizden daha iyi mi?'},
+{id:'cgi',k:1,t:'T',ad:'3D modelleme ve CGI',lo:15000,hi:100000,g:.45,ne:'Ürün modeli, render, animasyon, patlatılmış görünüm, 360 derece görsel.',kime:'Üretici, kozmetik, ambalaj, teknoloji markaları.',soru:'Ürün henüz üretilmedi ya da çekmesi zor mu?'},
+{id:'acl',k:2,t:'T',ad:'Açılış organizasyonu',lo:30000,hi:100000,g:.68,ne:'Konsept, davetiye, dekor, ses, sahne, sunucu, ikram; açılışın foto, video, drone ve aynı gün Reels\'i.',kime:'Yeni mağaza, restoran, klinik, şube, fabrika.',soru:'Açılış gününde kaç kişi bekliyorsunuz?'},
+{id:'pro',k:2,t:'T',ad:'Promosyon ürünleri ve baskı',lo:10000,hi:100000,g:.65,ne:'Markalı kalem, defter, kupa, çanta, tekstil, fuar malzemesi, hediye setleri. Fiyat sepete göre; maliyet + %30-40 marj. (Piyasa verisi yok, tahmin.)',kime:'Fuara katılan, bayram hediyesi gönderen firmalar.',soru:'Bu yıl müşterilerinize hediye gönderecek misiniz?'},
+{id:'ai1',k:3,t:'T',ad:'Yapay zekâ: teşhis ve yol haritası',lo:25000,hi:60000,g:.28,ne:'1 gün inceleme, 5 işin analizi, 90 günlük yol haritası, 3 hazır komut. İlk görüşme ücretsiz.',kime:'Her işletme: restoran, galeri, emlak, klinik, e-ticaret, okul.',soru:'Ekibinizin günde en çok zamanını alan tekrar eden iş ne?'},
+{id:'ai2',k:3,t:'A',ad:'Yapay zekâ: aylık destek',lo:25000,hi:60000,g:.28,ne:'Ayda 2 seans, her ay yeni iş akışı, WhatsApp destek, aylık rapor. En az 3 ay.',kime:'Teşhisi yaptıran ve devam etmek isteyen işletme.',soru:'Geçen aydan bu aya kaç saat kazandık, bir de ona bakalım mı?'},
+{id:'ai3',k:3,t:'T',ad:'Yapay zekâ: ekip eğitimi',lo:25000,hi:80000,g:.28,ne:'Claude ile web, grafik, Reels ve reklam üretimi; yarım ya da tam gün, ekibe özel iş akışları.',kime:'Pazarlama, satış, ofis ekipleri.',soru:'Ekibinizde yapay zekâyı kim, nasıl kullanıyor?'}
+];
+const kn={1:'Görüntü',2:'Dijital',3:'Yapay zekâ'};
+const fac=()=>({ist:1,ad:(+document.getElementById('fAd').value||80)/100,ur:(+document.getElementById('fUr').value||70)/100});
+const band=(s,c)=>{const f=fac()[c];const lo=s.lo*1.1,hi=s.lo+(s.hi-s.lo)*.6;return [r5(lo*f),r5(hi*f)]};
+// kartlar
+document.getElementById('svcgrid').innerHTML=S.map(s=>`<div class="card svc"><div><span class="pill ${s.k==2?'g':''}">${kn[s.k]}</span><span class="pill">${s.t=='A'?'Aylık':'Tek seferlik'}</span></div><h3>${s.ad}</h3><div class="row">${s.ne}</div><div class="row"><b>Kime:</b> ${s.kime}</div><div class="row"><b>Sor:</b> ${s.soru}</div></div>`).join('')
+ +`<div class="card svc"><div><span class="pill g">Yeni</span><span class="pill">Teklifle</span></div><h3>Claude eğitimi (bireysel ve kurumsal)</h3><div class="row">Online kurs, bire bir eğitim, ekip eğitimi. Web, grafik, Reels, reklam. Fiyat kapsama göre; Bilal'den teklif al.</div><div class="row"><b>Kime:</b> Esnaf, içerik üreticisi, serbest çalışan, öğrenci, şirket ekipleri.</div></div>`
+ +`<div class="card svc"><div><span class="pill g">Yeni</span><span class="pill">Teklifle</span></div><h3>Yapay zekâ filmleri</h3><div class="row">Yapay zekâ ile üretilen film ve reklam içerikleri (örnek filmler bilalrahat.com.tr/ai-film). Fiyat kapsama göre.</div><div class="row"><b>Kime:</b> Hızlı ve uygun maliyetli görsel isteyen markalar, kampanya ve lansmanlar.</div></div>`;
+// videolar
+const V=[['y8e8dVpC8Y8','Transfomax','Kurumsal film · enerji'],['sh00SnhbQCI','Ferat Dalgıç Pompa','Kurumsal film · sanayi'],['JT1DtpHhIiQ','Taşsaray Restaurant','Sosyal medya filmi'],['a79fNtnx72c','Miroğlu Künefe','Sosyal medya filmi'],['SLy5pIf6GoM','Ciğerci Lütfi','Drone filmi'],['1r3RrJj6mlE','Ceramo Seramik','3D ürün filmi'],['CaEpDxcQTCc','Şanlıurfa Büyükşehir','Kamu kampanyası'],['uEO5Zouc2eI','Bahçeşehir Koleji','Okul · drone'],['pdrfnueDpE8','Korkmaz Süt','Kurumsal film · gıda'],['GKC1jeE7gZw','Minik Dehalar','Reklam filmi · eğitim'],['EEsWoFiNdaI','Pirelli · Badıllı Oto','Reklam filmi'],['NvR-X90vny0','Ürün lansmanları','3D ürün filmi']];
+document.getElementById('vids').innerHTML=V.map(v=>`<div class="vid"><button type="button" data-yt="${v[0]}" aria-label="Oynat: ${v[1]}"><img src="/assets/covers/${v[0]}.jpg" alt="${v[1]}" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg'"><span class="play"><i></i></span><span class="cap">${v[1]}<span>${v[2]}</span></span></button></div>`).join('');
+document.getElementById('vids').addEventListener('click',e=>{const b=e.target.closest('button[data-yt]');if(!b)return;const w=b.parentElement;w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Video"></iframe>'});
+// fiyat tablosu
+function renderP(){let h='';[1,2,3].forEach(k=>{h+=`<tr class="grp"><td colspan="6">${k}. kutu · ${kn[k]}</td></tr>`;S.filter(s=>s.k==k).forEach(s=>{const b=c=>{const x=band(s,c);return fmt(x[0])+' – '+fmt(x[1])};h+=`<tr><td><b>${s.ad}</b></td><td>${s.t=='A'?'Aylık':'Tek sefer'}</td><td class="n">${fmt(s.lo)} – ${fmt(s.hi)}</td><td class="n">${b('ist')}</td><td class="n">${b('ad')}</td><td class="n">${b('ur')}</td></tr>`})});document.querySelector('#ptab tbody').innerHTML=h}
+// hesap
+const oT=S.filter(s=>s.t=='T'),oA=S.filter(s=>s.t=='A');
+document.getElementById('cT').innerHTML=oT.map(s=>`<option value="${s.id}">${s.ad}</option>`).join('');
+document.getElementById('cA').innerHTML=oA.map(s=>`<option value="${s.id}">${s.ad}</option>`).join('');
+document.getElementById('cT').value='tan';
+const gid=id=>S.find(s=>s.id==id);
+function calc(){const c=document.getElementById('cC').value,t=gid(cT.value),a=gid(cA.value);
+ const pT=(band(t,c)[0]+band(t,c)[1])/2,pA=(band(a,c)[0]+band(a,c)[1])/2;
+ const n1=+cN1.value||0,n2=+cN2.value||0,p1=(+cP1.value||0)/100,p2=(+cP2.value||0)/100,maas=+cM.value||0,isv=maas*1.4558;
+ let h='',tc=0,tg=0,tA=0,tB=0,tK=0;
+ for(let m=1;m<=6;m++){const act=n2*m,ciro=n1*pT+act*pA,gider=n1*pT*t.g+act*pA*a.g;
+  const primA=(n1*pT+act*pA)*p1,primB=maas+(n1*pT+act*pA)*p2,kal=ciro-gider-primA;
+  tc+=ciro;tg+=gider;tA+=primA;tB+=primB;tK+=kal;
+  h+=`<tr><td>${m}</td><td class="n">${act}</td><td class="n">${fmt(ciro)}</td><td class="n">${fmt(gider)}</td><td class="n">${fmt(primA)}</td><td class="n">${fmt(primB)}</td><td class="n">${fmt(kal)}</td></tr>`}
+ h+=`<tr class="grp"><td>6 ay</td><td></td><td class="n">${fmt(tc)}</td><td class="n">${fmt(tg)}</td><td class="n">${fmt(tA)}</td><td class="n">${fmt(tB)}</td><td class="n">${fmt(tK)}</td></tr>`;
+ document.querySelector('#ktab tbody').innerHTML=h;
+ const kalB=tc-tg-tB-isv*6+maas*6;
+ document.getElementById('kres').innerHTML=`<div><span>6 ayda toplam ciro</span><b>${fmt(tc)} TL</b></div><div><span>Tahmini üretim gideri</span><b>${fmt(tg)} TL</b></div><div class="hl"><span>A modeli: 6 ayda primin</span><b>${fmt(tA)} TL</b></div><div class="hl"><span>B modeli: 6 ayda maaş + prim</span><b>${fmt(tB)} TL</b></div><div><span>A: şirkete kalan</span><b>${fmt(tK)} TL</b></div><div><span>B: şirkete kalan (işveren maliyetiyle)</span><b>${fmt(tc-tg-tB-(isv-maas)*6)} TL</b></div>`;
+}
+['fAd','fUr'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{renderP();calc()}));
+['cT','cA','cC','cN1','cN2','cP1','cP2','cM'].forEach(i=>document.getElementById(i).addEventListener('input',calc));
+renderP();calc();
+</script>
+</body>
+</html>
