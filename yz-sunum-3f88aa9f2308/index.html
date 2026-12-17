@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapay zekâ danışmanlığı · İstanbul iş ortaklığı sunumu</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090a0a">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0a;--card:#121314;--line:rgba(255,255,255,.08);--ink:#edeef0;--mute:#9a9ca3;--pink:#fb23c2;--pinkb:#ff82db;--pinks:rgba(252,2,165,.19);--green:#c8f54a;--r:16px;--p:24px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+a{color:var(--pinkb)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(9,10,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+.top a{white-space:nowrap;font:600 13px Inter;color:var(--ink);text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(214,225,255,.06)}
+.top a:hover{background:rgba(214,225,255,.12)}
+.top .b{font:600 15px "Bricolage Grotesque";margin-right:10px;background:none;padding:0;color:#fff}
+.hero{padding:64px 0 40px;background:radial-gradient(60% 80% at 15% 100%,rgba(255,90,60,.22),transparent),radial-gradient(60% 80% at 90% 100%,rgba(226,76,242,.22),transparent)}
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid rgba(200,245,74,.35);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,64px);background:linear-gradient(90deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:15ch}
+.lead{font-size:19px;color:#cfd1d6;max-width:62ch;margin:20px 0 0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);max-width:68ch;margin:0 0 28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:6px 0;color:#c4c6cc;font-size:15px}
+.card small,.mut{color:var(--mute)}
+.pill{display:inline-block;font:600 12px Inter;padding:4px 10px;border-radius:999px;background:var(--pinks);color:var(--pinkb);margin:0 6px 6px 0}
+.pill.g{background:rgba(200,245,74,.12);color:var(--green)}
+.big{border-radius:24px;padding:28px}
+.kutu{border-left:3px solid var(--pink)}
+.kutu.k2{border-color:var(--green)}.kutu.k3{border-color:#7cc4ff}
+.svc{display:flex;flex-direction:column;gap:2px}
+.svc .row{font-size:14px;color:#c4c6cc}.svc .row b{color:#fff;font-weight:600}
+.vids{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid var(--line)}
+.vid button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vid img,.vid iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.vid .play i{width:48px;height:48px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.vid .play i:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid .cap{position:absolute;left:12px;bottom:10px;right:12px;font:600 13px Inter;text-shadow:0 1px 6px #000}
+.vid .cap span{display:block;font-weight:400;color:#ddd;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button,.btn{font:600 14px Inter;color:var(--ink);background:rgba(214,225,255,.07);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.tabs button.on,.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:rgba(255,255,255,.02);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.grp td{background:rgba(255,255,255,.035);font:600 13px Inter;color:var(--pinkb)}
+.note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.warn{background:rgba(255,200,60,.08);border:1px solid rgba(255,200,60,.3);border-radius:var(--r);padding:14px 18px;font-size:14.5px;color:#f0dca0;margin:0 0 20px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:18px}
+label{font:600 12px Inter;color:var(--mute);display:grid;gap:6px;text-transform:uppercase;letter-spacing:.04em}
+input,select{font:500 15px Inter;color:var(--ink);background:#0c0d0e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.res b{display:block;font:600 22px "Bricolage Grotesque";margin-top:2px}.res span{font-size:12px;color:var(--mute)}
+.res .hl{border-color:rgba(251,35,194,.5);background:var(--pinks)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 62px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--pinks);color:var(--pinkb);display:grid;place-items:center;font:600 15px "Bricolage Grotesque"}
+ol.steps b{color:#fff}
+dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:10px 20px;margin:0}
+dt{font-weight:600;color:#fff}dd{margin:0;color:#c4c6cc}
+@media(max-width:640px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer li{margin:4px 0}
+.say{font-style:italic;color:#fff;background:rgba(255,255,255,.04);border-left:3px solid var(--pink);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0}
+
+.top .wrap::-webkit-scrollbar{display:none}
+.top a{flex:none}
+.num{font:600 clamp(34px,4.4vw,52px)/1 "Bricolage Grotesque";color:#fff;letter-spacing:-.02em}
+.stat p{margin:8px 0 0;color:#c4c6cc;font-size:14.5px}
+.svcg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.svcg .card h3{font-size:17px}
+.svcg .card p{font-size:14px}
+.svcg .card .pill{margin-top:6px}
+.gap{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.gap .card{border-left:3px solid var(--green)}
+.hook{display:grid;gap:10px}
+.calc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.ctaband{background:radial-gradient(60% 120% at 0% 100%,rgba(255,90,60,.18),transparent),radial-gradient(60% 120% at 100% 100%,rgba(226,76,242,.2),transparent),var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.ctaband .btn{text-decoration:none;display:inline-block;margin:14px 8px 0 0}
+@media print{.top{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="b" href="#top">YZ sunumu</a><a href="#firsat">Fırsat</a><a href="#biz">Biz kimiz</a><a href="#kollar">Ne satıyoruz</a><a href="#hizmetler">Hizmetler</a><a href="#egitim">Eğitim</a><a href="#kurumsal">Kurumsal</a><a href="#merdiven">Satış merdiveni</a><a href="#istanbul">İstanbul'da kime</a><a href="#fark">Farkımız</a><a href="#hesap">Hesaplayıcı</a><a href="#itiraz">İtirazlar</a><a href="#ortaklik">Ortaklık</a></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="tag">Gizli sunum · İstanbul iş ortaklığı</span>
+<h1>İşletmelere yapay zekâ kuruyoruz. İstanbul'da birlikte satalım.</h1>
+<p class="lead">Mozaik Film ve Bilal Rahat olarak işletmelere yapay zekâyı kuruyor, ekiplerine öğretiyoruz. Bu sayfa; ne sattığımızı, İstanbul'da kime ve nasıl satılacağını, rakiplerden farkımızı ve birlikte nasıl çalışacağımızı anlatır.</p>
+<p class="lead" style="font-size:15px;color:var(--mute)">Verdiğimiz söz tek cümle: <b style="color:#fff">Tekrar eden işleri yapay zekâ yapsın, siz işinize bakın.</b></p>
+</div></header>
+
+<section id="firsat"><div class="wrap">
+<h2>1. Fırsat: pazar kalabalık ama boş</h2>
+<p class="sub">Aralık 2026'da 14 Instagram hesabından 123 gönderiyi ve 10 rakibin web sitesini inceledik. Rakipler iki dil konuşuyor: sosyal medyada yapay zekâ haberi anlatıyor, sitede “ücretsiz görüşme → teşhis → kurulum → aylık destek” merdivenini satıyor.</p>
+<div class="grid g3">
+<div class="card stat"><div class="num">30 dk</div><p>Neredeyse herkesin giriş teklifi ücretsiz görüşme. Kapı açmanın standart yolu bu.</p></div>
+<div class="card stat"><div class="num">1–5</div><p>Hizmet satan ajans hesaplarının gönderi başına beğenisi. “Hizmetimizi alın” diyen içerik izlenmiyor.</p></div>
+<div class="card stat"><div class="num">0</div><p>Bir esnafın dükkânında gerçek kurulum yapıp sonucu videoyla gösteren Türk rakip yok.</p></div>
+</div>
+<p class="note">Türk rakiplerin hiçbiri fiyat yayımlamıyor; çoğu İstanbul merkezli ve kurumsal bir dille konuşuyor. KOBİ'ye sektör sektör, somut örnekle konuşan bir ekip yok.</p>
+</div></section>
+
+<section id="biz"><div class="wrap">
+<h2>2. Biz kimiz</h2>
+<p class="sub">Yapay zekâ danışmanlığı, 2009'dan beri süren bir ajans işinin üzerine kuruldu. Prodüksiyon, web, reklam ve yazılım aynı ekipte.</p>
+<div class="grid g4">
+<div class="card stat"><div class="num">2009</div><p>Mozaik Film'in kuruluşu. 15 yılı aşkın ajans deneyimi.</p></div>
+<div class="card stat"><div class="num">500+</div><p>Türkiye'den ve yurt dışından (Suudi Arabistan, Almanya, Avusturya, Dubai) hizmet verilen firma.</p></div>
+<div class="card stat"><div class="num">2 ofis</div><p>İstanbul ve Şanlıurfa. İki şehirde de işletmeye yerinde gidiyoruz.</p></div>
+<div class="card stat"><div class="num">10+</div><p>Kişilik ekip; ekipte yazılımcı var, asistan ve entegrasyon işlerini o üstlenir.</p></div>
+</div>
+</div></section>
+
+<section id="kollar"><div class="wrap">
+<h2>3. Ne satıyoruz: üç kol</h2>
+<p class="sub">Müşteri önce kendini bir kolda bulur, sonra satış merdivenine girer. Konuşmada tek soru yeter: işletme kaç kişilik ve en çok neye zaman kaybediyor?</p>
+<div class="grid g3"><div class="card big kutu"><h3>KOBİ kurulum</h3><p><b style="color:#fff">1–50 kişilik esnaf ve işletme</b></p><p>Tek bir işi çözen hazır kurulumlar: WhatsApp asistanı, yorum cevaplama, içerik ve teklif otomasyonu.</p><p class="mut">Teşhis + aylık destekle satılır</p></div><div class="card big kutu k2"><h3>Eğitim</h3><p><b style="color:#fff">Ekipler, yöneticiler, kreş ve okul kadroları</b></p><p>Yarım günlük atölyeden 4 haftalık programa kadar, ekibin kendi işi üzerinde uygulamalı eğitim.</p><p class="mut">Tek başına ya da her aşamaya ek olarak satılır</p></div><div class="card big kutu k3"><h3>Kurumsal kurulum</h3><p><b style="color:#fff">50+ kişilik şirket, belediye, holding</b></p><p>Claude ve ChatGPT'nin kurallarıyla kurumsal kurulumu, şirket bilgisini bilen asistan, ajanlar, yönetişim.</p><p class="mut">Dönüşüm projesiyle satılır</p></div></div>
+</div></section>
+
+<section id="hizmetler"><div class="wrap">
+<h2>4. KOBİ kurulum hizmetleri</h2>
+<p class="sub">Rakiplerin KOBİ'ye en çok sattığı şey, tek bir sorunu çözen adlandırılmış kurulumlar. İlk dördü en çok talep görecekler; satışa bunlarla girin.</p>
+<div class="svcg"><div class="card"><h3>WhatsApp yapay zekâ asistanı</h3><p>Mesajlara 7/24 cevap verir, fiyat ve randevu sorularını karşılar, sıcak müşteriyi size aktarır.</p><span class="pill g">Restoran, klinik, galeri, emlak</span><span class="pill g">Öne çıkan</span></div><div class="card"><h3>Google yorumlarına cevap sistemi</h3><p>Her yoruma işletmenin üslubuyla cevap taslağı hazırlar, işletme onaylar.</p><span class="pill g">Restoran, kafe, otel, klinik</span><span class="pill g">Öne çıkan</span></div><div class="card"><h3>İçerik ve sosyal medya otomasyonu</h3><p>Menü, ilan, kampanya metni ve görsel taslaklarını haftalık hazırlar.</p><span class="pill g">Mağaza, restoran, emlak</span><span class="pill g">Öne çıkan</span></div><div class="card"><h3>Claude / ChatGPT işletme kurulumu</h3><p>Hesap, işletme bilgisi, hazır komutlar ve skill'ler kurulur; ekip hemen kullanmaya başlar.</p><span class="pill g">Sahibinin yönettiği işletmeler</span><span class="pill g">Öne çıkan</span></div><div class="card"><h3>Telefon / sesli asistan</h3><p>Mesai dışı ve meşgulken gelen çağrıyı karşılar, not alır, randevu yazar.</p><span class="pill">Klinik, servis, emlak</span></div><div class="card"><h3>Web sitesi sohbet asistanı</h3><p>Sitede sık sorulan soruları cevaplar, ziyaretçiye formu doldurtur.</p><span class="pill">Her sektör</span></div><div class="card"><h3>Teklif ve müşteri takip otomasyonu</h3><p>Teklif taslağı, takip mesajı ve müşteri kaydı kendiliğinden hazırlanır.</p><span class="pill">Galeri, emlak, hizmet firmaları</span></div><div class="card"><h3>Rapor ve tablo özeti</h3><p>Excel ve satış verisinden haftalık ya da aylık özet çıkarır.</p><span class="pill">Her sektör</span></div><div class="card"><h3>Yapay zekâ aramalarında görünürlük</h3><p>ChatGPT ve Gemini'nin işletmeyi önermesi için site ve profil düzenlemesi.</p><span class="pill">Yerel işletmeler</span></div><div class="card"><h3>Okul / kreş paketi</h3><p>Veli duyurusu, etkinlik metni, bülten ve aylık rapor hazır gelir.</p><span class="pill">Kreş, anaokulu, özel okul</span></div></div>
+</div></section>
+
+<section id="egitim"><div class="wrap">
+<h2>5. Eğitim programları</h2>
+<p class="sub">Türkiye'deki en güçlü rakipler asıl gelirini eğitimden yapıyor. Eğitim tek başına satılır ya da her aşamaya eklenir; kurumsal müşteriye kapıyı en kolay açan ürün budur.</p>
+<div class="tw"><table><thead><tr><th>Program</th><th>Süre ve format</th><th>Çıktı</th></tr></thead><tbody><tr><td><b>KOBİ'ler için yapay zekâ</b></td><td>3 gün · günde ~6 saat · kod yok</td><td>İşletmeyi tanıyan proje, Google İşletme Profili, 1 aylık içerik takvimi, kampanya, teklif şablonu</td></tr><tr><td><b>Ekip atölyesi</b></td><td>Yarım ya da tam gün · en fazla 25 kişi · yüz yüze</td><td>Kişisel asistan taslağı, iş akışı haritası, 30 günlük plan</td></tr><tr><td><b>Yönetim çalıştayı</b></td><td>1 gün + 30. günde 2 saat online takip</td><td>3–5 öncelikli iş, ilk adımlar, yönetim notu</td></tr><tr><td><b>4 haftalık uygulama programı</b></td><td>Haftada ~3 saat online öğrenme + uygulama + koçluk</td><td>Önce/sonra ölçümü, çalışan asistanlar</td></tr><tr><td><b>Konu atölyeleri</b></td><td>2–4 saat</td><td>Tek beceri: ajanlar, otomasyon, yapay zekâ ile yazım, pazarlama, tasarım, Meta reklamları</td></tr><tr><td><b>Yapay zekâ ile video ve görsel üretimi</b></td><td>Atölye ya da program</td><td>Rakiplerde olmayan alan: Reels, ürün görseli, reklam filmi taslağı. 15 yıllık prodüksiyon deneyimiyle</td></tr><tr><td><b>Konuşma / keynote</b></td><td>1–2 saat · salon ya da online</td><td>Farkındalık; kurum içinde eğitim satışına kapı açar</td></tr></tbody></table></div>
+</div></section>
+
+<section id="kurumsal"><div class="wrap">
+<h2>6. Kurumsal kurulum ve dönüşüm</h2>
+<p class="sub">50 kişinin üstündeki şirketler, belediyeler ve holdingler için. Proje bazlı, uzun soluklu ve yüksek tutarlı işler.</p>
+<div class="grid g3"><div class="card"><h3>Kurumsal Claude / ChatGPT kurulumu</h3><p>Hesaplar, kullanım kuralları, veri güvenliği (KVKK), ekip eğitimi.</p></div><div class="card"><h3>Şirket içi bilgi asistanı</h3><p>Şirketin belgelerini ve prosedürlerini bilen asistan.</p></div><div class="card"><h3>Süreç otomasyonu ve ajanlar</h3><p>Fatura kontrolü, talep yönlendirme, onay akışları, CRM ve ERP bağlantısı.</p></div><div class="card"><h3>Yönetişim ve kurallar</h3><p>Hangi bilginin hangi araca verilmeyeceği, onay kapıları, risk haritası.</p></div><div class="card"><h3>Yarı zamanlı dönüşüm yöneticisi</h3><p>En az 6 ay, haftada ~10 saat, yönetime rapor; sonra rolün şirket içine devri.</p></div><div class="card"><h3>Belediye ve kamu</h3><p>Rakiplerde bu alana özel paket yok. Haliliye Belediyesi için yaptığımız işler referans.</p></div></div>
+</div></section>
+
+<section id="merdiven"><div class="wrap">
+<h2>7. Satış merdiveni: dört aşama</h2>
+<p class="sub">Her müşteri ücretsiz görüşmeyle başlar. Sonraki her aşama ayrıdır; müşteri istediği yerde durabilir. Sitede fiyat yok; teklif görüşmenin sonunda yazılı verilir.</p>
+<ol class="steps"><li><b>Ücretsiz ön görüşme</b> <span class="pill g">30–45 dk · işletmede, online ya da telefonla</span><br><span class="mut">Kapıyı açan adım. İşletme dinlenir, hemen uygulanabilecek 3 fikir bırakılır. Satış baskısı yok.</span></li><li><b>Teşhis ve yol haritası</b> <span class="pill">Ücretli · 1 gün inceleme, 1 haftada teslim</span><br><span class="mut">En çok zaman alan 5 iş, 90 günlük yol haritası, çalışır halde 3 hazır komut, ekibe 1 saatlik tanıtım.</span></li><li><b>Aylık yapay zekâ desteği</b> <span class="pill">Aylık · en az 3 ay · ayda 2 seans</span><br><span class="mut">Her ay 1 yeni iş akışı, iş günleri WhatsApp destek hattı, aylık kısa rapor. Tekrar eden gelir buradan gelir.</span></li><li><b>Kapsamlı dönüşüm projesi</b> <span class="pill">Proje bazlı · 6–8 hafta</span><br><span class="mut">5–8 iş akışı, işletmeye özel komut ve skill kütüphanesi, kurumsal eğitim, 3 ay destek dahil.</span></li></ol>
+<p class="note">Teşhisten sonra 30 gün içinde aylık desteğe ya da dönüşüm projesine geçen işletmenin teşhis ücreti ilk faturadan düşülür. Yapay zekâ araçlarının abonelikleri işletmenin adına açılır ve ayrıca ödenir.</p>
+</div></section>
+
+<section id="istanbul"><div class="wrap">
+<h2>8. İstanbul'da kime, neyle girilir?</h2>
+<p class="sub">Her sektöre tek bir hizmetle ve tek bir soruyla girin. Soru, işletmenin her gün yaşadığı bir anı hatırlatmalı.</p>
+<div class="tw"><table><thead><tr><th>Sektör</th><th>Kapıyı açan hizmet</th><th>Açılış sorusu</th></tr></thead><tbody><tr><td><b>Restoran, kafe, otel</b></td><td>Google yorumlarına cevap sistemi + WhatsApp asistanı</td><td><i>“Google'da birikmiş yorumlarınıza en son ne zaman cevap verdiniz?”</i></td></tr><tr><td><b>Klinik, diş hekimi, güzellik merkezi</b></td><td>WhatsApp ve telefon asistanı (randevu, sık sorulanlar)</td><td><i>“Sekreteriniz günde kaç kere ‘otopark var mı’ sorusuna cevap veriyor?”</i></td></tr><tr><td><b>Oto galeri, emlak ofisi</b></td><td>Teklif ve müşteri takip otomasyonu, ilan metni</td><td><i>“Akşam 10'da gelen fiyat sorusuna kim cevap veriyor?”</i></td></tr><tr><td><b>Mağaza, e-ticaret</b></td><td>İçerik otomasyonu, toplu ürün açıklaması</td><td><i>“Yüzlerce ürünün açıklamasını kim yazıyor?”</i></td></tr><tr><td><b>Kreş, anaokulu, özel okul</b></td><td>Okul / kreş paketi + öğretmen atölyesi</td><td><i>“Öğretmenleriniz veli duyurusunu akşam evde mi yazıyor?”</i></td></tr><tr><td><b>50+ kişilik şirket</b></td><td>Kurumsal kurulum, yönetim çalıştayı, ekip atölyesi</td><td><i>“Çalışanlarınız şirket bilgisini hangi yapay zekâ aracına yapıştırıyor, biliyor musunuz?”</i></td></tr></tbody></table></div>
+<h3 style="margin:32px 0 10px;font-size:22px">Kapıyı açan cümleler</h3>
+<div class="hook"><p class="say">Yapay zekâ işinizi elinizden almaz. Onu kullanan rakibiniz alır.</p><p class="say">Müşteri akşam fiyat sordu. Rakibiniz 1 dakikada döndü, siz sabah.</p><p class="say">Google'da birinci olmak, ChatGPT'de önerilmek değil.</p><p class="say">Bu araçların çoğu ücretsiz. Eksik olan araç değil, kurulum.</p><p class="say">30 dakika verin, işletmeniz için 3 fikirle kalkın.</p></div>
+</div></section>
+
+<section id="fark"><div class="wrap">
+<h2>9. Rakiplerden farkımız</h2>
+<p class="sub">Türk rakipler ya haber anlatıyor ya da genel vaat veriyor. Bizim öne çıktığımız yerler:</p>
+<div class="gap"><div class="card"><h3>Gerçek kurulumu gösterebiliyoruz</h3><p>Türk rakiplerin videoları eğitim salonundan ya da haberden. Biz 15 yıllık prodüksiyon ekibiyiz; bir esnafın dükkânında yapılan kurulumu baştan sona çekip gösterebiliriz.</p></div><div class="card"><h3>WhatsApp ve sesli asistan, Türkçe paket olarak</h3><p>Yurt dışında en net satılan iş bu. Türkiye'de paket halinde, adıyla satan yok.</p></div><div class="card"><h3>Ücret mahsubu</h3><p>Teşhisten sonra 30 gün içinde devam eden işletmenin teşhis ücreti ilk faturadan düşülür. Türk rakiplerde böyle bir kural yok.</p></div><div class="card"><h3>Ücretsiz araç</h3><p>“Kaçırdığınız mesajın maliyeti” hesaplayıcısı. Hiçbir Türk rakip böyle bir araç sunmuyor (aşağıda canlı örneği var).</p></div><div class="card"><h3>Video ve görsel üretimi eğitimi</h3><p>İncelenen rakiplerin hiçbirinde yapay zekâ ile video ve görsel üretimi atölyesi yok.</p></div><div class="card"><h3>Dürüstlük vaadi</h3><p>İşletmeye yaramayacaksa “daha erken” deriz. Bu cümle kapıyı kapatmaz, güven açar.</p></div></div>
+</div></section>
+
+<section id="hesap"><div class="wrap">
+<h2>10. Canlı araç: kaçırılan mesajın maliyeti</h2>
+<p class="sub">Görüşmede işletme sahibiyle birlikte doldurun. Rakam onun kendi rakamı olduğu için ikna etmez, kendisi ikna olur.</p>
+<div class="calc">
+<label>Günde gelen mesaj / çağrı<input id="h1" type="number" min="0" value="20" inputmode="numeric"></label>
+<label>Geç ya da hiç cevaplanmayan (%)<input id="h2" type="number" min="0" max="100" value="30" inputmode="numeric"></label>
+<label>Bunlardan satışa dönen (%)<input id="h3" type="number" min="0" max="100" value="15" inputmode="numeric"></label>
+<label>Ortalama satış tutarı (TL)<input id="h4" type="number" min="0" value="1500" inputmode="numeric"></label>
+<label>Ayda çalışılan gün<input id="h5" type="number" min="0" max="31" value="26" inputmode="numeric"></label>
+</div>
+<div class="res" id="hres"></div>
+<p class="note">Örnek hesaptır; sonuç işletmenin verdiği rakamlara göre değişir. Hesap: günlük mesaj × kaçırılan oran × satışa dönüş × ortalama tutar × gün.</p>
+</div></section>
+
+<section id="itiraz"><div class="wrap">
+<h2>11. Sık duyulan itirazlar ve cevapları</h2>
+<p class="sub">Her görüşmede bu altı soru gelir. Cevaplar sitedeki sık sorulanlarla aynı; müşteri sonra sayfaya baktığında aynı şeyi okur.</p>
+<dl><dt>“Teknik bilgim yok.”</dt><dd>Kurulumu biz yapıyoruz. WhatsApp'tan mesaj atabiliyorsanız yapay zekâyı da kullanabilirsiniz.</dd><dt>“Çalışanımın yerini mi alacak?”</dt><dd>Hayır. Çalışanınızın tekrar eden işini alır; ona müşteriye ve satışa ayıracak zaman kalır.</dd><dt>“Verilerim güvende mi?”</dt><dd>Hesaplar işletmenin adına açılır, veriler onda kalır. Hangi bilginin araçlara verilmeyeceğini baştan birlikte belirleriz.</dd><dt>“Ne kadar tutar?”</dt><dd>İşletmenin büyüklüğüne göre değişir. İlk görüşme ücretsiz; sonunda yazılı teklif verilir. Teşhis ücreti 30 gün içinde devam edilirse ilk faturadan düşülür.</dd><dt>“Abonelik ücretleri dahil mi?”</dt><dd>Hayır. ChatGPT, Claude gibi araçların aboneliği işletmenin adına açılır, ayrıca ödenir. Çoğunun ücretsiz sürümü var.</dd><dt>“Bize gerek var mı ki?”</dt><dd>Görüşmede bakarız. Yaramayacaksa açıkça söyleriz.</dd></dl>
+</div></section>
+
+<section id="ortaklik"><div class="wrap">
+<h2>12. Birlikte nasıl çalışırız?</h2>
+<p class="sub">İstanbul'da işletmeleri bulmak ve kapıyı açmak sizden; görüşme, teşhis, kurulum ve eğitim bizden.</p>
+<ol class="steps">
+<li><b>Siz işletmeyi bulursunuz.</b> Hedef sektörlerden bir liste çıkarır, ziyaret eder ya da ararsınız.</li>
+<li><b>Ücretsiz görüşme ayarlarsınız.</b> Görüşmeye Bilal ya da ekipten biri katılır; İstanbul'da işletmeye yerinde gidilir.</li>
+<li><b>Biz teşhis teklifini veririz.</b> Teklif yazılı gider; takibini birlikte yaparız.</li>
+<li><b>İş büyür.</b> Teşhis, aylık desteğe ya da dönüşüm projesine; eğitim her aşamaya eklenir. Aylık işler, müşteri kaldıkça tekrar eden gelirdir.</li>
+</ol>
+<div class="grid g3" style="margin-top:20px">
+<div class="card kutu"><h3>Randevu primi</h3><p>Gerçekleşen her ücretsiz görüşme için sabit bir tutar.</p></div>
+<div class="card kutu k2"><h3>Satıştan pay</h3><p>Teşhis, dönüşüm projesi ve eğitim satışlarından yüzde.</p></div>
+<div class="card kutu k3"><h3>Süren pay</h3><p>Aylık destek devam ettikçe her ay gelen pay.</p></div>
+</div>
+<p class="note">Kazanç modelini ve oranları bu görüşmede birlikte belirliyoruz.</p>
+<h3 style="margin:32px 0 10px;font-size:22px">Elinizdeki malzemeler</h3>
+<div class="grid g3">
+<div class="card"><h3>Danışmanlık sayfası</h3><p><a href="/tr/yapay-zeka/">bilalrahat.com.tr/tr/yapay-zeka</a>: hizmetler, aşamalar, sık sorulanlar ve ücretsiz görüşme formu.</p></div>
+<div class="card"><h3>WhatsApp hattı</h3><p>Form doğrudan WhatsApp'a düşer; bir iş günü içinde dönülür.</p></div>
+<div class="card"><h3>Reels serisi</h3><p>Sektör sahneleri ve “kurulumu çektik” videoları; müşteriye göndermek için hazırlanıyor.</p></div>
+</div>
+<h3 style="margin:32px 0 10px;font-size:22px">İlk 30 gün için öneri</h3>
+<ol class="steps">
+<li><b>1. hafta:</b> İki sektör seçilir (ör. klinik ve restoran), 30 işletmelik liste çıkarılır.</li>
+<li><b>2. hafta:</b> Ziyaret ve aramalar; ücretsiz görüşme randevuları.</li>
+<li><b>3–4. hafta:</b> Görüşmeler yapılır, teşhis teklifleri gider, ilk sonuçlara göre sektörler gözden geçirilir.</li>
+</ol>
+<div class="ctaband" style="margin-top:28px">
+<h3 style="font-size:26px">Bir sonraki adım</h3>
+<p style="color:#c4c6cc;margin:8px 0 0">Kazanç modelini ve başlangıç sektörlerini netleştirip ilk listeyi çıkaralım.</p>
+<a class="btn pink" href="https://wa.me/905306264363?text=Merhaba%20Bilal%2C%20yapay%20zek%C3%A2%20dan%C4%B1%C5%9Fmanl%C4%B1%C4%9F%C4%B1%20i%C5%9F%20ortakl%C4%B1%C4%9F%C4%B1%20hakk%C4%B1nda%20konu%C5%9Fal%C4%B1m.">WhatsApp'tan yaz ↗</a><a class="btn" href="/tr/yapay-zeka/">Danışmanlık sayfası ↗</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Mozaik Film × Bilal Rahat · Bu sayfa arama motorlarına kapalıdır; yalnızca bağlantıyı alanlar görebilir. Lütfen paylaşmayın.</p>
+</div></footer>
+
+<script>
+const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+function hesap(){const v=i=>Math.max(0,+document.getElementById(i).value||0);
+ const gun=v('h1')*v('h2')/100*v('h3')/100,ay=gun*v('h4')*v('h5'),kac=v('h1')*v('h2')/100*v('h5');
+ document.getElementById('hres').innerHTML=`<div><span>Ayda geç kalınan mesaj</span><b>${fmt(kac)}</b></div><div><span>Ayda kaçan satış</span><b>${fmt(gun*v('h5'))}</b></div><div class="hl"><span>Aylık kayıp</span><b>${fmt(ay)} TL</b></div><div class="hl"><span>Yıllık kayıp</span><b>${fmt(ay*12)} TL</b></div>`}
+['h1','h2','h3','h4','h5'].forEach(i=>document.getElementById(i).addEventListener('input',hesap));hesap();
+</script>
+</body>
+</html>
