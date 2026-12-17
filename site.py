@@ -351,10 +351,10 @@ def build(L, page):
         body = f"""
 <section class="ohero">
   <div class="oin">
-    <h1 class="grad">{t('Tell me your project. We film the rest.', 'Projeni anlat, gerisini biz çekelim.', 'أخبرني بمشروعك، والباقي علينا.')}</h1>
-    <p class="osub">{t('Commercials, 3D CGI, FPV drone, photo and web. With the Mozaik Film team since 2009.', "Reklam filmi, 3D CGI, FPV drone, fotoğraf ve web. 2009'dan beri Mozaik Film ekibiyle.", 'إعلانات وCGI ودرون FPV وتصوير وويب. مع فريق موزاييك فيلم منذ 2009.')}</p>
+    <h1 class="grad">{t('We set up AI in your business.', 'İşletmenize yapay zekâ kuruyoruz.', 'نُدخل الذكاء الاصطناعي إلى عملك.')}</h1>
+    <p class="osub">{t('Let AI handle the repetitive work while you run your business. The first consultation is free. Film, 3D CGI and drone production with the Mozaik Film team since 2009.', "Tekrar eden işleri yapay zekâ yapsın, siz işinize bakın. İlk görüşme ücretsiz. Film, 3D CGI ve drone prodüksiyonunda 2009'dan beri Mozaik Film ekibiyle.", 'دَع الذكاء الاصطناعي يتولّى الأعمال المتكررة وتفرّغ أنت لعملك. الاستشارة الأولى مجانية. وإنتاج الأفلام وCGI والدرون مع فريق موزاييك فيلم منذ 2009.')}</p>
     <form class="prompt" id="pform" data-hi="{t('Hi Bilal, ', 'Merhaba Bilal, ', 'مرحبًا بلال، ')}">
-      <textarea name="q" rows="2" placeholder="{t('What do you want to make? e.g. a 30-second Reels ad for my restaurant…', 'Ne üretmek istiyorsun? Ör: Restoranım için 30 saniyelik Reels reklamı…', 'ماذا تريد أن تصنع؟ مثلًا: إعلان Reels لمطعمي مدته 30 ثانية…')}" aria-label="{t('Your project', 'Projen', 'مشروعك')}"></textarea>
+      <textarea name="q" rows="2" placeholder="{t('Tell us about your business: which job takes most of your time?…', 'İşletmeni anlat: en çok hangi iş zamanını alıyor? Ör: Akşam gelen WhatsApp mesajlarına yetişemiyoruz…', 'حدّثنا عن عملك: ما المهمة التي تستهلك أكثر وقتك؟…')}" aria-label="{t('Your project', 'Projen', 'مشروعك')}"></textarea>
       <div class="prow">
         <a class="pbtn" href="{U('references')}" aria-label="{NAV['references']}">{ic('references', 16)}</a>
         <span class="sp"></span>

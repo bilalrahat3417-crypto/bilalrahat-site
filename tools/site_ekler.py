@@ -64,14 +64,14 @@ def clean(s):
     return re.sub(re.escape(A) + r".*?" + re.escape(B) + r"\n?", "", s, flags=re.S)
 
 
-def main():
-    n = 0
-    for f in ROOT.rglob("index.html"):
-        rel = "/" + f.parent.relative_to(ROOT).as_posix() + "/"
-        rel = "/" if rel == "/./" else rel
-        s = f.read_text(encoding="utf-8")
-        if "<header class=\"top\">" not in s:
-            continue  # site kabuğu dışındaki sayfalar (form, wifi, ornek...)
+def isle(f):
+    """Tek bir sayfaya ekleri uygular; site kabuğu dışındaki sayfalarda False döner."""
+    rel = "/" + f.parent.relative_to(ROOT).as_posix() + "/"
+    rel = "/" if rel == "/./" else rel
+    s = f.read_text(encoding="utf-8")
+    if "<header class=\"top\">" not in s:
+        return False  # site kabuğu dışındaki sayfalar (form, wifi, ornek...)
+    if True:
         s = clean(s)
         if rel == "/":
             s = s.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n" + A + YONLENDIR + B, 1)
@@ -89,7 +89,11 @@ def main():
             tail += "\n" + DUYURU
         s = s.replace("</body>", A + tail + B + "\n</body>", 1)
         f.write_text(s, encoding="utf-8")
-        n += 1
+    return True
+
+
+def main():
+    n = sum(1 for f in ROOT.rglob("index.html") if isle(f))
     print(f"ekler: {n} sayfa")
 
 

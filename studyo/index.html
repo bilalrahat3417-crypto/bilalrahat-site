@@ -30,10 +30,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 @media (max-aspect-ratio:1/1){.view{display:block;place-items:normal;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.view::-webkit-scrollbar{display:none}.stage{height:100vh;height:100svh;width:calc(100svh*1376/768);margin:0;justify-self:start}.scene>.pan{inset:0}}
 </style>
 <div class="view"><div class="stage" id="stage">
-  <section class="scene on" data-s="genis"><div class="pan"><img class="bg" src="img/genis.jpg" alt="Üç camlı odası olan stüdyonun geniş görünümü"><div class="hs" data-for="genis"></div></div></section>
+  <section class="scene on" data-s="genis"><div class="pan"><img class="bg" src="img/genis.jpg" alt="Üç camlı odası olan stüdyonun geniş görünümü, arkada İstanbul"><div class="hs" data-for="genis"></div></div></section>
   <section class="scene" data-s="koridor"><div class="pan"><img class="bg" src="img/koridor.jpg" alt="İki yanı cam olan stüdyo koridoru"><div class="hs" data-for="koridor"></div></div></section>
-  <section class="scene" data-s="mozaik"><div class="pan"><img class="bg" src="img/mozaik.jpg" alt="Mozaik Film çekim seti"><div class="hs" data-for="mozaik"></div></div></section>
-  <section class="scene" data-s="ofis"><div class="pan"><img class="bg" src="img/ofis.jpg" alt="Bilal Rahat ofisi"><div class="hs" data-for="ofis"></div></div></section>
+  <section class="scene" data-s="mozaik"><div class="pan"><img class="bg" src="img/mozaik.jpg" alt="Prodüksiyon stüdyosu, arkada İstanbul manzarası"><div class="hs" data-for="mozaik"></div></div></section>
+  <section class="scene" data-s="ofis"><div class="pan"><img class="bg" src="img/ofis.jpg" alt="Yapay zekâ danışmanlığı ofisi, arkada Boğaz manzarası"><div class="hs" data-for="ofis"></div></div></section>
   <section class="scene" data-s="egitim"><div class="pan"><img class="bg" src="img/egitim.jpg" alt="Eğitim odası"><div class="hs" data-for="egitim"></div></div></section>
 </div></div>
 <div class="shade"></div>
@@ -132,40 +132,45 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 (function(){
 const SITE='https://bilalrahat.com.tr/tr/';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TITLES={genis:['Stüdyoya hoş geldin','Bir odaya, koridora ya da ışıklı tabelaya tıkla'],koridor:['Koridor','BR tabelasındaki play tuşu: Bilal Rahat kimdir'],mozaik:['Mozaik Film','Prodüksiyon şirketi · 2009'],ofis:['Bilal Rahat','Creative Director · AI Filmmaker'],egitim:['Eğitim','Yapay zekâ ile kendin üret']};
+const TITLES={genis:['Stüdyoya hoş geldin','Bir odaya, koridora ya da ışıklı tabelaya tıkla'],koridor:['Koridor','BR tabelasındaki play tuşu: Bilal Rahat kimdir'],mozaik:['Prodüksiyon','Mozaik Film · 2009'],ofis:['Yapay Zekâ Danışmanlığı','İşletmenize yapay zekâ kuruyoruz · İlk görüşme ücretsiz'],egitim:['Eğitim','Yapay zekâ ile kendin üret']};
 const ABOUT={t:'Bilal Rahat kimdir',d:'',u:SITE+'#studio'};
 // x,y,w,h in % of the image. kind: area (go to scene), dot (link to site page), p = importance 1..3
 const HS={
  genis:[
-  {k:'area',x:0,y:29,w:32.5,h:48,go:'mozaik',t:'Mozaik Film',s:'Prodüksiyon şirketi'},
-  {k:'area',x:33.8,y:29,w:32.6,h:48,go:'ofis',t:'Bilal Rahat',s:'Kendi işlerim'},
+  {k:'area',x:0,y:29,w:32.5,h:48,go:'mozaik',t:'Prodüksiyon',s:'Mozaik Film · film, CGI, drone'},
+  {k:'area',x:33.8,y:29,w:32.6,h:48,go:'ofis',t:'Yapay Zekâ Danışmanlığı',s:'İlk görüşme ücretsiz'},
   {k:'area',x:67.6,y:29,w:32.4,h:48,go:'egitim',t:'Eğitim',s:'Yapay zekâ eğitimleri'},
   {k:'sign',x:36.6,y:11.6,w:27,h:12.4},
   {k:'dot',p:2,x:50,y:86,go:'koridor',t:'Koridora gir'},
   {k:'dot',p:1,x:50,y:79.5,t:'Yapay Zekâ Danışmanlığı',u:SITE+'yapay-zeka/',d:'İşletmenize yapay zekâ kuruyoruz.'}],
  koridor:[
   {k:'floor',y:46.5},
-  {k:'dot',p:2,x:17,y:52,go:'mozaik',t:'Mozaik Film seti',l:1},
+  {k:'dot',p:2,x:17,y:52,go:'mozaik',t:'Prodüksiyon seti',l:1},
   {k:'dot',p:2,x:83,y:52,go:'egitim',t:'Eğitim odası'},
-  {k:'dot',p:2,x:50,y:33,go:'ofis',t:'Bilal Rahat ofisi'}],
+  {k:'dot',p:2,x:50,y:33,go:'ofis',t:'Danışmanlık ofisi'}],
  mozaik:[
-  {k:'dot',p:1,x:86,y:45,t:'Mozaik Film sitesine geç',u:'https://mozaikfilm.com.tr',d:'Prodüksiyon şirketinin kendi sitesi.'},
-  {k:'dot',p:2,x:49.5,y:55,t:'Reklam ve tanıtım filmi',u:SITE+'film/',d:'Kamera ve fon: çekim işleri.'},
-  {k:'dot',p:2,x:35.5,y:48,t:'Referanslar',u:SITE+'references/',d:'Duvardaki ekran: 500+ marka.',l:1},
-  {k:'dot',p:3,x:45.5,y:39,t:'Ürün ve stüdyo fotoğrafı',u:SITE+'photo/',d:'Softbox ışığı.'},
-  {k:'dot',p:3,x:16,y:69,t:'Drone ve FPV',u:SITE+'drone/',d:'Ekipman çantası.'}],
+  {k:'dot',p:1,x:85,y:40,t:'Mozaik Film sitesine geç',u:'https://mozaikfilm.com.tr',d:'Prodüksiyon şirketinin kendi sitesi.',l:1},
+  {k:'dot',p:2,x:47,y:55,t:'Reklam ve tanıtım filmi',u:SITE+'film/',d:'Kamera ve fon: çekim işleri.',l:1},
+  {k:'dot',p:2,x:35,y:47,t:'Referanslar',u:SITE+'references/',d:'Duvardaki ekran: 500+ marka.',l:1},
+  {k:'dot',p:2,x:62,y:52,t:'Projeni anlat',u:SITE,d:'Fon önü: teklif ve iletişim.'},
+  {k:'dot',p:3,x:46,y:37,t:'Ürün ve stüdyo fotoğrafı',u:SITE+'photo/',d:'Softbox ışığı.'},
+  {k:'dot',p:3,x:66,y:34,t:'3D CGI',u:SITE+'cgi/',d:'Fon askısı: 3D ürün filmleri.'},
+  {k:'dot',p:3,x:23,y:61,t:'Web ve Reklam',u:SITE+'digital/',d:'Yönetmen koltuğu: web tasarım, Meta ve Google reklamları.',l:1},
+  {k:'dot',p:3,x:15,y:68,t:'Drone ve FPV',u:SITE+'drone/',d:'Ekipman çantası.'}],
  ofis:[
-  {k:'dot',p:1,x:54.5,y:53,t:'Projeni anlat',u:SITE,d:'Masa: teklif ve iletişim.'},
-  {k:'dot',p:1,x:70,y:30,t:'Yapay Zekâ Danışmanlığı',u:SITE+'yapay-zeka/',d:'Duvar: işletmenize yapay zekâ. İlk görüşme ücretsiz.'},
-  {k:'dot',p:2,x:86.6,y:50,t:'3D CGI',u:SITE+'cgi/',d:'Podyumdaki heykel: 3D ürün filmleri.'},
-  {k:'dot',p:2,x:14.5,y:52,t:'Web ve Reklam',u:SITE+'digital/',d:'Cam duvar: web tasarım, Meta ve Google reklamları.',l:1},
-  {k:'dot',p:3,x:50,y:43,t:'Referanslar',u:SITE+'references/',d:'Raf: seçili işler.'}],
+  {k:'dot',p:1,x:56,y:64,t:'Ücretsiz görüşme iste',u:SITE+'yapay-zeka/#basvuru',d:'Toplantı masası: 30 dakika, işletmenize özel 3 fikir.'},
+  {k:'dot',p:1,x:47,y:40,t:'Ne kuruyoruz',u:SITE+'yapay-zeka/#ne-kuruyoruz',d:'Ekran: KOBİ kurulum, eğitim ve kurumsal kurulum.',l:1},
+  {k:'dot',p:2,x:17,y:38,t:'Hizmetler',u:SITE+'yapay-zeka/#hizmetler',d:'Cam duvar: WhatsApp asistanı, yorum cevaplama, içerik otomasyonu.',l:1},
+  {k:'dot',p:2,x:84,y:46,t:'Kaçırdığınız mesajın maliyeti',u:SITE+'yapay-zeka/#hesapla',d:'Pencere: ücretsiz hesaplayıcı.',l:1},
+  {k:'dot',p:2,x:71,y:58,t:'Kurumsal kurulum',u:SITE+'yapay-zeka/#kurumsal',d:'Yönetici: şirketinize kurallı yapay zekâ.'},
+  {k:'dot',p:3,x:55,y:21,t:'Dört aşamada süreç',u:SITE+'yapay-zeka/#asamalar',d:'Ücretsiz görüşme, teşhis, aylık destek, dönüşüm.'}],
  egitim:[
-  {k:'dot',p:1,x:46,y:45,t:'Claude Eğitimi',u:SITE+'claude/',d:'Duvar ekranı: genel eğitim, Temel ve İleri.'},
+  {k:'dot',p:1,x:50,y:42,t:'Claude Eğitimi',u:SITE+'claude/',d:'Duvar ekranı: genel eğitim, Temel ve İleri.'},
   {k:'dot',p:1,x:17,y:52,t:'Öğrenci Paneli',u:'/panel/',d:'Işıklı kapı: videolar, ödevler, canlı dersler, belgeler ve sonuçlar.',l:1},
-  {k:'dot',p:2,x:50,y:66,t:'Tüm eğitimler ve sepet',u:SITE+'egitimler/',d:'Masa: eğitim seç, sepete ekle, talep gönder.'},
-  {k:'dot',p:2,x:81,y:49,t:'Kurgu ve renk eğitimleri',u:SITE+'egitimler/kurgu/',d:'Cam duvar: konuya özel eğitimler.'},
-  {k:'dot',p:3,x:60.5,y:53,t:'Birebir ve kurumsal eğitim',u:SITE+'egitimler/',d:'Eğitmen: canlı dersler.'}]
+  {k:'dot',p:2,x:50,y:68,t:'Tüm eğitimler ve sepet',u:SITE+'egitimler/',d:'Masa: eğitim seç, sepete ekle, talep gönder.'},
+  {k:'dot',p:2,x:80,y:42,t:'Kurgu ve renk eğitimleri',u:SITE+'egitimler/kurgu/',d:'Pencere: konuya özel eğitimler.',l:1},
+  {k:'dot',p:2,x:84,y:62,t:'İşletmeler için ekip eğitimi',u:SITE+'yapay-zeka/#egitim',d:'Atölye, yönetim çalıştayı ve KOBİ programı.',l:1},
+  {k:'dot',p:3,x:58,y:50,t:'Birebir ve kurumsal eğitim',u:SITE+'egitimler/',d:'Eğitmen: canlı dersler.'}]
 };
 const $=id=>document.getElementById(id),stage=$('stage');
 const logo=(fill,play)=>'<svg viewBox="0 0 968 697"><use href="#brlogo" fill="'+fill+'"/><use class="play" href="#brplay" fill="'+play+'"/></svg>';
