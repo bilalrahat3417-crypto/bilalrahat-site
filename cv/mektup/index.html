@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niyet Mektubu · Bilal Rahat</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(90% 40% at 50% 0%,#3a1019 0%,transparent 70%),#0b0a0b;color:#edeef0;min-height:100vh}
+.w{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top img{height:30px}.sw{color:#ffd9e0;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,190,210,.4);background:linear-gradient(180deg,#4d1822,#2f0d14)}
+h1{font-size:30px;font-weight:800;letter-spacing:-.5px;color:#fff}.sub{color:#d6a1ab;margin:6px 0 20px;font-size:14px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ch{font:inherit;font-weight:600;font-size:14px;color:#fbeef0;padding:9px 18px;border-radius:99px;border:1px solid rgba(214,161,171,.45);background:linear-gradient(180deg,#4d1822,#2f0d14);cursor:pointer}
+.ch.on{background:linear-gradient(180deg,#7a3a46,#4d1822);border-color:#ffd9e0;box-shadow:0 0 16px 2px rgba(251,35,194,.35);color:#fff}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.bt{display:inline-block;font-weight:700;font-size:14px;color:#161a06;background:#c8f54a;text-decoration:none;padding:11px 22px;border-radius:99px}
+.bt.o{background:transparent;color:#ffd9e0;border:1px solid rgba(255,190,210,.5)}
+.fr{border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;background:#121314;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+iframe{display:block;width:100%;height:min(1400px,160vw);border:0;background:#222}
+.nt{margin-top:14px;font-size:12.5px;color:#9a8a8e}
+</style></head><body><div class="w">
+<div class="top"><img src="/assets/logo.svg?v=5" alt="Bilal Rahat"><a class="sw" href="/cv/">← CV'ler</a></div>
+<h1>Niyet Mektubu</h1><p class="sub">Dil seçin; önizleme aşağıda açılır, indirme butonuyla PDF'i kaydedebilirsiniz.</p>
+<div class="chs"><button class="ch on" data-l="tr">Türkçe</button><button class="ch" data-l="en">English</button><button class="ch" data-l="ar">العربية</button><button class="ch" data-l="fr">Français</button><button class="ch" data-l="de">Deutsch</button><button class="ch" data-l="es">Español</button><button class="ch" data-l="zh">中文</button><button class="ch" data-l="ru">Русский</button></div>
+<div class="act"><a class="bt" id="dl" href="#" download>PDF indir</a><a class="bt o" id="op" href="#" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+<div class="fr"><iframe id="fr" title="Niyet Mektubu"></iframe></div>
+<p class="nt">Telefonda önizleme görünmezse "PDF indir" butonunu kullanın.</p>
+</div>
+<script>
+var P="letter",N={tr:"TR",en:"EN",ar:"AR",fr:"FR",de:"DE",es:"ES",zh:"ZH",ru:"RU"};
+function set(l){var u="/cv/files/"+P+"-"+l+".pdf";document.getElementById("fr").src=u;var d=document.getElementById("dl");d.href=u;d.setAttribute("download","Bilal-Rahat-"+(P=="cv"?"CV":"Cover-Letter")+"-"+N[l]+".pdf");document.getElementById("op").href=u;
+document.querySelectorAll(".ch").forEach(function(b){b.classList.toggle("on",b.dataset.l==l)});try{history.replaceState(null,"","#"+l)}catch(e){}}
+document.querySelectorAll(".ch").forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+var h=(location.hash||"").slice(1);set(N[h]?h:"tr");
+</script></body></html>
