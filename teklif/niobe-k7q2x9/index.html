@@ -13,7 +13,7 @@
 :root{--bg:#090a0a;--bg2:#0e0f10;--card:#121314;--line:rgba(255,255,255,.08);--ink:#edeef0;--mute:#9a9ca3;--accent:#d6a1ab;--bur:#4d1822;--metal:linear-gradient(135deg,#2f0d14 0%,#4d1822 30%,#7a2a3a 55%,#4d1822 80%,#2f0d14 100%);--serif:"Bricolage Grotesque","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:120px}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
@@ -34,13 +34,9 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,40px);lette
 .samples figure:hover img{transform:scale(1.05)}
 .more{display:inline-flex;margin-top:18px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(214,161,171,.4)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .2s,transform .2s}
-.item:hover{transform:translateY(-3px);border-color:rgba(214,161,171,.35)}
+.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
 .item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 18px 50px -24px rgba(214,161,171,.45)}
-.item input{position:absolute;opacity:0;pointer-events:none}
-.chk{position:absolute;top:20px;right:20px;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px;color:transparent}
-.item.sel .chk{background:var(--accent);border-color:var(--accent);color:#2a0d13}
-.item h3{font-family:var(--serif);font-size:20px;line-height:1.2;padding-right:36px}
+.item h3{font-family:var(--serif);font-size:20px;line-height:1.2}
 .item .d{color:var(--mute);font-size:14px;flex:1}
 .price{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:-.01em}
 .price small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0;margin-left:4px}
@@ -50,16 +46,23 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,40px);lette
 .scope div{font-size:14px;color:#c9cad0;padding-left:18px;position:relative}
 .scope div:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .scope b{color:var(--ink);font-weight:600}
+.act{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.add{border:0;cursor:pointer;font:600 15px var(--sans);color:#fff;padding:12px 22px;border-radius:99px;background:var(--metal);box-shadow:0 0 0 1px rgba(214,161,171,.35) inset,0 10px 30px -14px rgba(122,42,58,.9)}
+.item.sel .add{background:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.qty[hidden]{display:none}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:var(--ink);font:600 18px var(--sans);cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
 .notes{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg2);color:var(--mute);font-size:14px}
 .notes li{margin:6px 0 6px 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px var(--sans);color:#fff;text-decoration:none;padding:15px 28px;border-radius:99px;background:var(--metal);box-shadow:0 0 0 1px rgba(214,161,171,.35) inset,0 12px 40px -12px rgba(122,42,58,.8)}
-.btn.ghost{background:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(9,10,10,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:14px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(9,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:14px 0}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .bar .s{font-size:14px;color:var(--mute)}
 .bar .s b{color:var(--ink)}
+.bar .t{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);display:block;line-height:1.2}
 footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media(max-width:560px){.bar .s{display:none}.bar .btn{width:100%}}
+@media(max-width:560px){.bar .btn{padding:14px 18px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -72,7 +75,7 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
   <div class="hero">
     <span class="tag">Niobe Group için hazırlandı</span>
     <h1>Marka içeriğiniz için <span>net fiyatlar.</span></h1>
-    <p>3D ürün videosundan sosyal medya yönetimine kadar talep edebileceğiniz işler ve fiyatları aşağıda. İhtiyacınız olan kalemleri seçin, tek dokunuşla WhatsApp'tan bize iletin.</p>
+    <p>3D ürün videosundan sosyal medya yönetimine kadar talep edebileceğiniz işler ve fiyatları aşağıda. İhtiyacınız olan kalemleri sepete ekleyin, tek dokunuşla WhatsApp'tan bize iletin.</p>
     <div class="meta">
       <div><b>Hazırlayan</b>Bilal Rahat · Mozaik Film</div>
       <div><b>Hazırlanan</b>Alpaslan Bülbül · Niobe Group</div>
@@ -98,61 +101,60 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
   <section>
     <span class="tag">Fiyatlar</span>
     <h2>Talep edebileceğiniz işler</h2>
-    <p class="sub">Kutuya dokunarak ihtiyacınız olan kalemleri seçin. Fiyatlara KDV dahil değildir.</p>
+    <p class="sub">İhtiyacınız olan kalemleri sepete ekleyin, adetleri ayarlayın. Fiyatlara KDV dahil değildir.</p>
 
     <div class="grid" id="grid">
-      <label class="item" data-name="3D ürün videosu (15–20 sn)" data-price="15.000 TL">
-        <input type="checkbox"><span class="chk">✓</span>
+      <div class="item" data-name="3D ürün videosu (15–20 sn)" data-amount="15000" data-cur="TL" data-unit="video" data-qty="1">
         <span class="badge">En çok istenen</span>
         <h3>3D ürün videosu</h3>
         <p class="d">15–20 saniyelik 3D ürün filmi, 2 revizyon dahil.</p>
         <div class="price">15.000 TL<small>/ video</small></div>
-      </label>
-      <label class="item" data-name="3D ürün videosu, 3'lü paket" data-price="30.000 TL">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="3D ürün videosu, 3'lü paket" data-amount="30000" data-cur="TL" data-unit="paket">
         <span class="badge">Paket</span>
         <h3>3D ürün videosu · 3'lü paket</h3>
         <p class="d">Üç ürün için üç ayrı 3D video. Video başı 10.000 TL'ye gelir.</p>
         <div class="price">30.000 TL<small>/ 3 video</small></div>
-      </label>
-      <label class="item" data-name="Gerçek çekim ürün fotoğrafı" data-price="4.000 TL / adet">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button></div>
+      </div>
+      <div class="item" data-name="Gerçek çekim ürün fotoğrafı" data-amount="4000" data-cur="TL" data-unit="adet" data-qty="1">
         <h3>Ürün fotoğrafı · gerçek çekim</h3>
         <p class="d">E-ticaret için stüdyoda gerçek ürün çekimi.</p>
         <div class="price">4.000 TL<small>/ adet</small></div>
-      </label>
-      <label class="item" data-name="Yapay zekâ ile ürün fotoğrafı" data-price="1.000 TL / adet">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Yapay zekâ ile ürün fotoğrafı" data-amount="1000" data-cur="TL" data-unit="adet" data-qty="1">
         <h3>Ürün fotoğrafı · yapay zekâ ile</h3>
         <p class="d">Ürün görselinden yapay zekâ ile hazırlanan e-ticaret görselleri. Toplu çekimlerde fiyatta iskonto uygulanır.</p>
         <div class="price">1.000 TL<small>/ adet</small></div>
-      </label>
-      <label class="item" data-name="Gerçek ürün video çekimi" data-price="12.000 TL / adet">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Gerçek ürün video çekimi" data-amount="12000" data-cur="TL" data-unit="adet" data-qty="1">
         <h3>Ürün video çekimi · gerçek çekim</h3>
         <p class="d">Ürünün profesyonel ekip ve ışıkla çekilen tanıtım videosu.</p>
         <div class="price">12.000 TL<small>/ adet</small></div>
-      </label>
-      <label class="item" data-name="Reels / kısa video" data-price="2.000 TL / video">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Reels / kısa video" data-amount="2000" data-cur="TL" data-unit="video" data-qty="1">
         <h3>Reels / kısa video</h3>
         <p class="d">Senaryo, kurgu, müzik ve altyazı dahil dikey kısa video.</p>
         <div class="price">2.000 TL<small>/ video</small></div>
-      </label>
-      <label class="item" data-name="Tanıtım filmi" data-price="1.000 $">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Tanıtım filmi" data-amount="1000" data-cur="$" data-unit="film" data-qty="1">
         <h3>Tanıtım filmi</h3>
         <p class="d">Marka veya şirket tanıtım filmi.</p>
         <div class="price">1.000 $<small>/ film</small></div>
-      </label>
-      <label class="item" data-name="Meta reklam yönetimi" data-price="20.000 TL / ay">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Meta reklam yönetimi" data-amount="20000" data-cur="TL" data-unit="ay">
         <h3>Meta reklam yönetimi</h3>
         <p class="d">Instagram ve Facebook reklam kurulumu, takibi ve optimizasyonu. Reklam bütçesi ayrıdır.</p>
         <div class="price">20.000 TL<small>/ ay'dan başlar</small></div>
-      </label>
-      <label class="item wide" data-name="Sosyal medya yönetimi (Meta reklam yönetimi dahil)" data-price="70.000 TL / ay (en az 3 ay)">
-        <input type="checkbox"><span class="chk">✓</span>
+        <div class="act"><button class="add" type="button">Sepete ekle</button></div>
+      </div>
+      <div class="item wide" data-name="Sosyal medya yönetimi (Meta reklam yönetimi dahil)" data-amount="70000" data-cur="TL" data-unit="ay">
         <span class="badge">Aylık paket · Meta reklam yönetimi dahil</span>
         <h3>Sosyal medya yönetimi</h3>
         <div class="price">70.000 TL<small>/ ay · en az 3 ay</small></div>
@@ -161,13 +163,14 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
           <div><b>Planlama:</b> aylık içerik takvimi ve içerik sütunları</div>
           <div><b>Gönderiler:</b> 12 görsel gönderi, grafik tasarım, metin ve hashtag dahil</div>
           <div><b>Reels:</b> 4 Reels, senaryo ve kurgu dahil</div>
-          <div><b>Story:</b> her gün 10 story</div>
+          <div><b>Story:</b> her gün 5 story</div>
           <div><b>Çekim:</b> ayda 1 çekim. Çekim gerekmeyen ayda aylık bedelden 5.000 TL düşülür.</div>
           <div><b>Meta reklam yönetimi:</b> 20.000 TL değerinde, pakete dahil (reklam bütçesi hariç)</div>
           <div><b>Yönetim:</b> paylaşım zamanlaması, yorum ve mesaj takibi</div>
           <div><b>Raporlama:</b> aylık performans raporu ve sonraki ay önerileri</div>
         </div>
-      </label>
+        <div class="act"><button class="add" type="button">Sepete ekle</button></div>
+      </div>
     </div>
   </section>
 
@@ -191,7 +194,7 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
 
 <div class="bar">
   <div class="wrap">
-    <div class="s" id="status">Henüz kalem seçilmedi.</div>
+    <div class="s" id="status">Sepetiniz boş.</div>
     <a class="btn" id="talep" href="#">WhatsApp'tan teklifi talep et</a>
   </div>
 </div>
@@ -202,20 +205,44 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
   var items=[].slice.call(document.querySelectorAll(".item"));
   var status=document.getElementById("status");
   var btn=document.getElementById("talep");
-  function build(){
-    var sel=items.filter(function(i){return i.querySelector("input").checked});
-    items.forEach(function(i){i.classList.toggle("sel",i.querySelector("input").checked)});
-    status.innerHTML=sel.length?"<b>"+sel.length+"</b> kalem seçildi":"Henüz kalem seçilmedi.";
+  var st=items.map(function(){return {on:false,q:1}});
+  function fmt(n){return n.toLocaleString("tr-TR")}
+  function render(){
+    var tl=0,usd=0,count=0;
+    items.forEach(function(el,i){
+      var s=st[i], amt=+el.dataset.amount;
+      el.classList.toggle("sel",s.on);
+      var add=el.querySelector(".add"), q=el.querySelector(".qty");
+      add.textContent=s.on?"Sepetten çıkar":"Sepete ekle";
+      if(q){q.hidden=!s.on;q.querySelector("span").textContent=s.q}
+      if(s.on){count++; if(el.dataset.cur==="$")usd+=amt*s.q; else tl+=amt*s.q;}
+    });
+    var parts=[];
+    if(tl)parts.push(fmt(tl)+" TL");
+    if(usd)parts.push(fmt(usd)+" $");
+    status.innerHTML=count?"<b>"+count+"</b> kalem · KDV hariç<span class='t'>"+parts.join(" + ")+"</span>":"Sepetiniz boş.";
     var t="Merhaba Bilal Bey, Niobe Group adına fiyat teklifinizi inceledim.";
-    if(sel.length){
-      t+="\n\nTalep etmek istediğimiz işler:\n"+sel.map(function(i){return "• "+i.dataset.name+" – "+i.dataset.price}).join("\n");
+    if(count){
+      t+="\n\nTalep etmek istediğimiz işler:\n";
+      items.forEach(function(el,i){
+        var s=st[i]; if(!s.on)return;
+        var amt=+el.dataset.amount, cur=el.dataset.cur, line=amt*s.q;
+        var one=fmt(amt)+" "+cur+" / "+el.dataset.unit;
+        t+="• "+(s.q>1?s.q+" × ":"")+el.dataset.name+" – "+(s.q>1?one+" = "+fmt(line)+" "+cur:one)+"\n";
+      });
+      t+="\nTahmini toplam (KDV hariç): "+parts.join(" + ");
     }else{
       t+=" Detaylar için görüşmek isteriz.";
     }
     btn.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
   }
-  items.forEach(function(i){i.querySelector("input").addEventListener("change",build)});
-  build();
+  items.forEach(function(el,i){
+    el.querySelector(".add").addEventListener("click",function(){st[i].on=!st[i].on;if(!st[i].on)st[i].q=1;render()});
+    var m=el.querySelector(".m"),p=el.querySelector(".p");
+    if(m)m.addEventListener("click",function(){if(st[i].q>1){st[i].q--;render()}});
+    if(p)p.addEventListener("click",function(){if(st[i].q<99){st[i].q++;render()}});
+  });
+  render();
 })();
 </script>
 </body>
