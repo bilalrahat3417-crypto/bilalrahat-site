@@ -33,6 +33,7 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,40px);lette
 .samples img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .samples figure:hover img{transform:scale(1.05)}
 .more{display:inline-flex;margin-top:18px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(214,161,171,.4)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}.card h3{font-family:var(--serif);font-size:20px;line-height:1.2}.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px;display:grid;gap:6px}.card .d{color:var(--mute);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
 .item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 18px 50px -24px rgba(214,161,171,.45)}
@@ -224,6 +225,35 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
         <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
       </div>
     </div>
+  </section>
+
+  <section>
+    <span class="tag">Yapay zekâ ve otomasyon</span>
+    <h2>Kurumunuza özel yapay zekâ eğitimi ve otomasyon</h2>
+    <p class="sub">Ekibinizin yapay zekâyı kendi işinde nasıl kullanabileceğini öğrenmesi için kuruma özel eğitimler ve kurulum hizmetleri veriyoruz. Fiyat ve kapsam, ihtiyacınıza göre ayrı bir görüşmede netleşir. Ayrıntıları aşağıdaki sayfadan inceleyebilirsiniz.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Kuruma özel eğitim</h3>
+        <p class="d">Ekibinizin gerçek iş süreçleri üzerinden, uygulamalı anlatılan eğitimler.</p>
+        <ul>
+          <li>Ekip atölyeleri: pazarlama, satış, müşteri ilişkileri, yönetim</li>
+          <li>Yönetici ve lider oturumları: yapay zekâ ile karar ve planlama</li>
+          <li>Konu bazlı atölyeler: içerik üretimi, raporlama, yazışma ve metin</li>
+          <li>Claude ve ChatGPT'yi işte güvenle kullanma kuralları</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Otomasyon ve kurulum</h3>
+        <p class="d">Tekrarlayan işleri azaltan, kurumunuza göre kurulan sistemler.</p>
+        <ul>
+          <li>WhatsApp yapay zekâ asistanı ve müşteri mesajlarına hızlı yanıt</li>
+          <li>Sosyal medya ve içerik süreçlerinde otomasyon</li>
+          <li>Kurum içi bilgi asistanı: dokümanlarınızdan soru yanıtlayan sistem</li>
+          <li>Süreç otomasyonu, raporlama ve kullanım kuralları</li>
+        </ul>
+      </div>
+    </div>
+    <a class="more" href="/tr/yapay-zeka/" target="_blank" rel="noopener">Yapay zekâ eğitimi ve otomasyon sayfasını incele →</a>
   </section>
 
   <section>
