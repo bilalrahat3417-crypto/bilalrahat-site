@@ -46,6 +46,8 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,40px);lette
 .scope div{font-size:14px;color:#c9cad0;padding-left:18px;position:relative}
 .scope div:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .scope b{color:var(--ink);font-weight:600}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px -8px 6px}
+.media video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;display:block}
 .act{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
 .add{border:0;cursor:pointer;font:600 15px var(--sans);color:#fff;padding:12px 22px;border-radius:99px;background:var(--metal);box-shadow:0 0 0 1px rgba(214,161,171,.35) inset,0 10px 30px -14px rgba(122,42,58,.9)}
 .item.sel .add{background:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;color:var(--mute)}
@@ -170,6 +172,47 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
           <div><b>Raporlama:</b> aylık performans raporu ve sonraki ay önerileri</div>
         </div>
         <div class="act"><button class="add" type="button">Sepete ekle</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Sinematik ve yaratıcı işler</span>
+    <h2>Gerçeğe yakın sinematik filmler, 360° mekan ve animasyon</h2>
+    <p class="sub">Örnek videoları oynatarak inceleyebilirsiniz. Bu işlerde süre ve kapsam projeye göre netleşir, aşağıdaki fiyatlar başlangıç fiyatıdır.</p>
+    <div class="grid">
+      <div class="item" data-name="Sinematik film (gerçeğe yakın 3D ve yapay zekâ, 30 sn'ye kadar)" data-amount="60000" data-cur="TL" data-unit="film" data-qty="1">
+        <div class="media">
+          <video controls preload="none" playsinline poster="/assets/video/yapay-zeka-film/the-rope.jpg"><source src="/assets/video/yapay-zeka-film/the-rope.mp4" type="video/mp4"></video>
+          <video controls preload="none" playsinline poster="/assets/video/work/nissan-urfa.jpg"><source src="/assets/video/work/nissan-urfa.mp4" type="video/mp4"></video>
+        </div>
+        <span class="badge">Sinematik</span>
+        <h3>Sinematik film</h3>
+        <p class="d">Gerçeğe çok yakın 3D modelleme ve yapay zekâ ile hazırlanan, sinema kalitesinde kısa film veya yol filmi. Örnekler: THE ROPE, Nissan Şanlıurfa Yol Filmi. 30 saniyeye kadar.</p>
+        <div class="price">60.000 TL<small>/ film'den başlar</small></div>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="360° mekan ve emlak videosu" data-amount="20000" data-cur="TL" data-unit="video" data-qty="1">
+        <div class="media">
+          <video controls preload="none" playsinline poster="/assets/video/yapay-zeka-film/basyapit-film-1.jpg"><source src="/assets/video/yapay-zeka-film/basyapit-film-1.mp4" type="video/mp4"></video>
+          <video controls preload="none" playsinline poster="/assets/video/work/menu-360.jpg"><source src="/assets/video/work/menu-360.mp4" type="video/mp4"></video>
+        </div>
+        <span class="badge">Mekan · Emlak</span>
+        <h3>360° mekan ve emlak videosu</h3>
+        <p class="d">Projenizi inşaat tamamlanmadan pazarlayabileceğiniz 360° ve sinematik mekan videoları. Örnekler: gayrimenkul projesi filmi, 360° mekan sunumu.</p>
+        <div class="price">20.000 TL<small>/ video'dan başlar</small></div>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
+      </div>
+      <div class="item" data-name="Çizgi film tarzı animasyon (30 sn)" data-amount="40000" data-cur="TL" data-unit="30 sn" data-qty="1">
+        <div class="media">
+          <video controls preload="none" playsinline poster="/assets/video/work/akif-intro.jpg"><source src="/assets/video/work/akif-intro.mp4" type="video/mp4"></video>
+          <video controls preload="none" playsinline poster="/assets/video/work/akif-blockout.jpg"><source src="/assets/video/work/akif-blockout.mp4" type="video/mp4"></video>
+        </div>
+        <span class="badge">Animasyon</span>
+        <h3>Çizgi film tarzı animasyon</h3>
+        <p class="d">Karakterli, çizgi film tarzı marka ve hikâye animasyonları. Örnek: Akif'in Haritası animasyon dizisi. 30 saniyelik içerik için.</p>
+        <div class="price">40.000 TL<small>/ 30 sn'den başlar</small></div>
+        <div class="act"><button class="add" type="button">Sepete ekle</button><div class="qty" hidden><button class="m" type="button">−</button><span>1</span><button class="p" type="button">+</button></div></div>
       </div>
     </div>
   </section>
