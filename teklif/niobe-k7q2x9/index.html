@@ -47,6 +47,16 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,40px);lette
 .scope div{font-size:14px;color:#c9cad0;padding-left:18px;position:relative}
 .scope div:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .scope b{color:var(--ink);font-weight:600}
+.grid.wide{grid-template-columns:1fr}
+.grid.wide .media{margin:0 0 6px;gap:12px}
+.grid.wide .media video{aspect-ratio:16/9;object-fit:contain;border-radius:16px}
+.vwrap{position:relative}
+.zoom{position:absolute;top:10px;right:10px;z-index:2;background:rgba(9,10,10,.72);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.zoom:hover{border-color:var(--accent);color:var(--accent)}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:3vmin}
+.lb video{max-width:100%;max-height:100%;border-radius:12px;background:#000}
+.lb .x{position:absolute;top:16px;right:20px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+@media(max-width:640px){.grid.wide .media{grid-template-columns:1fr}}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px -8px 6px}
 .media video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;display:block}
 .act{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
@@ -190,7 +200,7 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
     <span class="tag">Sinematik ve yaratıcı işler</span>
     <h2>Gerçeğe yakın sinematik filmler, 360° mekan ve animasyon</h2>
     <p class="sub">Örnek videoları oynatarak inceleyebilirsiniz. Bu işlerde süre ve kapsam projeye göre netleşir, aşağıdaki fiyatlar başlangıç fiyatıdır.</p>
-    <div class="grid">
+    <div class="grid wide">
       <div class="item" data-name="Sinematik film (gerçeğe yakın 3D ve yapay zekâ, 30 sn'ye kadar)" data-amount="60000" data-cur="TL" data-unit="film" data-qty="1">
         <div class="media">
           <video controls preload="none" playsinline poster="/assets/video/yapay-zeka-film/the-rope.jpg"><source src="/assets/video/yapay-zeka-film/the-rope.mp4" type="video/mp4"></video>
@@ -325,6 +335,29 @@ footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--line);color:var
     if(p)p.addEventListener("click",function(){if(st[i].q<99){st[i].q++;render()}});
   });
   render();
+})();
+</script>
+<script>
+(function(){
+  try{
+    document.querySelectorAll('.media video').forEach(function(v){
+      var w=document.createElement('div');w.className='vwrap';
+      v.parentNode.insertBefore(w,v);w.appendChild(v);
+      var b=document.createElement('button');b.type='button';b.className='zoom';b.textContent='⤢ Büyüt';
+      b.addEventListener('click',function(e){
+        e.stopPropagation();v.pause();
+        var src=v.querySelector('source').getAttribute('src');
+        var o=document.createElement('div');o.className='lb';
+        o.innerHTML='<button class="x" type="button" aria-label="Kapat">✕</button><video controls autoplay playsinline></video>';
+        var lv=o.querySelector('video');lv.src=src;lv.poster=v.getAttribute('poster')||'';
+        function close(){lv.pause();o.remove();document.removeEventListener('keydown',k)}
+        function k(ev){if(ev.key==='Escape')close()}
+        o.addEventListener('click',function(ev){if(ev.target===o||ev.target.className==='x')close()});
+        document.addEventListener('keydown',k);document.body.appendChild(o);
+      });
+      w.appendChild(b);
+    });
+  }catch(e){}
 })();
 </script>
 </body>
