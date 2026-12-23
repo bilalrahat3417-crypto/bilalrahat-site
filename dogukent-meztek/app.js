@@ -204,4 +204,31 @@ const fromHash = () => { const m = location.hash.match(/^#daire-(10|[1-9])-(sol|
 const ro = new ResizeObserver(() => layout(true)); ro.observe(stage);
 if (!fromHash()) { sync(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) kur(); }
 addEventListener('hashchange', fromHash);
+/* ---- kaydırarak tur: 360 dönüş, 5. kat, daire planı, salon, balkon ---- */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const el = $('tur'), cv = $('tr0'), g = cv.getContext('2d'), li = [...el.querySelectorAll('li')];
+  const BAS = [0, .42, .58, .74, .88, 1.001], YUM = .045, IM = {}, al = s => { if (!IM[s]) { const im = IM[s] = new Image(); im.onload = () => { im.ok = 1; kirli = true; }; im.src = 'img/' + s; } return IM[s]; };
+  let hedef = 0, p = 0, sahne = 0, kirli = true, calis = false, dolu = false, dt = 0, kare = -1;
+  const yumus = x => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x), ara = (a, b, t) => a + (b - a) * t;
+  const olc = () => { const d = Math.min(devicePixelRatio || 1, 1.5), b = cv.getBoundingClientRect(); cv.width = b.width * d; cv.height = b.height * d; kirli = true; };
+  const bas = (im, cx, cy, z, al2) => {   // cx,cy: görselde ortalanacak nokta; z: yakınlaşma
+    if (!im || !im.width) return; const W = cv.width, H0 = cv.height, m = innerWidth <= 680, H = m ? H0 * .66 : H0, k = Math.max(W / im.width, H / im.height) * z, w = im.width * k, h = im.height * k;
+    const x = Math.min(0, Math.max(W - w, W / 2 - cx * w)), y = Math.min(0, Math.max(H - h, H / 2 - cy * h)); g.globalAlpha = al2; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.drawImage(im, x, y, w, h); g.restore(); g.globalAlpha = 1;
+  };
+  const dik = () => innerWidth <= 680;
+  const S0 = [
+    (q, a) => { const i = nearest(((3 + Math.round(q * 36)) % NF + NF) % NF, 1), net = IM[`h${p2(i)}.webp`]; kare = i; bas(net && net.ok ? net : TF[i], dik() ? .5 : .46, .5, 1, a); },
+    (q, a) => bas(al('k05.webp'), .5, ara(.5, .42, q), ara(1, 1.22, q), a),
+    (q, a) => bas(al('f_sol.webp'), ara(.5, dik() ? .5 : .44, q), ara(.5, .56, q), ara(1.05, dik() ? 1.25 : 1.55, q), a),
+    (q, a) => bas(al('salon1.jpg'), .5, .5, ara(1.02, 1.2, q), a),
+    (q, a) => bas(al('balkon.jpg'), .5, .5, ara(1.2, 1.02, q), a)];
+  const ciz2 = () => { g.fillStyle = '#1b2128'; g.fillRect(0, 0, cv.width, cv.height); let n = 0; while (p >= BAS[n + 1]) n++;
+    const q = i => (p - BAS[i]) / (BAS[i + 1] - BAS[i]); S0[n](q(n), 1); const son = BAS[n + 1] - p; if (n < 4 && son < YUM) S0[n + 1](Math.max(0, q(n + 1)), yumus(1 - son / YUM));
+    const yz = n < 4 && son < YUM / 2 ? n + 1 : n; if (yz != sahne) { sahne = yz; li.forEach((x, i) => x.classList.toggle('on', i == yz)); ses('vus'); }
+    $('cz').style.transform = `scaleX(${p})`; };
+  const don = () => { if (!calis) return; const f = hedef - p; if (Math.abs(f) > .0004) { p += f * .14; kirli = true; clearTimeout(dt); dt = setTimeout(() => { if (sahne == 0 && kare >= 0) al(`h${p2(kare)}.webp`); }, 160); } if (kirli) { kirli = false; ciz2(); } requestAnimationFrame(don); };
+  const kay = () => { const b = el.getBoundingClientRect(); hedef = Math.min(1, Math.max(0, -b.top / (b.height - innerHeight))); };
+  addEventListener('scroll', kay, { passive: true }); new ResizeObserver(() => { olc(); kay(); }).observe(cv);
+  new IntersectionObserver(e => { const v = e[e.length - 1].isIntersecting; if (v && !dolu) { dolu = true; ['k05.webp', 'f_sol.webp', 'salon1.jpg', 'balkon.jpg'].forEach(al); } if (v && !calis) { calis = true; kay(); p = hedef; kirli = true; don(); } else if (!v) calis = false; }, { rootMargin: '60% 0px' }).observe(el);
+}
 }
