@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Doğukent Meztek · Gerçek 3D</title><meta name="robots" content="noindex">
+<meta name="description" content="Doğukent Meztek: 10 katlı, 20 daireli projeyi 3D gezin. Katları açın, daireye girin, akşamı izleyin."><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12161c"><link rel="icon" href="/assets/logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--k:#12161c;--wood:#f0a05a}*{box-sizing:border-box}html{background:var(--k)}body{margin:0;color:#fff;font:17px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(42px,6.2vw,88px)}h2{font-size:clamp(34px,4.6vw,62px)}p{margin:0;max-width:36ch;color:#e4e8eb}
+button,.btn{font:600 15px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:11px 16px;border-radius:6px;border:1px solid #ffffff4d;background:#12161ca8;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.ana{background:var(--wood);color:#1b2128;border-color:transparent}:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+#sahne{position:relative;height:1100vh}.yap{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#uc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.yap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#12161c99,transparent 16%,transparent 62%,#12161cb8)}
+.ust{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:8px;align-items:center;padding:14px max(16px,3vw)}.ust b{font:700 19px "Red Hat Display",sans-serif;margin-right:auto}
+.bol{position:absolute;z-index:2;left:max(16px,5vw);bottom:15vh;display:grid;gap:14px;justify-items:start;max-width:min(560px,calc(100% - 32px));opacity:0;visibility:hidden;translate:0 22px;transition:opacity .5s,translate .6s cubic-bezier(.2,.7,.2,1),visibility .5s;pointer-events:none;text-shadow:0 1px 18px #12161c99}.bol.on{opacity:1;visibility:visible;translate:0 0}.bol a,.bol button{pointer-events:auto;text-shadow:none}.bol.sag{left:auto;right:max(16px,5vw)}.row{display:flex;flex-wrap:wrap;gap:8px}
+#katlar{position:absolute;z-index:3;right:max(12px,2.4vw);top:50%;translate:0 -50%;display:grid;gap:4px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}[data-kat="1"] #katlar{opacity:1;visibility:visible}#katlar button{min-height:0;height:clamp(34px,6vh,44px);width:46px;padding:0}#katlar [aria-pressed=true]{background:var(--wood);color:#1b2128;border-color:transparent}
+.gece{position:absolute;z-index:3;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap}.gece input{width:min(190px,34vw);accent-color:var(--wood);height:28px}
+#et{position:absolute;z-index:3;left:0;top:0;background:#12161ce6;padding:7px 12px;border-radius:6px;font-weight:600;font-size:15px;pointer-events:none;white-space:nowrap}.cz{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:100%;background:var(--wood);transform-origin:0 0;transform:scaleX(0)}
+.yuk{position:fixed;z-index:9;inset:0;background:var(--k);display:grid;place-content:center;gap:16px;justify-items:center;transition:opacity .7s,visibility .7s}.hazir .yuk{opacity:0;visibility:hidden}.yuk i{display:block;width:220px;height:3px;background:#ffffff26}.yuk i span{display:block;height:100%;background:var(--wood);transform-origin:0 0;transform:scaleX(0);transition:transform .3s}
+@media(max-width:760px){.bol,.bol.sag{left:16px;right:auto;bottom:88px}.ust b{font-size:16px}.ust .btn,.ust button{padding:10px 12px;font-size:14px}[data-kat="1"] .bol{max-width:calc(100% - 90px)}p{font-size:16px}}
+@media(max-height:480px){#katlar{grid-template-columns:1fr 1fr;top:58%}#katlar button{height:36px}.bol{bottom:64px}h2{font-size:28px}}
+</style></head><body data-bas="1">
+<section id="sahne" aria-label="Doğukent Meztek 3D gezinti"><div class="yap"><canvas id="uc" aria-label="Binanın 3D modeli. Sürükleyerek döndürün, daireye tıklayarak katı açın."></canvas>
+<div class="ust"><b>Doğukent Meztek</b><button id="ses" aria-pressed="true">Ses açık</button><a class="btn" href="../#iletisim">Bilgi al</a></div>
+<div class="bol" data-a="0,.045"><h1>Doğukent Meztek</h1><p>10 kat, 20 daire. Binayı sürükleyip döndürün, bir daireye tıklayın ya da kaydırıp gezin.</p><div class="row"><button id="kur">Yeniden kur</button></div></div>
+<div class="bol" data-a=".075,.225"><h2>Dört cephesi de elinizin altında</h2><p>Kamera binanın çevresinde tam tur atar.</p></div>
+<div class="bol" data-a=".285,.405"><h2>10 kat, 20 daire</h2><p>Her katta iki daire. Birine tıklayın, katı açılsın.</p></div>
+<div class="bol" data-a=".465,.62"><h2><span class="kn">5</span>. kat açıldı</h2><p>3+1, brüt 177&nbsp;m². Salon 28, mutfak 20&nbsp;m². Başka katı sağdan seçin.</p></div>
+<div class="bol" data-a=".66,.785"><h2>Şimdi salondasınız</h2><p>28&nbsp;m² salon.</p></div>
+<div class="bol sag" data-a=".90,1.01"><h2>Dairenizi seçin</h2><p>Hangi kat, hangi cephe? Planları karşılaştırın, bize yazın.</p><div class="row"><a class="btn ana" href="../#daireler">Daireleri gör</a><a class="btn" href="../#iletisim">Bilgi al</a></div></div>
+<div id="katlar" role="group" aria-label="Kat seçin"></div><div id="et" hidden></div><label class="gece"><span>Gün batımı</span><input id="gec" type="range" min="0" max="100" value="16" aria-label="Gün batımından geceye"><span>Gece</span></label><div class="cz" id="cz"></div></div></section>
+<div class="yuk" id="yd"><div id="yaz">Bina hazırlanıyor</div><i><span id="yb"></span></i></div>
+<script type="module" src="meztek3d.min.js"></script></body></html>
