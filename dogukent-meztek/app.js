@@ -52,12 +52,37 @@ const pinEl = {}; for (const y of ['sol', 'sag']) { const b = document.createEle
 const have = [], TF = []; let fr = 0, hover = null;
 const p2 = i => String(i).padStart(2, '0'), tsrc = i => `img/t${p2(i)}.webp`;
 const tc = $('tc'), gt = tc.getContext('2d'), gb = $('bg').getContext('2d'), hi = $('hi'), vt = $('vt'), vk = $('vk');
-function drawT() { const f = TF[fr]; if (f && have[fr]) { gt.drawImage(f, 0, 0, tc.width, tc.height); const w = f.width, h = f.height, e = w * .05;
+function drawT() { const f = TF[fr]; if (f && have[fr] && !insa) { gt.drawImage(f, 0, 0, tc.width, tc.height); arka(f); } }
+function arka(f) { { const w = f.width, h = f.height, e = w * .05;
     if (stage.clientHeight * 1.4 >= stage.clientWidth) { gb.drawImage(f, 0, 0, w, h * .03, 0, 0, 32, 8); gb.fillStyle = '#1b2128'; gb.fillRect(0, 8, 32, 8); }   // dik ekran: üstte gökyüzü, altta koyu zemin
     else { gb.drawImage(f, 0, 0, e, h, 0, 0, 16, 16); gb.drawImage(f, w - e, 0, e, h, 16, 0, 16, 16); } } }
 function loadT(i) { const im = new Image(); im.decoding = 'async'; im.onload = () => { have[i] = 1; if (i == fr) { drawT(); $('load').hidden = true; } }; im.src = tsrc(i); TF[i] = im; }
 loadT(0); for (let i = 2; i < NF; i += 2) loadT(i); setTimeout(() => { for (let i = 1; i < NF; i += 2) loadT(i); }, 1500);
 const nearest = (i, dir) => { for (let n = 0; n < NF; n++) { const j = ((i + dir * n) % NF + NF) % NF; if (have[j]) return j; } return fr; };
+/* ---- sesler: dosya yok, tarayıcıda üretilir; ilk dokunuştan sonra başlar ---- */
+let ac = null, sesAcik = true; try { sesAcik = localStorage.getItem('mz-ses') != '0'; } catch { }
+const SES = {
+  hover: (c, t, o) => ton(c, t, o, 1500, 1100, .035, .05), tik: (c, t, o) => { ton(c, t, o, 900, 320, .06, .16); gur(c, t, o, 3200, 3200, .02, .10); },
+  pop: (c, t, o) => ton(c, t, o, 420, 760, .08, .09), vus: (c, t, o) => gur(c, t, o, 300, 1700, .42, .12), tok: (c, t, o) => { ton(c, t, o, 120, 48, .16, .34); gur(c, t, o, 900, 300, .05, .10); }
+};
+function ton(c, t, o, f0, f1, d, g) { const s = c.createOscillator(), a = c.createGain(); s.type = 'sine'; s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f1, t + d); a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(a).connect(o); s.start(t); s.stop(t + d); }
+let gb0 = null; function gur(c, t, o, f0, f1, d, g) { if (!gb0) { gb0 = c.createBuffer(1, c.sampleRate, c.sampleRate); const x = gb0.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(), q = c.createBiquadFilter(), a = c.createGain(); s.buffer = gb0; q.type = 'bandpass'; q.Q.value = .8; q.frequency.setValueAtTime(f0, t); q.frequency.exponentialRampToValueAtTime(f1, t + d); a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + d * .35); a.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(q).connect(a).connect(o); s.start(t, Math.random() * .4, d + .02); }
+const ses = n => { if (sesAcik && ac && ac.state == 'running') SES[n](ac, ac.currentTime, ac.destination); };
+addEventListener('pointerdown', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state != 'running') ac.resume(); } catch { } }, { capture: true });
+const sesYaz = () => { $('ses').textContent = sesAcik ? 'Ses açık' : 'Ses kapalı'; $('ses').setAttribute('aria-pressed', sesAcik); };
+$('ses').onclick = () => { sesAcik = !sesAcik; try { localStorage.setItem('mz-ses', sesAcik ? '1' : '0'); } catch { } sesYaz(); ses('tik'); }; sesYaz();
+/* ---- açılış: kamera dönerken katlar üst üste oturur (img/g00-g35) ---- */
+const INSA_VAR = false;   // img/g00-g35 eklenince true
+const GF = []; let insa = 0; $('kur').hidden = !INSA_VAR;
+const ciz = f => { gt.drawImage(f, 0, 0, tc.width, tc.height); arka(f); };
+async function kur() {
+  if (!INSA_VAR || insa || S.mode != 'bina') return; const no = insa = Date.now(); clearTimeout(hiT); hi.style.opacity = 0; hover = null; draw(); stage.classList.add('insa');
+  const hazir = Promise.all(Array.from({ length: 36 }, (_, i) => GF[i] || new Promise((ok, no) => { const im = new Image(); im.onload = () => { GF[i] = im; ok(im); }; im.onerror = no; im.src = `img/g${p2(i)}.webp`; })));
+  let kareler = null; try { kareler = await Promise.race([hazir, new Promise(r => setTimeout(() => r(null), GF.length ? 9000 : 5000))]); } catch { }
+  if (kareler && insa == no && S.mode == 'bina') { $('load').hidden = true; let i = 0, son = 0; await new Promise(bitti => { const ad = t => { if (insa != no || S.mode != 'bina') return bitti(); if (t - son >= 82) { son = t; if (i > 35) return bitti(); ciz(kareler[i]); if (i && i % 3 == 0) ses(i < 33 ? 'tok' : 'vus'); i++; } requestAnimationFrame(ad); }; requestAnimationFrame(ad); }); }
+  if (insa == no) dur();
+}
+function dur() { if (!insa) return; insa = 0; stage.classList.remove('insa'); if (S.mode == 'bina') { fr = 0; cur.cam = camT(0); drawT(); sharp(); draw(); } }
 let hiT = 0;
 function sharp() {   // durunca net kare
   clearTimeout(hiT); hi.style.transition = 'none'; hi.style.opacity = 0;
@@ -134,17 +159,20 @@ function sync(why) {
 const pick = (k, y) => { S.mode = 'kat'; S.kat = +k; if (y) { S.yon = y; S.sec = true; history.replaceState(null, '', '#daire-' + k + '-' + y); } else { S.sec = false; S.panel = false; } sync(); };
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s), k = q('[data-k]'), f = q('[data-f]'), r = q('[data-r]'), a = q('[data-a]');
+  if (e.target.closest('.stage,.floors') && (k || f || r || a)) ses(k || f ? 'vus' : 'tik');
+  if (k || f) ses('tik'); if (r) setTimeout(() => ses('pop'), 220);
   if (k) { const [n, y] = k.dataset.k.split('-'); if (k.closest('.floors')) { S.panel = false; stage.scrollIntoView(); } pick(n, y); }
   else if (f) pick(f.dataset.f);
   else if (r) { S.oda = r.dataset.r; S.aci = 0; S.panel = true; sync(); }
   else if (a) { S.aci = +a.dataset.a; sync('foto'); $('ang').children[S.aci].focus(); }
 });
 $('dur').onclick = () => { durum = !durum; $('dur').setAttribute('aria-pressed', durum); $('key').hidden = !durum; draw(); };
-$('back').onclick = () => { S.mode = 'bina'; S.sec = S.panel = false; sync(); };
+$('kur').onclick = () => { kur(); };
+$('back').onclick = () => { ses('vus'); S.mode = 'bina'; S.sec = S.panel = false; sync(); };
 $('in').onclick = () => { S.panel = true; sync(); $('px').focus(); }; $('px').onclick = () => { S.panel = false; sync(); $('in').focus(); };
 
 /* ---- çevirme, üzerine gelme, dokunma ---- */
-function turn(to, dir = 1) { fr = nearest(to, dir); drawT(); sharp(); hover = null; cur.cam = camT(fr); draw(); }
+function turn(to, dir = 1) { dur(); fr = nearest(to, dir); drawT(); sharp(); hover = null; cur.cam = camT(fr); draw(); }
 function hit(e) {
   const b = stage.getBoundingClientRect(), nx = (e.clientX - b.left - R.x) / R.w, ny = (e.clientY - b.top - R.y) / R.h, c = cur.cam;
   const d = norm([0, 1, 2].map(i => c.f[i] + c.r[i] * (nx - .5) / c.k - c.u[i] * (ny - .5) / (c.k * c.ar)));
@@ -154,7 +182,7 @@ function hit(e) {
 }
 const ui = e => e.target.closest('button,a,.panel,.card,header');
 let down = null;
-stage.addEventListener('pointerdown', e => { if (ui(e) || stage.classList.contains('mv')) return; down = { x: e.clientX, y: e.clientY, f: fr, drag: false }; });
+stage.addEventListener('pointerdown', e => { if (ui(e) || stage.classList.contains('mv')) return; dur(); down = { x: e.clientX, y: e.clientY, f: fr, drag: false }; });
 addEventListener('pointermove', e => {
   if (down) {
     const dx = e.clientX - down.x; if (!down.drag && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { down.drag = true; try { stage.setPointerCapture(e.pointerId); } catch { } }
@@ -162,9 +190,10 @@ addEventListener('pointermove', e => {
     return;
   }
   if (e.pointerType != 'mouse' || !stage.contains(e.target) || ui(e) || (S.mode == 'kat' && S.sec)) { if (hover) { hover = null; draw(); } return; }
-  const h = hit(e); if (String(h) != String(hover)) { hover = h; view.style.cursor = h ? 'pointer' : ''; draw(); }
+  if (insa) return;
+  const h = hit(e); if (String(h) != String(hover)) { hover = h; if (h) ses('hover'); view.style.cursor = h ? 'pointer' : ''; draw(); }
 });
-addEventListener('pointerup', e => { const d = down; down = null; if (d && d.drag && S.mode == 'bina') sharp(); if (!d || d.drag || ui(e) || (S.mode == 'kat' && S.sec)) return; const h = hit(e); if (h) pick(h[0], h[1]); });
+addEventListener('pointerup', e => { const d = down; down = null; if (d && d.drag && S.mode == 'bina') sharp(); if (!d || d.drag || ui(e) || (S.mode == 'kat' && S.sec)) return; const h = hit(e); if (h) { ses('tik'); ses('vus'); pick(h[0], h[1]); } });
 addEventListener('pointercancel', () => { down = null; });
 view.addEventListener('keydown', e => { const a = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!a || S.mode != 'bina') return; e.preventDefault(); turn(((fr + a) % NF + NF) % NF, a); });
 $('tl').onclick = () => turn(((fr - 1) % NF + NF) % NF, -1); $('tr').onclick = () => turn((fr + 1) % NF);
@@ -173,6 +202,6 @@ $('rng').oninput = e => $('cmp').style.setProperty('--p', e.target.value + '%');
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Kopyalandı'; } catch { $('copy').textContent = 'Metni seçip kopyalayın'; } setTimeout(() => { $('copy').textContent = 'Mesajı kopyala'; }, 2500); };
 const fromHash = () => { const m = location.hash.match(/^#daire-(10|[1-9])-(sol|sag)$/); if (m) pick(m[1], m[2]); return m; };
 const ro = new ResizeObserver(() => layout(true)); ro.observe(stage);
-if (!fromHash()) sync();
+if (!fromHash()) { sync(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) kur(); }
 addEventListener('hashchange', fromHash);
 }
