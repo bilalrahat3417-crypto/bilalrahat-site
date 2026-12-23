@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Doğukent Meztek · 3D daire seçici</title>
+<meta name="description" content="Meztek İnşaat'ın Şanlıurfa'daki 10 katlı, 20 daireli projesi. Binayı 360 derece çevirin, katını ve dairesini seçip odaları gezin.">
+<link rel="canonical" href="https://bilalrahat.com.tr/dogukent-meztek/">
+<meta property="og:title" content="Doğukent Meztek · 3D daire seçici"><meta property="og:description" content="Meztek İnşaat'ın Şanlıurfa'daki 10 katlı, 20 daireli projesi. Binayı 360 derece çevirin, katını ve dairesini seçip odaları gezin.">
+<meta property="og:image" content="https://bilalrahat.com.tr/dogukent-meztek/img/og.jpg"><meta property="og:url" content="https://bilalrahat.com.tr/dogukent-meztek/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo-icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171c22);--ink:light-dark(#1b2128,#eef0f1);--soft:light-dark(#59636d,#a9b2ba);--line:light-dark(#d9dcde,#38414a);--dusk:#2f3b48;--wood:#f0a05a;--btn:light-dark(#8f4a14,#f0a05a);--btnk:light-dark(#fff,#1b2128);--floor:light-dark(#f3ece3,#2a3139);--wall:light-dark(#262d35,#dfe3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:26px}p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(44px,6vw,84px) max(16px,calc((100vw - 1240px)/2),4vw)}
+button,.btn{font:600 16px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:11px 18px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--btn);color:var(--btnk);border-color:transparent}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--wood);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px}.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.stage{position:relative;height:clamp(560px,94vh,940px);overflow:hidden;color:#fff;background:#1b2128;touch-action:pan-y;user-select:none;-webkit-user-select:none;--btn:#f0a05a;--btnk:#1b2128;--line:#ffffff66;--soft:#d5dbe0}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b2128b0,transparent 15%,transparent 56%,#1b2128e6);pointer-events:none;z-index:1}
+.view{position:absolute;inset:0;cursor:grab;outline-offset:-4px}.view:active{cursor:grabbing}.kat .view{cursor:default}
+#vt,#vk{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .5s}.noan #vt,.noan #vk{transition:none}
+#vt>*,#vk>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none}#vk>img,#hi{transition:opacity .45s}
+#vk::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px 36px #1b2128;pointer-events:none}
+#vt.lb::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b2128,transparent 8%,transparent 92%,#1b2128);pointer-events:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .25s}
+.mv #lbl,.mv #pins,.mv #ov{opacity:0}#lbl,#pins{transition:opacity .25s}
+.stage>*:not(.view){z-index:2}
+.stage header{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:14px max(16px,4vw)}
+header b{font:700 21px "Red Hat Display",sans-serif}header nav{display:flex;gap:18px}header a{color:#fff;text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline}
+.intro,.card{position:absolute;left:max(16px,4vw);bottom:28px;width:min(400px,calc(100% - 96px));display:grid;gap:12px}.intro{width:min(345px,calc(100% - 96px))}.intro h1{font-size:clamp(28px,3vw,40px)}
+.intro p{color:#e6eaed;font-size:17px}.intro dl,.card dl{display:flex;flex-wrap:wrap;gap:4px 30px;margin:4px 0 0}.intro dl div,.card dl div{display:grid}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:600}.intro dd{font:700 26px "Red Hat Display",sans-serif}
+.hint{font-size:15px!important;color:#ffd9b0!important}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#e6eaed}.key i{display:inline-block;width:13px;height:13px;border:1px solid #fff9;margin-right:6px;vertical-align:-2px}
+.card{background:#1b2128eb;border-radius:10px;padding:18px;width:min(430px,calc(100% - 32px - 56px))}
+.stage button,.stage .btn{background:#1b2128d9;color:#fff;border-color:#ffffff55}.stage .main{background:var(--btn);color:var(--btnk);border-color:transparent}
+.stage button[aria-pressed=true]{background:#fff;color:#1b2128;border-color:#fff}
+#back{position:absolute;top:66px;left:max(16px,4vw);border-radius:22px}
+.rail{position:absolute;right:max(10px,1.4vw);top:50%;translate:0 -50%;display:grid;gap:4px}.rail button{min-height:36px;width:46px;padding:0;border-radius:18px;font-size:15px}.rail span{font-size:13px;text-align:center}
+.turn{position:absolute;right:max(10px,1.4vw);bottom:28px;display:flex;gap:4px}.turn button{width:46px;padding:0;font-size:22px}
+#pins button,#lbl>*{position:absolute;left:0;top:0;white-space:nowrap}
+#pins button{border-radius:22px;min-height:40px;padding:6px 14px;background:#fff;color:#1b2128;border:2px solid #1b2128;box-shadow:0 2px 10px #0006}#pins i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#2f9e5b}#pins .s i{background:#1b2128}#pins .r i{background:#b8742f}
+#lbl>*{font:600 13px/1.3 "Red Hat Text",sans-serif;color:#1b2128;background:#fffffff0;padding:2px 8px;border-radius:5px;border:0;min-height:0;box-shadow:0 1px 6px #0005}
+#lbl button{cursor:pointer;padding:5px 10px;min-height:30px}#lbl button:hover,#lbl .on{background:var(--btn);color:#1b2128}
+#lbl i{font-style:normal}#lbl #tip{font-size:15px;padding:5px 11px;background:#1b2128;color:#fff;pointer-events:none}
+.panel{position:absolute;left:0;top:0;bottom:0;width:min(400px,100%);background:#1b2128f7;padding:16px;overflow-y:auto;display:grid;gap:12px;align-content:start}
+.panel img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#2f3b48}.flip{transform:scaleX(-1)}
+.ph{display:flex;gap:12px;justify-content:space-between;align-items:start}.ph h3{font-size:22px}.ph button{min-width:44px;padding:0;font-size:20px}
+.cap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline}.cap strong{font:700 26px "Red Hat Display",sans-serif}
+.panel p{color:#e6eaed}.panel .row button{font-size:15px;padding:9px 13px}
+#load{position:absolute;left:50%;top:44%;translate:-50% 0;background:#1b2128e6;padding:10px 18px;border-radius:8px}
+[hidden]{display:none!important}
+@media(max-width:680px){.stage{height:clamp(540px,86vh,760px)}header nav{display:none}.intro,.card{bottom:16px;left:16px}.intro{width:calc(100% - 84px);gap:8px}.intro p:not(.hint){font-size:16px}.intro dl{display:none}.card{padding:14px}.rail button{min-height:32px;width:44px}.turn{display:none}
+.panel{top:auto;height:58%;width:100%;border-radius:14px 14px 0 0}.panel img{aspect-ratio:16/9}#back{top:56px}#lbl>*{font-size:12px;padding:2px 6px}#lbl button{padding:4px 7px;min-height:28px}#lbl i{display:none}.card dl{gap:2px 22px}.card .row{flex-wrap:nowrap}.card .row>*{padding:10px 12px;font-size:15px;flex:1}.intro #dur{min-height:38px;padding:7px 12px;font-size:15px}}
+</style>
+<section class="stage noan" id="bina">
+<div class="view" id="view" tabindex="0" role="img" aria-label="Binanın 360 derece çevrilebilen görüntüsü. Ok tuşlarıyla çevirebilir, sağdaki kat düğmeleriyle kat seçebilirsiniz.">
+<div id="vt"><canvas id="tc" width="1280" height="640"></canvas><img id="hi" alt="" style="opacity:0" draggable="false"></div>
+<div id="vk" style="opacity:0"><img id="ia" alt="" style="opacity:0" draggable="false"><img id="ib" alt="" style="opacity:0" draggable="false"></div>
+<canvas id="ov"></canvas></div>
+<div id="lbl"><span id="tip" hidden></span></div><div id="pins"></div>
+<header><b>Doğukent Meztek</b><nav><a href="#daireler">Daireler</a><a href="#cevre">Çevre</a><a href="#iletisim">İletişim</a></nav></header>
+<div id="load">Görüntü yükleniyor…</div>
+<button id="back" hidden>‹ Tüm bina</button>
+<div class="rail" id="rail" role="group" aria-label="Kat seçin"><span>Kat</span></div>
+<div class="turn" id="turn"><button id="tl" aria-label="Sola çevir">‹</button><button id="tr" aria-label="Sağa çevir">›</button></div>
+<div class="intro" id="intro"><h1>Binayı çevirin, dairenizi seçin</h1><p>Her katta iki daire var. Hepsi 3+1 ve brüt 177 m².</p>
+<dl><div><dt>Daire</dt><dd>20</dd></div><div><dt>Kat</dt><dd>10</dd></div><div><dt>Brüt alan</dt><dd>177 m²</dd></div></dl>
+<p class="hint">Sürükleyerek çevirin. Bir daireye dokununca o katın içi açılır.</p>
+<div class="row" style="align-items:center;gap:8px 16px"><button id="dur" hidden aria-pressed="false">Satılanları göster</button><div class="key" id="key" hidden><span><i style="background:#10151b"></i>Satıldı</span><span><i style="background:#b8742f"></i>Opsiyonlu</span></div></div></div>
+<div class="card" id="card" hidden aria-live="polite"><h3 id="cn"></h3><p id="cp" class="small" style="color:#d5dbe0"></p>
+<dl id="cdl"><div id="cdw"><dt>Durum</dt><dd id="cd"></dd></div><div><dt>Tip</dt><dd>3+1, 177 m²</dd></div><div><dt>Fiyat</dt><dd>Bilgi alın</dd></div></dl>
+<div class="row" id="cb"><button class="main" id="in">Odaları gez</button><a class="btn" href="#iletisim">Bu daireyi sor</a></div></div>
+<aside class="panel" id="panel" hidden><div class="ph"><div><h3 id="pn"></h3><span class="small" id="ps" style="color:#d5dbe0"></span></div><button id="px" aria-label="Paneli kapat">×</button></div>
+<img id="photo" alt=""><div class="cap"><h3 id="rn" style="font-size:20px"></h3><strong id="ra"></strong></div><p id="rt"></p>
+<div class="row" id="ang"></div><div class="row" id="chips"></div><a class="btn main" href="#iletisim">Bu daireyi sor</a></aside>
+</section>
+
+<style>
+.list{background:light-dark(#efe5d9,#212830)}.floors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin-top:26px}
+.fl b{white-space:nowrap}.fl{display:grid;grid-template-columns:62px 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid light-dark(#cfc1af,#3b454f)}
+.fl button{justify-content:space-between;gap:8px;padding:10px 12px;font-size:15px;background:var(--bg)}.fl button span{font-weight:400;font-size:14px}.fl .s{background:none;color:var(--soft)}.fl button.on{background:var(--btn);color:var(--btnk)}
+@media(max-width:820px){.floors{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.fl{grid-template-columns:56px 1fr 1fr}.fl button{padding:10px 9px}}
+</style>
+<section class="band list" id="daireler"><h2 id="lh"></h2><p style="margin-top:8px">Bir daireye dokunun, kat kesiti açılsın. Sol ve sağ, binaya yoldan bakışa göredir. İki daire birbirinin aynasıdır.</p><div class="floors" id="floors"></div></section>
+
+<style>
+.env{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.cmp{position:relative;aspect-ratio:928/1152;overflow:hidden;border-radius:4px;--p:50%}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp img+img{clip-path:inset(0 0 0 var(--p))}
+.cmp::after{content:"";position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1px;background:#fff}.cmp span{position:absolute;bottom:58px;color:#fff;background:#1b2128cc;padding:3px 10px;border-radius:4px;font-size:14px}
+.cmp input{position:absolute;left:12px;right:12px;bottom:8px;width:calc(100% - 24px);height:44px;margin:0;z-index:2;accent-color:var(--wood)}
+.pics{display:grid;gap:clamp(16px,2.4vw,32px);align-content:space-between}figure{margin:0}figure img{width:100%;border-radius:4px}figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+@media(max-width:680px){.env{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cevre"><h2>Gündüz ahşap, gece ışık</h2><p style="margin-top:8px">Çubuğu kaydırın, aynı köşeyi günün iki saatinde görün.</p>
+<div class="env"><div class="cmp" id="cmp"><img src="img/kose.jpg" alt="Binanın gündüz görünüşü" loading="lazy"><img src="img/gece.jpg" alt="Binanın gece görünüşü" loading="lazy"><span style="left:12px">Gündüz</span><span style="right:12px">Gece</span><input type="range" id="rng" min="0" max="100" value="50" aria-label="Gündüz ve gece karşılaştırması"></div>
+<div class="pics"><figure><img src="img/kusbakisi.jpg" alt="Binanın akşam ışığında kuşbakışı görünüşü" loading="lazy" width="1264" height="848"><figcaption>Akşam ışığında bina ve bahçe. Çevre temsilidir.</figcaption></figure><figure><img src="img/bahce.jpg" alt="Bahçe yürüyüş yolu" loading="lazy" width="1264" height="848"><figcaption>Binayı saran yürüyüş yolu ve üstü kapalı otopark</figcaption></figure></div></div></section>
+
+<style>
+.ask{background:var(--dusk);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);align-items:center;--btn:#f0a05a;--btnk:#1b2128;--line:#ffffff66;--soft:#c9d1d8}
+.ask>div{display:grid;gap:14px}.msg{background:#fff;color:#1b2128;border-radius:10px;padding:20px;font-size:17px;white-space:pre-line}
+footer{background:#1b2128;color:#c9d1d8;font-size:14px;padding-block:26px!important}footer p{max-width:90ch}
+@media(max-width:680px){.ask{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ask" id="iletisim"><div><h2>Bu daireyi sorun</h2><p>Mesajınız seçtiğiniz daireyle hazır. WhatsApp'ta açın ya da kopyalayıp gönderin.</p><p class="small">WhatsApp: <a href="tel:+905306264363" style="color:inherit">0530 626 43 63</a></p></div>
+<div><div class="msg" id="msg"></div><div class="row"><a class="btn main" id="wa" href="https://wa.me/">WhatsApp'ta aç</a><button id="copy">Mesajı kopyala</button></div></div></section>
+<footer class="band"><p>Doğukent Meztek, Meztek İnşaat. Görseller tanıtım amaçlı hazırlanmıştır; malzeme, mobilya, peyzaj ve çevre uygulamada değişebilir. Bağlayıcı bilgi satış sözleşmesindedir.</p><p style="margin-top:10px">3D model ve sayfa: <a href="/tr/" style="color:#fff">Bilal Rahat · Mozaik Film</a></p></footer>
+
+<script src="app.js?v=1"></script>
+</body></html>

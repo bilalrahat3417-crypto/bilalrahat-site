@@ -1,0 +1,173 @@
+// Meztek daire seçici. Görüntüler Blender render'ıdır (render360.py); buradaki kamera tanımları o betikle aynı olmalı.
+{
+/* ---- AYARLAR: satış listesi ve telefon buradan değişir ---- */
+const TELEFON = '905306264363';
+const LISTE_VAR = false;       // Meztek satış listesini verince true yapın ve aşağıdaki iki listeyi doldurun (örn. '2-sol')
+const SATILDI = [], OPSIYON = [];
+
+const $ = i => document.getElementById(i);
+const st = k => !LISTE_VAR ? ['m', 'Bilgi alın'] : SATILDI.includes(k) ? ['s', 'Satıldı'] : OPSIYON.includes(k) ? ['r', 'Opsiyonlu'] : ['m', 'Müsait'];
+/* oda: ad, m², plan dikdörtgeni (cm: x0,x1,y0,y1), görseller, açıklama */
+const ROOMS = {
+  salon: ['Salon', '28', 6, 400, 1, 694, ['salon1', 'salon2'], 'Yola bakan geniş salon. Oturma grubu ve yemek masası aynı alanda.'],
+  mutfak: ['Mutfak', '20', 410, 756, 130, 694, ['mutfak1', 'mutfak2'], 'Yemek masası sığan mutfak. Cam kapısı doğrudan balkona açılıyor.'],
+  balkon: ['Balkon', '10,5', 768, 1182, 109, 377, ['balkon'], 'Köşe balkona hem mutfaktan hem oturma odasından çıkılıyor.'],
+  oturma: ['Oturma odası', '22,5', 766, 1161, 387, 941, ['oturma1', 'oturma2'], 'Balkona açılan, yan cepheden de ışık alan günlük oturma odası.'],
+  cocuk: ['Çocuk odası', '11', 766, 1062, 951, 1297, ['cocuk'], 'Yatak, çalışma masası ve dolap sığan oda.'],
+  yatak: ['Yatak odası', '18,5', 380, 810, 1307, 1727, ['yatak1', 'yatak2'], 'Kendi giyinme odası ve duşu olan ebeveyn odası.'],
+  banyo: ['Banyo', '5,2', 380, 627, 1089, 1297, ['banyo'], 'Cam bölmeli duş, asma klozet ve lavabo.'],
+  giy: ['Giyinme', '5', 132, 370, 1391, 1599, [], ''], dus: ['Duş', '3', 132, 370, 1609, 1727, [], ''], wc: ['WC', '', 380, 627, 966, 1080, [], ''], hol: ['Hol', '', 239, 756, 704, 916, [], '']
+};
+const S = { mode: 'bina', kat: 7, yon: 'sol', sec: false, panel: false, oda: 'salon', aci: 0 };
+const ad = () => `${S.kat}. kat, ${S.yon == 'sol' ? 'sol' : 'sağ'} daire`;
+
+/* ---- geometri: Blender koordinatları (x: yoldan bakınca sola +, y: yola doğru +, z: yukarı), metre ---- */
+const K = 1.011 / 100, GZ = .55, FH = 3.05, CH = 2.8, N = 10, NF = 36;
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+const mkcam = (p, t, lens, ar = 4 / 3) => { const f = norm(sub(t, p)), r = norm(cross(f, [0, 0, 1])), u = cross(r, f); return { p, f, r, u, k: lens / 36, ar }; };
+const proj = (c, P) => { const d = sub(P, c.p), z = dot(d, c.f); return [.5 + dot(d, c.r) / z * c.k, .5 - dot(d, c.u) / z * c.k * c.ar]; };
+const zf = k => GZ + (k - 1) * FH, sx = y => y == 'sol' ? 1 : -1;
+const camT = i => { const a = (-30 + 10 * i) * Math.PI / 180; return mkcam([74 * Math.sin(a), -8.7 + 74 * Math.cos(a), 24], [0, -8.7, 15.5], 37 * (4 / 3) / 2, 2); };   // dönüş kareleri 2:1 geniş format
+const camK = k => { const t = [0, -8.7, zf(k) + .6]; return mkcam([0, t[1] + 40 * .574, t[2] + 40 * .819], t, 35); };
+const camF = y => { const t = [5.9 * sx(y), -8.9, zf(6) + .3]; return mkcam([t[0], t[1] + 35 * .208, t[2] + 35 * .978], t, 35); };
+const FP = [[-.5, 408, -6, 702], [408, 766, 122, 702], [766, 1190, 100, 392], [766, 1170, 380, 950], [232, 1071, 702, 1306], [125, 819, 1306, 1735]];
+const rbox = (y, a, b, c, d, z0, z1, g = 0) => { const x0 = sx(y) * (a + .5) * K, x1 = sx(y) * (b + .5) * K; return [Math.min(x0, x1) - g, Math.max(x0, x1) + g, -d * K - g, -c * K + g, z0, z1]; };
+const flat = (k, y, h = FH - .08) => FP.map(r => rbox(y, ...r, zf(k), zf(k) + h, .12));
+const corners = b => [0, 1, 2, 3, 4, 5, 6, 7].map(i => [b[i & 1], b[2 + (i >> 1 & 1)], b[4 + (i >> 2)]]);
+function hull(p) { p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), h = []; for (const pass of [p, p.slice().reverse()]) { const s = h.length; for (const q of pass) { while (h.length - s >= 2 && cr(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); } return h; }
+function rayBox(o, d, b) { let t0 = 0, t1 = 1e9; for (let i = 0; i < 3; i++) { const a = (b[2 * i] - o[i]) / d[i], c = (b[2 * i + 1] - o[i]) / d[i]; t0 = Math.max(t0, Math.min(a, c)); t1 = Math.min(t1, Math.max(a, c)); } return t0 <= t1 ? t0 : null; }
+
+/* ---- sayfa parçaları ---- */
+for (let k = N; k; k--) $('rail').insertAdjacentHTML('beforeend', `<button data-f="${k}" aria-label="${k}. kat">${k}</button>`);
+let l = ''; for (let k = N; k; k--) { l += `<div class="fl"><b>${k}. kat</b>` + ['sol', 'sag'].map(y => { const s = st(k + '-' + y); return `<button data-k="${k}-${y}" class="${s[0]}">${y == 'sol' ? 'Sol' : 'Sağ'}<span>${s[1]}</span></button>`; }).join('') + '</div>'; }
+$('floors').innerHTML = l; $('lh').textContent = LISTE_VAR ? `20 dairenin ${20 - SATILDI.length - OPSIYON.length} tanesi müsait` : 'Dairenizi seçin'; $('dur').hidden = $('cdw').hidden = !LISTE_VAR;
+$('chips').innerHTML = Object.keys(ROOMS).filter(r => ROOMS[r][6].length).map(r => `<button data-r="${r}">${ROOMS[r][0]}</button>`).join('');
+const stage = $('bina'), view = $('view'), ov = $('ov'), g2 = ov.getContext('2d'), lbl = $('lbl'), pins = $('pins'), tip = $('tip');
+const roomEl = {}; for (const r in ROOMS) { const has = ROOMS[r][6].length, e = document.createElement(has ? 'button' : 'span'); e.innerHTML = ROOMS[r][0].replace(' odası', '<i>&nbsp;odası</i>') + (ROOMS[r][1] ? `<i>&nbsp;· ${ROOMS[r][1]} m²</i>` : ''); if (has) e.dataset.r = r; lbl.append(e); roomEl[r] = e; }
+const coreEl = document.createElement('span'); coreEl.textContent = 'Asansör ve merdiven'; lbl.append(coreEl);
+const pinEl = {}; for (const y of ['sol', 'sag']) { const b = document.createElement('button'); pins.append(b); pinEl[y] = b; }
+
+/* ---- görüntüler: dönüş kareleri küçük boyda tuvale çizilir, durunca o açının büyük hâli yüklenir ---- */
+const have = [], TF = []; let fr = 0, hover = null;
+const p2 = i => String(i).padStart(2, '0'), tsrc = i => `img/t${p2(i)}.webp`;
+const tc = $('tc'), gt = tc.getContext('2d'), hi = $('hi'), vt = $('vt'), vk = $('vk');
+function drawT() { const f = TF[fr]; if (f && have[fr]) gt.drawImage(f, 0, 0, tc.width, tc.height); }
+function loadT(i) { const im = new Image(); im.decoding = 'async'; im.onload = () => { have[i] = 1; if (i == fr) { drawT(); $('load').hidden = true; } }; im.src = tsrc(i); TF[i] = im; }
+loadT(0); for (let i = 2; i < NF; i += 2) loadT(i); setTimeout(() => { for (let i = 1; i < NF; i += 2) loadT(i); }, 1500);
+const nearest = (i, dir) => { for (let n = 0; n < NF; n++) { const j = ((i + dir * n) % NF + NF) % NF; if (have[j]) return j; } return fr; };
+let hiT = 0;
+function sharp() {   // durunca net kare
+  clearTimeout(hiT); hi.style.transition = 'none'; hi.style.opacity = 0;
+  hiT = setTimeout(() => { const f = fr, n = new Image(); n.onload = () => { if (f != fr || S.mode != 'bina' || down) return; hi.src = n.src; hi.style.transition = ''; hi.style.opacity = 1; }; n.src = `img/h${p2(f)}.webp`; }, 320);
+}
+const im = [$('ia'), $('ib')]; let act = 0, curSrc = '';
+function show(src) {
+  if (src == curSrc) return; curSrc = src; $('load').hidden = false; $('load').textContent = 'Görüntü yükleniyor…';
+  const n = im[1 - act]; n.onload = () => { if (curSrc != src) return; n.style.opacity = 1; im[act].style.opacity = 0; act = 1 - act; $('load').hidden = true; };
+  n.onerror = () => { $('load').textContent = 'Görüntü yüklenemedi. Sayfayı yenileyin.'; }; n.src = src;
+}
+
+/* ---- hangi durumda hangi görüntü, kamera ve odak ---- */
+let cur = null, R = { x: 0, y: 0, w: 1, h: 1 }, durum = false;
+function viewFor() {
+  const W = stage.clientWidth, H = stage.clientHeight, m = W < 680, cardH = $('card').hidden ? 150 : $('card').offsetHeight;
+  if (S.mode == 'bina') return { cam: camT(fr), box: [-12.6, 12.6, -18, 1, 0, 33.5], cap: m ? 1 : 1.25, min: m ? .7 : 1, safe: m ? [0, 60, 50, $('intro').offsetHeight + 30] : [Math.min(W * .33, 440), 44, 60, 24] };
+  if (!S.sec) return { cam: camK(S.kat), src: `img/k${String(S.kat).padStart(2, '0')}.webp`, box: [-12.7, 12.7, -17.8, .8, zf(S.kat), zf(S.kat) + 3], cap: 1.12, min: .55, safe: m ? [6, 104, 54, cardH + 20] : [40, 76, 90, 60] };
+  if (!S.panel) return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, 0, 1190, 0, 1737, zf(6), zf(6) + 2.8), cap: 1.25, min: .5, free: 1, safe: m ? [8, 104, 54, cardH + 28] : [Math.min(W * .38, 480), 44, 80, 36] };
+  const [, , a, b, c, d] = ROOMS[S.oda]; return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, a, b, c, d, zf(6), zf(6) + 2.8, 1.6), cap: 1.7, min: .5, free: 1, safe: m ? [8, 60, 8, H * .58 + 8] : [416, 24, 80, 24] };
+}
+function layout(instant) {
+  const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+  cur = viewFor(); const AR = cur.cam.ar, pts = corners(cur.box).map(p => proj(cur.cam, p)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const fx0 = Math.min(...xs), fx1 = Math.max(...xs), fy0 = Math.min(...ys), fy1 = Math.max(...ys), [sl, stp, sr, sb] = cur.safe;
+  const cover = Math.max(W, H * AR), fit = Math.min((W - sl - sr) / (fx1 - fx0), (H - stp - sb) / (fy1 - fy0) * AR);
+  const w = fit >= cover ? Math.min(fit, cover * cur.cap) : Math.max(fit, cover * cur.min), h = w / AR;
+  let x = sl + (W - sl - sr) / 2 - (fx0 + fx1) / 2 * w, y = stp + (H - stp - sb) / 2 - (fy0 + fy1) / 2 * h;
+  if (cur.free) x = Math.max(x, Math.min(0, W - w)); else x = w >= W ? Math.min(0, Math.max(W - w, x)) : (W - w) / 2;
+  if (h >= H) y = Math.min(0, Math.max(H - h, y));
+  const moved = Math.abs(R.w - w) > 1 || Math.abs(R.x - x) > 1 || Math.abs(R.y - y) > 1;
+  R = { x, y, w, h };
+  if (instant) { stage.classList.add('noan'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('noan'))); }
+  // katman sabit boyda kalır, yalnızca transform değişir: tarayıcı görüntüyü yeniden boyutlandırmaz
+  const el = S.mode == 'bina' ? vt : vk; el.style.width = cover + 'px'; el.style.height = cover / AR + 'px'; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(w / cover).toFixed(4)})`;
+  vt.style.opacity = S.mode == 'bina' ? 1 : 0; vk.style.opacity = S.mode == 'bina' ? 0 : 1; vt.classList.toggle('lb', S.mode == 'bina' && h < H - 1);
+  const d = Math.min(devicePixelRatio || 1, 1.5), cw = Math.round(W * d), ch = Math.round(H * d); if (ov.width != cw || ov.height != ch) { ov.width = cw; ov.height = ch; }
+  if (moved && !instant) { stage.classList.add('mv'); clearTimeout(layout.t); layout.t = setTimeout(() => { stage.classList.remove('mv'); }, 760); }
+  draw();
+}
+function fill(boxes, color) { g2.beginPath(); for (const b of boxes) { const hp = hull(corners(b).map(p => proj(cur.cam, p))); hp.forEach((p, i) => g2[i ? 'lineTo' : 'moveTo']((R.x + p[0] * R.w) * ov.width / stage.clientWidth, (R.y + p[1] * R.h) * ov.height / stage.clientHeight)); g2.closePath(); } g2.fillStyle = color; g2.fill(); }
+const put = (el, P) => { const [nx, ny] = proj(cur.cam, P), x = R.x + nx * R.w, y = R.y + ny * R.h, ok = x > 4 && x < stage.clientWidth - 4 && y > 50 && y < stage.clientHeight - 4 && !(y < 118 && x < 230); el.style.visibility = ok ? '' : 'hidden'; el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+function draw() {
+  g2.clearRect(0, 0, ov.width, ov.height); const kat = S.mode == 'kat', small = stage.clientWidth < 680;
+  if (!kat) { if (durum) for (const [list, col] of [[SATILDI, 'rgba(16,21,27,.72)'], [OPSIYON, 'rgba(184,116,47,.5)']]) fill(list.flatMap(k => flat(...k.split('-'))), col); if (hover) fill(flat(...hover), st(hover.join('-'))[0] == 's' ? 'rgba(16,21,27,.6)' : 'rgba(240,160,90,.5)'); }
+  else if (!S.sec && hover) fill(flat(...hover, .06), 'rgba(240,160,90,.4)');
+  else if (S.panel) { const [, , a, b, c, d] = ROOMS[S.oda]; fill([rbox(S.yon, a, b, c, d, zf(6), zf(6) + .03)], 'rgba(240,160,90,.3)'); }
+  for (const y of ['sol', 'sag']) { const b = pinEl[y], s = st(S.kat + '-' + y); b.hidden = !kat || S.sec; if (!b.hidden) { b.dataset.k = S.kat + '-' + y; b.className = s[0]; b.innerHTML = `${LISTE_VAR ? "<i></i>" : ""}${y == 'sol' ? 'Sol' : 'Sağ'} daire${small || !LISTE_VAR ? '' : ' · ' + s[1]}`; b.setAttribute('aria-label', `${y == 'sol' ? 'Sol' : 'Sağ'} daire, ${s[1]}`); put(b, [sx(y) * 6.3, -7.6, zf(S.kat) + 2]); } }
+  coreEl.hidden = !kat || S.sec; if (!coreEl.hidden) put(coreEl, [0, -11, zf(S.kat) + 3.1]);
+  for (const r in roomEl) { const e = roomEl[r], [, , a, b, c, d, ph] = ROOMS[r]; e.hidden = !kat || !S.sec || (small && !ph.length); e.classList.toggle('on', S.panel && r == S.oda); if (!e.hidden) put(e, [sx(S.yon) * ((a + b) / 2 + .5) * K, -(c + d) / 2 * K, zf(6) + 1.2]); }
+  tip.hidden = kat || !hover; if (!tip.hidden) { const [k, y] = hover; tip.textContent = `${k}. kat, ${y == 'sol' ? 'sol' : 'sağ'} daire${LISTE_VAR ? ' · ' + st(k + '-' + y)[1] : ''}`; put(tip, [sx(y) * 6.3, -8.7, zf(k) + FH + 1.6]); }
+}
+
+/* ---- durum ---- */
+function sync(why) {
+  const kat = S.mode == 'kat', k = S.kat + '-' + S.yon, s = st(k);
+  stage.classList.toggle('kat', kat); $('intro').hidden = kat; $('back').hidden = !kat; $('turn').hidden = kat; $('card').hidden = !kat || S.panel; $('panel').hidden = !S.panel;
+  for (const b of $('rail').querySelectorAll('button')) b.setAttribute('aria-pressed', kat && +b.dataset.f == S.kat);
+  for (const e of document.querySelectorAll('.floors [data-k]')) e.classList.toggle('on', S.sec && e.dataset.k == k);
+  $('cn').textContent = S.sec ? ad() : S.kat + '. kat'; $('cp').textContent = S.sec ? '' : 'Bu katta iki daire var. Görmek istediğinize dokunun.'; $('cdl').hidden = $('cb').hidden = !S.sec; $('cd').textContent = s[1];
+  $('pn').textContent = ad(); $('ps').textContent = '3+1, 177 m²' + (LISTE_VAR ? ' · ' + s[1] : '');
+  const [n, al, , , , , ph, t] = ROOMS[S.oda]; $('rn').textContent = n; $('ra').textContent = al ? al + ' m²' : ''; $('rt').textContent = t;
+  if (S.panel) { const p = $('photo'); p.src = `img/${ph[S.aci % ph.length]}.jpg`; p.alt = n + ' görseli'; p.className = S.yon == 'sag' ? 'flip' : ''; }
+  $('ang').innerHTML = ph.length > 1 ? ph.map((_, i) => `<button data-a="${i}" aria-pressed="${i == S.aci}">${i + 1}. açı</button>`).join('') : '';
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.r == S.oda);
+  const m = `Merhaba, Doğukent Meztek projesindeki ${S.sec ? ad() : 'daireler'} (3+1, 177 m²) hakkında fiyat ve ödeme bilgisi almak istiyorum.`;
+  $('msg').textContent = m; $('wa').href = `https://wa.me/${TELEFON}?text=${encodeURIComponent(m)}`;
+  if (why == 'foto') return;
+  hover = null; const v = viewFor(); if (S.mode == 'bina') { drawT(); sharp(); } else { clearTimeout(hiT); show(v.src); } layout();
+}
+const pick = (k, y) => { S.mode = 'kat'; S.kat = +k; if (y) { S.yon = y; S.sec = true; history.replaceState(null, '', '#daire-' + k + '-' + y); } else { S.sec = false; S.panel = false; } sync(); };
+document.addEventListener('click', e => {
+  const q = s => e.target.closest(s), k = q('[data-k]'), f = q('[data-f]'), r = q('[data-r]'), a = q('[data-a]');
+  if (k) { const [n, y] = k.dataset.k.split('-'); if (k.closest('.floors')) { S.panel = false; stage.scrollIntoView(); } pick(n, y); }
+  else if (f) pick(f.dataset.f);
+  else if (r) { S.oda = r.dataset.r; S.aci = 0; S.panel = true; sync(); }
+  else if (a) { S.aci = +a.dataset.a; sync('foto'); $('ang').children[S.aci].focus(); }
+});
+$('dur').onclick = () => { durum = !durum; $('dur').setAttribute('aria-pressed', durum); $('key').hidden = !durum; draw(); };
+$('back').onclick = () => { S.mode = 'bina'; S.sec = S.panel = false; sync(); };
+$('in').onclick = () => { S.panel = true; sync(); $('px').focus(); }; $('px').onclick = () => { S.panel = false; sync(); $('in').focus(); };
+
+/* ---- çevirme, üzerine gelme, dokunma ---- */
+function turn(to, dir = 1) { fr = nearest(to, dir); drawT(); sharp(); hover = null; cur.cam = camT(fr); draw(); }
+function hit(e) {
+  const b = stage.getBoundingClientRect(), nx = (e.clientX - b.left - R.x) / R.w, ny = (e.clientY - b.top - R.y) / R.h, c = cur.cam;
+  const d = norm([0, 1, 2].map(i => c.f[i] + c.r[i] * (nx - .5) / c.k - c.u[i] * (ny - .5) / (c.k * c.ar)));
+  let best = null, bt = 1e9; const ks = S.mode == 'kat' ? [S.kat] : Array.from({ length: N }, (_, i) => i + 1);
+  for (const k of ks) for (const y of ['sol', 'sag']) for (const bx of flat(k, y)) { const t = rayBox(c.p, d, bx); if (t != null && t < bt) { bt = t; best = [k, y]; } }
+  return best;
+}
+const ui = e => e.target.closest('button,a,.panel,.card,header');
+let down = null;
+stage.addEventListener('pointerdown', e => { if (ui(e) || stage.classList.contains('mv')) return; down = { x: e.clientX, y: e.clientY, f: fr, drag: false }; });
+addEventListener('pointermove', e => {
+  if (down) {
+    const dx = e.clientX - down.x; if (!down.drag && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { down.drag = true; try { stage.setPointerCapture(e.pointerId); } catch { } }
+    if (down.drag && S.mode == 'bina') { const to = ((down.f + Math.round(dx / Math.max(9, stage.clientWidth / 42))) % NF + NF) % NF; if (to != fr) turn(to, dx > 0 ? 1 : -1); }
+    return;
+  }
+  if (e.pointerType != 'mouse' || !stage.contains(e.target) || ui(e) || (S.mode == 'kat' && S.sec)) { if (hover) { hover = null; draw(); } return; }
+  const h = hit(e); if (String(h) != String(hover)) { hover = h; view.style.cursor = h ? 'pointer' : ''; draw(); }
+});
+addEventListener('pointerup', e => { const d = down; down = null; if (d && d.drag && S.mode == 'bina') sharp(); if (!d || d.drag || ui(e) || (S.mode == 'kat' && S.sec)) return; const h = hit(e); if (h) pick(h[0], h[1]); });
+addEventListener('pointercancel', () => { down = null; });
+view.addEventListener('keydown', e => { const a = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!a || S.mode != 'bina') return; e.preventDefault(); turn(((fr + a) % NF + NF) % NF, a); });
+$('tl').onclick = () => turn(((fr - 1) % NF + NF) % NF, -1); $('tr').onclick = () => turn((fr + 1) % NF);
+
+$('rng').oninput = e => $('cmp').style.setProperty('--p', e.target.value + '%');
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Kopyalandı'; } catch { $('copy').textContent = 'Metni seçip kopyalayın'; } setTimeout(() => { $('copy').textContent = 'Mesajı kopyala'; }, 2500); };
+const fromHash = () => { const m = location.hash.match(/^#daire-(10|[1-9])-(sol|sag)$/); if (m) pick(m[1], m[2]); return m; };
+const ro = new ResizeObserver(() => layout(true)); ro.observe(stage);
+if (!fromHash()) sync();
+addEventListener('hashchange', fromHash);
+}
