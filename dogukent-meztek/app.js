@@ -51,8 +51,10 @@ const pinEl = {}; for (const y of ['sol', 'sag']) { const b = document.createEle
 /* ---- görüntüler: dönüş kareleri küçük boyda tuvale çizilir, durunca o açının büyük hâli yüklenir ---- */
 const have = [], TF = []; let fr = 0, hover = null;
 const p2 = i => String(i).padStart(2, '0'), tsrc = i => `img/t${p2(i)}.webp`;
-const tc = $('tc'), gt = tc.getContext('2d'), hi = $('hi'), vt = $('vt'), vk = $('vk');
-function drawT() { const f = TF[fr]; if (f && have[fr]) gt.drawImage(f, 0, 0, tc.width, tc.height); }
+const tc = $('tc'), gt = tc.getContext('2d'), gb = $('bg').getContext('2d'), hi = $('hi'), vt = $('vt'), vk = $('vk');
+function drawT() { const f = TF[fr]; if (f && have[fr]) { gt.drawImage(f, 0, 0, tc.width, tc.height); const w = f.width, h = f.height, e = w * .05;
+    if (stage.clientHeight * 1.4 >= stage.clientWidth) { gb.drawImage(f, 0, 0, w, h * .03, 0, 0, 32, 8); gb.fillStyle = '#1b2128'; gb.fillRect(0, 8, 32, 8); }   // dik ekran: üstte gökyüzü, altta koyu zemin
+    else { gb.drawImage(f, 0, 0, e, h, 0, 0, 16, 16); gb.drawImage(f, w - e, 0, e, h, 16, 0, 16, 16); } } }
 function loadT(i) { const im = new Image(); im.decoding = 'async'; im.onload = () => { have[i] = 1; if (i == fr) { drawT(); $('load').hidden = true; } }; im.src = tsrc(i); TF[i] = im; }
 loadT(0); for (let i = 2; i < NF; i += 2) loadT(i); setTimeout(() => { for (let i = 1; i < NF; i += 2) loadT(i); }, 1500);
 const nearest = (i, dir) => { for (let n = 0; n < NF; n++) { const j = ((i + dir * n) % NF + NF) % NF; if (have[j]) return j; } return fr; };
@@ -72,7 +74,7 @@ function show(src) {
 let cur = null, R = { x: 0, y: 0, w: 1, h: 1 }, durum = false;
 function viewFor() {
   const W = stage.clientWidth, H = stage.clientHeight, m = W < 680, cardH = $('card').hidden ? 150 : $('card').offsetHeight;
-  if (S.mode == 'bina') return { cam: camT(fr), box: [-12.6, 12.6, -18, 1, 0, 33.5], cap: m ? 1 : 1.25, min: m ? .7 : 1, safe: m ? [0, 60, 50, $('intro').offsetHeight + 30] : [Math.min(W * .33, 440), 44, 60, 24] };
+  if (S.mode == 'bina') return { cam: camT(fr), box: [-12.6, 12.6, -18, 1, 0, 33.5], whole: 1, cap: 1, min: 1, safe: m ? [0, 60, 50, $('intro').offsetHeight + 30] : [Math.min(W * .33, 440), 44, 60, 24] };
   if (!S.sec) return { cam: camK(S.kat), src: `img/k${String(S.kat).padStart(2, '0')}.webp`, box: [-12.7, 12.7, -17.8, .8, zf(S.kat), zf(S.kat) + 3], cap: 1.12, min: .55, safe: m ? [6, 104, 54, cardH + 20] : [40, 76, 90, 60] };
   if (!S.panel) return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, 0, 1190, 0, 1737, zf(6), zf(6) + 2.8), cap: 1.25, min: .5, free: 1, safe: m ? [8, 104, 54, cardH + 28] : [Math.min(W * .38, 480), 44, 80, 36] };
   const [, , a, b, c, d] = ROOMS[S.oda]; return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, a, b, c, d, zf(6), zf(6) + 2.8, 1.6), cap: 1.7, min: .5, free: 1, safe: m ? [8, 60, 8, H * .58 + 8] : [416, 24, 80, 24] };
@@ -82,16 +84,19 @@ function layout(instant) {
   cur = viewFor(); const AR = cur.cam.ar, pts = corners(cur.box).map(p => proj(cur.cam, p)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const fx0 = Math.min(...xs), fx1 = Math.max(...xs), fy0 = Math.min(...ys), fy1 = Math.max(...ys), [sl, stp, sr, sb] = cur.safe;
   const cover = Math.max(W, H * AR), fit = Math.min((W - sl - sr) / (fx1 - fx0), (H - stp - sb) / (fy1 - fy0) * AR);
-  const w = fit >= cover ? Math.min(fit, cover * cur.cap) : Math.max(fit, cover * cur.min), h = w / AR;
+  let w = fit >= cover ? Math.min(fit, cover * cur.cap) : Math.max(fit, cover * cur.min);
+  if (cur.whole) w = W < 680 ? W / .62 : W > H * 1.4 ? H * AR : W;   // açılışta görüntünün tamamı ekrana sığar
+  const h = w / AR;
   let x = sl + (W - sl - sr) / 2 - (fx0 + fx1) / 2 * w, y = stp + (H - stp - sb) / 2 - (fy0 + fy1) / 2 * h;
   if (cur.free) x = Math.max(x, Math.min(0, W - w)); else x = w >= W ? Math.min(0, Math.max(W - w, x)) : (W - w) / 2;
+  if (cur.whole) { x = W < 680 ? W / 2 - w * .5 : (W - w) / 2; y = W < 680 ? Math.max(56, 56 + (H - sb - 56 - h) / 2) : (H - h) / 2; }
   if (h >= H) y = Math.min(0, Math.max(H - h, y));
   const moved = Math.abs(R.w - w) > 1 || Math.abs(R.x - x) > 1 || Math.abs(R.y - y) > 1;
   R = { x, y, w, h };
   if (instant) { stage.classList.add('noan'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('noan'))); }
   // katman sabit boyda kalır, yalnızca transform değişir: tarayıcı görüntüyü yeniden boyutlandırmaz
   const el = S.mode == 'bina' ? vt : vk; el.style.width = cover + 'px'; el.style.height = cover / AR + 'px'; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(w / cover).toFixed(4)})`;
-  vt.style.opacity = S.mode == 'bina' ? 1 : 0; vk.style.opacity = S.mode == 'bina' ? 0 : 1; vt.classList.toggle('lb', S.mode == 'bina' && h < H - 1);
+  vt.style.opacity = S.mode == 'bina' ? 1 : 0; vk.style.opacity = S.mode == 'bina' ? 0 : 1; vt.classList.toggle('lb', S.mode == 'bina' && h < H - 1); vt.classList.toggle('sb', S.mode == 'bina' && w < W - 1);
   const d = Math.min(devicePixelRatio || 1, 1.5), cw = Math.round(W * d), ch = Math.round(H * d); if (ov.width != cw || ov.height != ch) { ov.width = cw; ov.height = ch; }
   if (moved && !instant) { stage.classList.add('mv'); clearTimeout(layout.t); layout.t = setTimeout(() => { stage.classList.remove('mv'); }, 760); }
   draw();
