@@ -18,17 +18,18 @@ const ROOMS = {
   banyo: ['Banyo', '5,2', 380, 627, 1089, 1297, ['banyo'], 'Cam bölmeli duş, asma klozet ve lavabo.'],
   giy: ['Giyinme', '5', 132, 370, 1391, 1599, [], ''], dus: ['Duş', '3', 132, 370, 1609, 1727, [], ''], wc: ['WC', '', 380, 627, 966, 1080, [], ''], hol: ['Hol', '', 239, 756, 704, 916, [], '']
 };
+const PANO = [];   // 360 görüntüsü (img/p_<oda>.webp) hazır olan odalar
 const S = { mode: 'bina', kat: 7, yon: 'sol', sec: false, panel: false, oda: 'salon', aci: 0 };
 const ad = () => `${S.kat}. kat, ${S.yon == 'sol' ? 'sol' : 'sağ'} daire`;
 
 /* ---- geometri: Blender koordinatları (x: yoldan bakınca sola +, y: yola doğru +, z: yukarı), metre ---- */
-const K = 1.011 / 100, GZ = .55, FH = 3.05, CH = 2.8, N = 10, NF = 36;
+const K = 1.011 / 100, GZ = .55, FH = 3.05, CH = 2.8, N = 10, STEP = 2, NF = 360 / STEP, KN = 10 / STEP, AD = 10, AV = 8;   // STEP: dönüş karesi adımı (derece), AD: yüklenmiş kare adımı, AV: görsel sürümü
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
 const mkcam = (p, t, lens, ar = 4 / 3) => { const f = norm(sub(t, p)), r = norm(cross(f, [0, 0, 1])), u = cross(r, f); return { p, f, r, u, k: lens / 36, ar }; };
 const proj = (c, P) => { const d = sub(P, c.p), z = dot(d, c.f); return [.5 + dot(d, c.r) / z * c.k, .5 - dot(d, c.u) / z * c.k * c.ar]; };
 const zf = k => GZ + (k - 1) * FH, sx = y => y == 'sol' ? 1 : -1;
-const camT = i => { const a = (-30 + 10 * i) * Math.PI / 180; return mkcam([74 * Math.sin(a), -8.7 + 74 * Math.cos(a), 24], [0, -8.7, 15.5], 37 * (4 / 3) / 2, 2); };   // dönüş kareleri 2:1 geniş format
+const camT = i => { const a = (-30 + STEP * i) * Math.PI / 180; return mkcam([74 * Math.sin(a), -8.7 + 74 * Math.cos(a), 24], [0, -8.7, 15.5], 37 * (4 / 3) / 2, 2); };   // dönüş kareleri 2:1 geniş format
 const camK = k => { const t = [0, -8.7, zf(k) + .6]; return mkcam([0, t[1] + 40 * .574, t[2] + 40 * .819], t, 35); };
 const camF = y => { const t = [5.9 * sx(y), -8.9, zf(6) + .3]; return mkcam([t[0], t[1] + 35 * .208, t[2] + 35 * .978], t, 35); };
 const FP = [[-.5, 408, -6, 702], [408, 766, 122, 702], [766, 1190, 100, 392], [766, 1170, 380, 950], [232, 1071, 702, 1306], [125, 819, 1306, 1735]];
@@ -50,15 +51,16 @@ const pinEl = {}; for (const y of ['sol', 'sag']) { const b = document.createEle
 
 /* ---- görüntüler: dönüş kareleri küçük boyda tuvale çizilir, durunca o açının büyük hâli yüklenir ---- */
 const have = [], TF = []; let fr = 0, hover = null;
-const p2 = i => String(i).padStart(2, '0'), tsrc = i => `img/t${p2(i)}.webp`;
+const p2 = i => String(i).padStart(2, '0'), tsrc = i => `img/a/a${String(i * STEP).padStart(3, '0')}.webp?v=${AV}`;
 const tc = $('tc'), gt = tc.getContext('2d'), gb = $('bg').getContext('2d'), hi = $('hi'), vt = $('vt'), vk = $('vk');
 function drawT() { const f = TF[fr]; if (f && have[fr] && !insa) { gt.drawImage(f, 0, 0, tc.width, tc.height); arka(f); } }
 function arka(f) { { const w = f.width, h = f.height, e = w * .05;
     if (stage.clientHeight * 1.4 >= stage.clientWidth) { gb.drawImage(f, 0, 0, w, h * .03, 0, 0, 32, 8); gb.fillStyle = '#1b2128'; gb.fillRect(0, 8, 32, 8); }   // dik ekran: üstte gökyüzü, altta koyu zemin
     else { gb.drawImage(f, 0, 0, e, h, 0, 0, 16, 16); gb.drawImage(f, w - e, 0, e, h, 16, 0, 16, 16); } } }
-function loadT(i) { const im = new Image(); im.decoding = 'async'; im.onload = () => { have[i] = 1; if (i == fr) { drawT(); $('load').hidden = true; } }; im.src = tsrc(i); TF[i] = im; }
-loadT(0); for (let i = 2; i < NF; i += 2) loadT(i); setTimeout(() => { for (let i = 1; i < NF; i += 2) loadT(i); }, 1500);
-const nearest = (i, dir) => { for (let n = 0; n < NF; n++) { const j = ((i + dir * n) % NF + NF) % NF; if (have[j]) return j; } return fr; };
+function loadT(i, cb) { const im = new Image(); im.decoding = 'async'; im.onload = () => { have[i] = 1; if (i == fr) { drawT(); $('load').hidden = true; } cb && cb(); }; im.onerror = () => cb && cb(); im.src = tsrc(i); TF[i] = im; }
+{ const sira = []; for (const a of [90, 30, 10, 6, 2, 1]) for (let g = 0; g < 360; g += a) if (g % AD == 0 && g % STEP == 0 && !sira.includes(g / STEP)) sira.push(g / STEP);   // önce ana açılar, sonra aralar
+  let n = 0; const sonra = () => { if (n < sira.length) loadT(sira[n++], sonra); }; for (let q = 0; q < 6; q++) sonra(); }
+const nearest = (i, dir) => { for (let n = 0; n <= NF / 2; n++) for (const s of [dir, -dir]) { const j = ((i + s * n) % NF + NF) % NF; if (have[j]) return j; } return fr; };
 /* ---- sesler: dosya yok, tarayıcıda üretilir; ilk dokunuştan sonra başlar ---- */
 let ac = null, sesAcik = true; try { sesAcik = localStorage.getItem('mz-ses') != '0'; } catch { }
 const SES = {
@@ -86,7 +88,7 @@ function dur() { if (!insa) return; insa = 0; stage.classList.remove('insa'); if
 let hiT = 0;
 function sharp() {   // durunca net kare
   clearTimeout(hiT); hi.style.transition = 'none'; hi.style.opacity = 0;
-  hiT = setTimeout(() => { const f = fr, n = new Image(); n.onload = () => { if (f != fr || S.mode != 'bina' || down) return; hi.src = n.src; hi.style.transition = ''; hi.style.opacity = 1; }; n.src = `img/h${p2(f)}.webp`; }, 320);
+  hiT = setTimeout(() => { if (fr % KN) return spin(Math.round(fr / KN) * KN); const f = fr, n = new Image(); n.onload = () => { if (f != fr || S.mode != 'bina' || down) return; hi.src = n.src; hi.style.transition = ''; hi.style.opacity = 1; }; n.src = `img/h${p2(f / KN)}.webp?v=${AV}`; }, 320);
 }
 const im = [$('ia'), $('ib')]; let act = 0, curSrc = '';
 function show(src) {
@@ -100,9 +102,9 @@ let cur = null, R = { x: 0, y: 0, w: 1, h: 1 }, durum = false;
 function viewFor() {
   const W = stage.clientWidth, H = stage.clientHeight, m = W < 680, cardH = $('card').hidden ? 150 : $('card').offsetHeight;
   if (S.mode == 'bina') return { cam: camT(fr), box: [-12.6, 12.6, -18, 1, 0, 33.5], whole: 1, cap: 1, min: 1, safe: m ? [0, 60, 50, $('intro').offsetHeight + 30] : [Math.min(W * .33, 440), 44, 60, 24] };
-  if (!S.sec) return { cam: camK(S.kat), src: `img/k${String(S.kat).padStart(2, '0')}.webp`, box: [-12.7, 12.7, -17.8, .8, zf(S.kat), zf(S.kat) + 3], cap: 1.12, min: .55, safe: m ? [6, 104, 54, cardH + 20] : [40, 76, 90, 60] };
-  if (!S.panel) return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, 0, 1190, 0, 1737, zf(6), zf(6) + 2.8), cap: 1.25, min: .5, free: 1, safe: m ? [8, 104, 54, cardH + 28] : [Math.min(W * .38, 480), 44, 80, 36] };
-  const [, , a, b, c, d] = ROOMS[S.oda]; return { cam: camF(S.yon), src: `img/f_${S.yon}.webp`, box: rbox(S.yon, a, b, c, d, zf(6), zf(6) + 2.8, 1.6), cap: 1.7, min: .5, free: 1, safe: m ? [8, 60, 8, H * .58 + 8] : [416, 24, 80, 24] };
+  if (!S.sec) return { cam: camK(S.kat), src: `img/k${String(S.kat).padStart(2, '0')}.webp?v=${AV}`, box: [-12.7, 12.7, -17.8, .8, zf(S.kat), zf(S.kat) + 3], cap: 1.12, min: .55, safe: m ? [6, 104, 54, cardH + 20] : [40, 76, 90, 60] };
+  if (!S.panel) return { cam: camF(S.yon), src: `img/f_${S.yon}.webp?v=${AV}`, box: rbox(S.yon, 0, 1190, 0, 1737, zf(6), zf(6) + 2.8), cap: 1.25, min: .5, free: 1, safe: m ? [8, 104, 54, cardH + 28] : [Math.min(W * .38, 480), 44, 80, 36] };
+  const [, , a, b, c, d] = ROOMS[S.oda]; return { cam: camF(S.yon), src: `img/f_${S.yon}.webp?v=${AV}`, box: rbox(S.yon, a, b, c, d, zf(6), zf(6) + 2.8, 1.6), cap: 1.7, min: .5, free: 1, safe: m ? [8, 60, 8, H * .58 + 8] : [416, 24, 80, 24] };
 }
 function layout(instant) {
   const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
@@ -148,7 +150,8 @@ function sync(why) {
   $('cn').textContent = S.sec ? ad() : S.kat + '. kat'; $('cp').textContent = S.sec ? '' : 'Bu katta iki daire var. Görmek istediğinize dokunun.'; $('cdl').hidden = $('cb').hidden = !S.sec; $('cd').textContent = s[1];
   $('pn').textContent = ad(); $('ps').textContent = '3+1, 177 m²' + (LISTE_VAR ? ' · ' + s[1] : '');
   const [n, al, , , , , ph, t] = ROOMS[S.oda]; $('rn').textContent = n; $('ra').textContent = al ? al + ' m²' : ''; $('rt').textContent = t;
-  if (S.panel) { const p = $('photo'); p.src = `img/${ph[S.aci % ph.length]}.jpg`; p.alt = n + ' görseli'; p.className = S.yon == 'sag' ? 'flip' : ''; }
+  if (S.panel) { const p = $('photo'); p.src = `img/${ph[S.aci % ph.length]}.jpg?v=${AV}`; p.alt = n + ' görseli'; p.className = S.yon == 'sag' ? 'flip' : ''; }
+  $('p360').hidden = !PANO.includes(S.oda);
   $('ang').innerHTML = ph.length > 1 ? ph.map((_, i) => `<button data-a="${i}" aria-pressed="${i == S.aci}">${i + 1}. açı</button>`).join('') : '';
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.r == S.oda);
   const m = `Merhaba, Doğukent Meztek projesindeki ${S.sec ? ad() : 'daireler'} (3+1, 177 m²) hakkında fiyat ve ödeme bilgisi almak istiyorum.`;
@@ -172,7 +175,14 @@ $('back').onclick = () => { ses('vus'); S.mode = 'bina'; S.sec = S.panel = false
 $('in').onclick = () => { S.panel = true; sync(); $('px').focus(); }; $('px').onclick = () => { S.panel = false; sync(); $('in').focus(); };
 
 /* ---- çevirme, üzerine gelme, dokunma ---- */
-function turn(to, dir = 1) { dur(); fr = nearest(to, dir); drawT(); sharp(); hover = null; cur.cam = camT(fr); draw(); }
+let spT = 0;
+function spin(to) {   // ana açıya yumuşak geçiş
+  cancelAnimationFrame(spT); to = (to % NF + NF) % NF;
+  const adim = () => { if (down || S.mode != 'bina') return; let f = ((to - fr) % NF + NF) % NF; if (f > NF / 2) f -= NF; if (!f) return sharp();
+    const s = Math.sign(f) * Math.max(1, Math.round(Math.abs(f) / 5)); let y = ((fr + s) % NF + NF) % NF; if (!have[y]) y = to; fr = y; drawT(); hover = null; cur.cam = camT(fr); draw(); spT = requestAnimationFrame(adim); };
+  clearTimeout(hiT); hi.style.transition = 'none'; hi.style.opacity = 0; adim();
+}
+function turn(to, dir = 1) { cancelAnimationFrame(spT); dur(); fr = nearest(to, dir); drawT(); sharp(); hover = null; cur.cam = camT(fr); draw(); }
 function hit(e) {
   const b = stage.getBoundingClientRect(), nx = (e.clientX - b.left - R.x) / R.w, ny = (e.clientY - b.top - R.y) / R.h, c = cur.cam;
   const d = norm([0, 1, 2].map(i => c.f[i] + c.r[i] * (nx - .5) / c.k - c.u[i] * (ny - .5) / (c.k * c.ar)));
@@ -186,7 +196,7 @@ stage.addEventListener('pointerdown', e => { if (ui(e) || stage.classList.contai
 addEventListener('pointermove', e => {
   if (down) {
     const dx = e.clientX - down.x; if (!down.drag && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { down.drag = true; try { stage.setPointerCapture(e.pointerId); } catch { } }
-    if (down.drag && S.mode == 'bina') { const to = ((down.f + Math.round(dx / Math.max(9, stage.clientWidth / 42))) % NF + NF) % NF; if (to != fr) turn(to, dx > 0 ? 1 : -1); }
+    if (down.drag && S.mode == 'bina') { const to = ((down.f + Math.round(dx * KN / Math.max(9, stage.clientWidth / 42))) % NF + NF) % NF; if (to != fr) turn(to, dx > 0 ? 1 : -1); }
     return;
   }
   if (e.pointerType != 'mouse' || !stage.contains(e.target) || ui(e) || (S.mode == 'kat' && S.sec)) { if (hover) { hover = null; draw(); } return; }
@@ -195,8 +205,8 @@ addEventListener('pointermove', e => {
 });
 addEventListener('pointerup', e => { const d = down; down = null; if (d && d.drag && S.mode == 'bina') sharp(); if (!d || d.drag || ui(e) || (S.mode == 'kat' && S.sec)) return; const h = hit(e); if (h) { ses('tik'); ses('vus'); pick(h[0], h[1]); } });
 addEventListener('pointercancel', () => { down = null; });
-view.addEventListener('keydown', e => { const a = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!a || S.mode != 'bina') return; e.preventDefault(); turn(((fr + a) % NF + NF) % NF, a); });
-$('tl').onclick = () => turn(((fr - 1) % NF + NF) % NF, -1); $('tr').onclick = () => turn((fr + 1) % NF);
+view.addEventListener('keydown', e => { const a = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!a || S.mode != 'bina') return; e.preventDefault(); dur(); spin((Math.round(fr / KN) + a) * KN); });
+$('tl').onclick = () => { dur(); spin((Math.round(fr / KN) - 1) * KN); }; $('tr').onclick = () => { dur(); spin((Math.round(fr / KN) + 1) * KN); };
 
 $('rng').oninput = e => $('cmp').style.setProperty('--p', e.target.value + '%');
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent = 'Kopyalandı'; } catch { $('copy').textContent = 'Metni seçip kopyalayın'; } setTimeout(() => { $('copy').textContent = 'Mesajı kopyala'; }, 2500); };
@@ -204,10 +214,42 @@ const fromHash = () => { const m = location.hash.match(/^#daire-(10|[1-9])-(sol|
 const ro = new ResizeObserver(() => layout(true)); ro.observe(stage);
 if (!fromHash()) { sync(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) kur(); }
 addEventListener('hashchange', fromHash);
+
+/* ---- oda içinde 360 derece bakış: img/p_<oda>.webp (eş dikdörtgen panorama), sağ dairede aynalanır ---- */
+{
+  const pv = $('pv'), c = pv.querySelector('canvas'), P = new Map(); let g = null, U = null, y = 0, q = 0, fv = 72, vy = 0, vq = 0, ck = true, hz = false, son = 0, m2 = 0, acik = false, ayna = 1;
+  const kur3 = () => {
+    g = c.getContext('webgl', { antialias: false }); if (!g) return false;
+    const sh = (t, k) => { const o = g.createShader(t); g.shaderSource(o, k); g.compileShader(o); return o; }, p = g.createProgram();
+    g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+    g.attachShader(p, sh(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D s;uniform float y,q,f,o,m;void main(){vec3 d=normalize(vec3(v.x*f*o,v.y*f,1.));float C=cos(q),S=sin(q);d=vec3(d.x,d.y*C+d.z*S,d.z*C-d.y*S);float l=atan(d.x,d.z)+y;gl_FragColor=texture2D(s,vec2(fract(m*l/6.2831853+.5),.5-asin(clamp(d.y,-1.,1.))/3.1415927));}'));
+    g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+    U = {}; for (const n of 'yqfom') U[n] = g.getUniformLocation(p, n); g.bindTexture(g.TEXTURE_2D, g.createTexture());
+    for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); return true;
+  };
+  const boy = () => { const r = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * r; c.height = c.clientHeight * r; if (g) g.viewport(0, 0, c.width, c.height); ck = true; };
+  const don = t => { if (!acik) return; requestAnimationFrame(don); const dt = Math.min(.05, (t - son) / 1000 || 0); son = t; if (!hz) return;
+    if (!P.size && Math.abs(vy) + Math.abs(vq) > 1e-4) { y += vy; q += vq; const k = Math.pow(.03, dt); vy *= k; vq *= k; ck = true; }
+    q = Math.max(-1.15, Math.min(1.15, q)); if (!ck) return; ck = false; g.uniform1f(U.y, y); g.uniform1f(U.q, q); g.uniform1f(U.f, Math.tan(fv * Math.PI / 360)); g.uniform1f(U.o, c.width / c.height); g.uniform1f(U.m, ayna); g.drawArrays(g.TRIANGLES, 0, 3); };
+  const ara2 = () => { const a = [...P.values()]; return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
+  c.addEventListener('pointerdown', e => { P.set(e.pointerId, { x: e.clientX, y: e.clientY }); vy = vq = 0; pv.classList.add('ok'); c.setPointerCapture(e.pointerId); if (P.size == 2) m2 = ara2(); });
+  c.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const k = fv * Math.PI / 180 / c.clientHeight, dx = (e.clientX - o.x) * k, dy = (e.clientY - o.y) * k; o.x = e.clientX; o.y = e.clientY;
+    if (P.size == 2) { const n = ara2(); fv = Math.max(38, Math.min(88, fv * m2 / n)); m2 = n; } else { y -= dx; q += dy; vy = -dx * .6; vq = dy * .6; } ck = true; });
+  const br = e => P.delete(e.pointerId); c.addEventListener('pointerup', br); c.addEventListener('pointercancel', br);
+  c.addEventListener('wheel', e => { e.preventDefault(); fv = Math.max(38, Math.min(88, fv + Math.sign(e.deltaY) * 3)); ck = true; }, { passive: false });
+  c.addEventListener('keydown', e => { const k = { ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (k) { y += k[0]; q += k[1]; ck = true; e.preventDefault(); } else if (e.key == 'Escape') kapat(); });
+  const kapat = () => { acik = false; pv.hidden = true; $('p360').focus(); };
+  $('pvx').onclick = kapat; new ResizeObserver(boy).observe(c);
+  $('p360').onclick = () => {
+    if (!g && !kur3()) return; const oda = S.oda; pv.hidden = false; pv.classList.remove('ok'); acik = true; hz = false; ayna = S.yon == 'sag' ? -1 : 1; y = 0; q = -.06; fv = 72; $('pvn').textContent = ROOMS[oda][0] + ' · ' + ad(); $('pvy').hidden = false; boy(); ses('vus');
+    const im = new Image(), buyuk = g.getParameter(g.MAX_TEXTURE_SIZE) >= 6144 && innerWidth > 900; im.onload = () => { if (!acik || oda != S.oda) return; g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im); hz = true; ck = true; $('pvy').hidden = true; };
+    im.src = `img/p${buyuk ? '' : 'k'}_${oda}.webp?v=${AV}`; requestAnimationFrame(don); c.focus();
+  };
+}
 /* ---- kaydırarak tur: 360 dönüş, 5. kat, daire planı, salon, balkon ---- */
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const el = $('tur'), cv = $('tr0'), g = cv.getContext('2d'), li = [...el.querySelectorAll('li')];
-  const BAS = [0, .42, .58, .74, .88, 1.001], YUM = .045, IM = {}, al = s => { if (!IM[s]) { const im = IM[s] = new Image(); im.onload = () => { im.ok = 1; kirli = true; }; im.src = 'img/' + s; } return IM[s]; };
+  const BAS = [0, .42, .58, .74, .88, 1.001], YUM = .045, IM = {}, al = s => { if (!IM[s]) { const im = IM[s] = new Image(); im.onload = () => { im.ok = 1; kirli = true; }; im.src = 'img/' + s + '?v=' + AV; } return IM[s]; };
   let hedef = 0, p = 0, sahne = 0, kirli = true, calis = false, dolu = false, dt = 0, kare = -1;
   const yumus = x => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x), ara = (a, b, t) => a + (b - a) * t;
   const olc = () => { const d = Math.min(devicePixelRatio || 1, 1.5), b = cv.getBoundingClientRect(); cv.width = b.width * d; cv.height = b.height * d; kirli = true; };
@@ -217,7 +259,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   };
   const dik = () => innerWidth <= 680;
   const S0 = [
-    (q, a) => { const i = nearest(((3 + Math.round(q * 36)) % NF + NF) % NF, 1), net = IM[`h${p2(i)}.webp`]; kare = i; bas(net && net.ok ? net : TF[i], dik() ? .5 : .46, .5, 1, a); },
+    (q, a) => { const i = nearest(((3 * KN + Math.round(q * NF)) % NF + NF) % NF, 1), net = i % KN ? null : IM[`h${p2(i / KN)}.webp`]; kare = i % KN ? -1 : i / KN; bas(net && net.ok ? net : TF[i], dik() ? .5 : .46, .5, 1, a); },
     (q, a) => bas(al('k05.webp'), .5, ara(.5, .42, q), ara(1, 1.22, q), a),
     (q, a) => bas(al('f_sol.webp'), ara(.5, dik() ? .5 : .44, q), ara(.5, .56, q), ara(1.05, dik() ? 1.25 : 1.55, q), a),
     (q, a) => bas(al('salon1.jpg'), .5, .5, ara(1.02, 1.2, q), a),
