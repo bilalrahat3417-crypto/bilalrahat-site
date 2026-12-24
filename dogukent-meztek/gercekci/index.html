@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Doğukent Meztek · Gerçekçi görünüm</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--k:#12161c;--wood:#f0a05a}*{box-sizing:border-box}body{margin:0;background:var(--k);color:#fff;font:17px/1.5 "Red Hat Text",system-ui,sans-serif}
+main{max-width:1376px;margin:auto;padding:clamp(20px,4vw,48px) clamp(16px,3vw,40px);display:grid;gap:clamp(36px,6vw,72px)}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 8px}h1{font-size:clamp(32px,5vw,60px)}h2{font-size:clamp(24px,3vw,36px)}p{margin:0 0 16px;max-width:60ch;color:#d5d9de}
+.k{position:relative;aspect-ratio:1376/768;border-radius:8px;overflow:hidden;--x:50%}.k img{position:absolute;inset:0;width:100%;height:100%;display:block}.k .o{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.k i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;translate:-50% 0;background:#fff;pointer-events:none}.k i::after{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--k);display:grid;place-items:center;font:600 20px/1 system-ui}
+.k input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.k:focus-within{outline:3px solid var(--wood);outline-offset:3px}
+.k span{position:absolute;top:12px;padding:5px 11px;border-radius:6px;background:#12161cd9;font-weight:600;font-size:14px;pointer-events:none}.k .s{left:12px}.k .g{right:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px}a{color:#fff;font-weight:600;border:1px solid #ffffff4d;border-radius:6px;padding:11px 16px;text-decoration:none}a:hover{border-color:#fff}
+</style></head><body><main>
+<header><h1>Doğukent Meztek</h1><p>Aynı salon, aynı bina, aynı kamera açısı. Çizgiyi sağa sola kaydırarak eski 3D görünümle gerçekçi hâlini karşılaştırın. Deneme görselleridir.</p></header>
+<section><h2>Salon</h2><div class="k"><img src="img/salon.webp" alt="Salonun gerçekçi görünümü"><img class="o" src="img/salon-once.webp" alt="Salonun eski 3D görünümü"><i></i><span class="s">Eski 3D</span><span class="g">Gerçekçi</span><input type="range" min="0" max="100" value="50" step=".1" aria-label="Salon: eski ve yeni görünüm"></div></section>
+<section><h2>Bina</h2><div class="k"><img src="img/bina.webp" alt="Binanın gerçekçi görünümü"><img class="o" src="img/bina-once.webp" alt="Binanın eski 3D görünümü"><i></i><span class="s">Eski 3D</span><span class="g">Gerçekçi</span><input type="range" min="0" max="100" value="50" step=".1" aria-label="Bina: eski ve yeni görünüm"></div></section>
+<div class="row"><a href="../3d/">3D gezinti (eski görünüm)</a><a href="../">Daire seçici</a></div>
+</main><script>document.querySelectorAll('.k input').forEach(e=>e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%'))</script></body></html>
