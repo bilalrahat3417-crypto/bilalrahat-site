@@ -85,7 +85,7 @@ def isle(f):
         lang = "tr" if rel.startswith("/tr/") else "ar" if rel.startswith("/ar/") else "en"
         s = re.sub(r'(<a class="brand-m"[^>]*>.*?</a>)', lambda m: m.group(1) + studyo_btn(lang), s, count=1, flags=re.S)
         tail = DIL + STUDYO_CSS
-        if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/", "/tr/yapay-zeka/")):
+        if rel.startswith("/tr/") and not rel.startswith(("/tr/claude/", "/tr/egitimler/", "/tr/yapay-zeka/", "/tr/portfoy/")):
             tail += "\n" + DUYURU
         s = s.replace("</body>", A + tail + B + "\n</body>", 1)
         f.write_text(s, encoding="utf-8")
