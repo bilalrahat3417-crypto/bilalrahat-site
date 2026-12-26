@@ -42,6 +42,10 @@ def film(src, poster, ad, oran="16/9"):
     return f'<video class="pf-v" src="{src}" poster="{poster}" controls playsinline preload="none" aria-label="{e(ad)}" style="aspect-ratio:{oran}"></video>'
 
 
+def cift(ad, a1, a2, b, p):
+    return f'<figure>{img(ad + "1", a1, "36/25")}{img(ad + "2", a2, "36/25")}<figcaption><b>{b}</b><span>{p}</span></figcaption></figure>'
+
+
 def bolum(id, tag, h, p, ic):
     return f"""
 <section class="band" id="{id}">
@@ -71,7 +75,7 @@ CSS = """<style>
 .pf-t{width:100%;border-collapse:collapse}.pf-t th{text-align:start;font-weight:600;font-size:17px;width:30%}.pf-t td{color:#b9bbc2}.pf-t td:last-child{color:var(--ink)}
 .pf-t th,.pf-t td{padding:18px 20px 18px 0;border-top:1px solid var(--line);vertical-align:top}
 .pf-y{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.pf-y h2{margin:0}.pf-y p:not(.eyebrow){color:#b9bbc2;font-size:17px;max-width:56ch}
-.pf-y div>p+p{margin-top:16px}.g4 img{object-position:50% 100%}
+.pf-y div>p+p{margin-top:16px}.pf-g img+img{margin-top:10px}
 @media(max-width:820px){.pf-hero,.pf-h,.pf-y{grid-template-columns:minmax(0,1fr)}.pf-hero>img{aspect-ratio:1;object-position:50% 20%}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-t tr{display:block;padding:16px 0;border-top:1px solid var(--line)}.pf-t th,.pf-t td{display:block;width:auto;padding:0;border:0}.pf-t td{margin-top:4px}}
 @media(max-width:480px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
@@ -114,11 +118,10 @@ def govde():
     ) + bolum("balikligol", "3D modelleme", "Balıklıgöl'ü 3D kurdum", "Kale, camiler, göl, bahçe ve çevredeki sokaklar tek bir sahnede. Kamera istenen her noktadan geçebiliyor.",
         img("balik1", "3D Balıklıgöl sahnesi: gün batımında Rızvaniye Camii, minare ve Urfa Kalesi").replace("<img ", '<img class="pf-w" ')
         + izgara(2, fig("balik4", "3D Balıklıgöl sahnesinin havadan görünümü", "Havadan"), fig("balik3", "Göl kenarından Rızvaniye cephesi", "Göl kenarından"))
-    ) + bolum("sahne", "3D sahneden film karesine", "Aynı avlunun dört hâli", "Balıklıgöl'deki Dergâh avlusunu bir animasyon filmine böyle hazırlıyorum.",
-        izgara(4, fig("sahne1", "Dergâh avlusunun 3D modeli: cami, minare, kemerler ve güvercinler", "3D model", "Avlu, cami ve güvercinler 3D sahnede.", "9/14"),
-               fig("sahne2", "Aynı avlunun eski Bağdat havasında, akşam ışığındaki gerçekçi hâli", "Gerçekçi sahne", "Eski Bağdat havası: bal rengi taş, akşam güneşi.", "9/14"),
-               fig("sahne3", "Karakterlerin ve kâğıt uçağın avluya taslak olarak yerleştirilmesi", "Yerleşim", "Karakterler ve kâğıt uçak yerini buluyor.", "9/14"),
-               fig("sahne4", "Bitmiş film karesi: çocuk sütunları gösteriyor, babası ona bakıyor", "Film karesi", "Duruş, ışık ve gölge son hâlini alıyor.", "9/14"))
+    ) + bolum("sahne", "3D modelden gerçekçi filme", "Üstte 3D model, altta gerçekçi film", "Rızvaniye Camii'ni 3D kurup eski Bağdat havasında bir filme dönüştürdüm. Kamera açısı ve mimari aynı kalıyor.",
+        izgara(3, cift("riza", "Rızvaniye Camii göl cephesinin 3D modeli", "Aynı açının eski Bağdat havasındaki gerçekçi film karesi", "Göl cephesi", "Açı ve mimari aynı kalıyor."),
+               cift("rizb", "Revak önünde renkli figürlerle işaretlenmiş 3D yerleşim", "Aynı yerde yürüyen, eski dönem kıyafetli üç kişi", "Yerleşim", "Renkli figürler gerçekçi insanlara dönüşüyor."),
+               cift("rizc", "Kubbeler, minare ve kalenin 3D modeli", "Aynı kubbeler akşam ışığında ve sis içinde", "Atmosfer", "Işık, taş dokusu ve hava filmde geliyor."))
     ) + f"""
 <section class="band" id="nissan">
   <div class="wrap pf-y">
