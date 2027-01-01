@@ -133,6 +133,9 @@ def govde():
   </div>
 </section>""" + bolum("the-rope", "Yapay zekâ kısa filmi · 2026", "THE ROPE", "Göbeklitepe'de bir çocuğun oyuncağı, topluluğun ilk taş sütunu kaldırmasına yardım eder. 11 sahne, 84 saniye. Runtime Hackathon için yazıp yönettim.",
         film(V + "the-rope.mp4", V + "the-rope.jpg", "THE ROPE kısa filmi", "2206/946")
+    ) + bolum("belesgiller", "Yapay zekâ komedi dizisi · 2026", "Beleşgiller", "1988'de Almanya'dan köyüne dönen, her şeyi ucuza getiren bir ailenin özgün dizisi. Hikâyeyi, karakterleri ve köyü sıfırdan tasarladım.",
+        izgara(4, *(f'<figure><img src="/assets/img/work-yeni/belesgiller-{n}.jpg" alt="{a}" width="720" height="900" loading=lazy></figure>' for n, a in [(1, "Beleşgiller başlık kartı"), (2, "Beleşgil ailesi"), (4, "Dede Satılmış"), (5, "Nene Döne")]))
+        + '<p style="margin-top:28px"><a class="tlink" href="/tr/isler/#belesgiller">Kısa bölümü ve bütün karakterleri görün ↗</a></p>'
     ) + bolum("urun", "3D ürün", "Çekim yapmadan ürün filmi", "Ürünü Blender'da modelleyip ışıklandırıyorum. Renk, açı ya da ambalaj değişince yeniden çekim gerekmez.",
         izgara(3, *(fig(a, b, c, oran="8/5") for a, b, c in [("parfum", "3D parfüm şişesi", "Parfüm"), ("saat", "3D kol saati", "Kol saati"), ("kutu", "Buz küpleri arasında 3D içecek kutusu", "İçecek"), ("krem", "3D cilt bakım kavanozları", "Cilt bakımı"), ("bardak", "3D cam bardaklar", "Cam bardak"), ("drone3d", "Parçalarına ayrılmış 3D drone", "Drone")]))
     ) + bolum("kurumsal", "Kurumsal film", "Fabrikayı, ürünü ve ekibi anlatan filmler", "Aynı alanda: Korkmaz Süt, İmbo Boru, Canoğlu Grup, Yetimoğlu Grup, Rima Grup, IYGO Lojistik.",
